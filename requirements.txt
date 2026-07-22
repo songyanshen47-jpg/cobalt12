@@ -1,0 +1,9 @@
+# requirements.txt
+appium-python-client>=3.0.0
+selenium>=4.12.0
+pytest>=7.4.0
+pytest-html>=4.1.0
+pytest-xdist>=3.5.0    # 并行执行
+allure-pytest>=2.13.0  # Allure报告（可选）
+PyYAML>=6.0            # 读取YAML配置
+coloredlogs>=15.0.1    # 彩色日志
