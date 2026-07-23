@@ -4,10 +4,12 @@
 import pytest
 import os
 import sys
-
+import io
 # 添加项目根目录到 Python 路径
 sys.path.insert(0, os.path.dirname(__file__))
-
+if sys.platform == 'win32':
+    sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8')
+    sys.stderr = io.TextIOWrapper(sys.stderr.buffer, encoding='utf-8')
 
 def pytest_configure(config):
     """pytest 配置钩子"""

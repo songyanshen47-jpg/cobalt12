@@ -1,0 +1,50 @@
+[
+  {
+    "timestamp": "2026-07-23 17:06:47.364",
+    "raw_data": "44670201FF0759",
+    "parsed": {
+      "sof": "44",
+      "fc": "67",
+      "ac": "02",
+      "len": "01",
+      "data": "FF",
+      "crc": "07",
+      "eof": "59",
+      "data_int": 255
+    },
+    "raw_line": "07-23 17:06:47.479 D/LTLogUnit(28643): ║ \tat com.tonwel.collection.feature.devicesession.DeviceSessionManager$getBleDeviceNotifyAction$1.onNotifySuccess(DeviceSessionManager.kt:233)"
+  },
+  {
+    "timestamp": "2026-07-23 17:06:47.382",
+    "raw_data": "44670201FF0759",
+    "parsed": {
+      "sof": "44",
+      "fc": "67",
+      "ac": "02",
+      "len": "01",
+      "data": "FF",
+      "crc": "07",
+      "eof": "59",
+      "data_int": 255
+    },
+    "raw_line": "07-23 17:06:47.479 D/LTLogUnit(28643): ║ \tonNotifySuccess: ---------------------- 打开通知成功"
+  },
+  {
+    "timestamp": "2026-07-23 17:06:47.462",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-23 17:06:47.577 D/BluetoothGatt(28643): onNotify() - Device=D6:7A:FC:**:**:** handle=44"
+  },
+  {
+    "timestamp": "2026-07-23 17:06:47.564",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-23 17:06:47.677 D/BluetoothGatt(28643): onNotify() - Device=D6:7A:FC:**:**:** handle=44"
+  },
+  {
+    "timestamp": "2026-07-23 17:06:47.662",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-23 17:06:47.778 D/BluetoothGatt(28643): onNotify() - Device=D6:7A:FC:**:**:** handle=44"
+  }
+]
