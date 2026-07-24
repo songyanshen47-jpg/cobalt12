@@ -53,76 +53,35 @@ def parse_volume_packet(packet_hex: str) -> dict:
         return {"valid": False, "error": str(e)}
 
 
-def check_volume_packet_in_logcat(device_id, timeout=3):
+def get_current_volume_packets_from_csv():
     """
-    从 logcat 检查是否有主音量数据包
-    返回: (是否找到, 数据包, 音量值)
-    """
-    result = subprocess.run(
-        f"adb -s {device_id} logcat -d -v time",
-        shell=True, capture_output=True,
-        timeout=timeout
-    )
-
-    try:
-        output = result.stdout.decode('utf-8', errors='ignore')
-    except:
-        output = result.stdout.decode('latin-1', errors='ignore')
-
-    if output:
-        lines = output.split('\n')
-        hex_pattern = r'[0-9A-F]{14,}'
-
-        for line in lines:
-            matches = re.findall(hex_pattern, line.upper())
-            for match in matches:
-                if match.startswith("44400102") and match.endswith("59"):
-                    parsed = parse_volume_packet(match)
-                    if parsed['valid']:
-                        return True, match, parsed['volume_db']
-
-    return False, None, None
-
-
-def read_all_volume_packets_from_logcat(device_id, timeout=5):
-    """
-    从 logcat 读取所有主音量数据包
+    从 write_data.csv 获取所有音量数据包
     返回: 数据包列表
     """
-    result = subprocess.run(
-        f"adb -s {device_id} logcat -d -v time",
-        shell=True, capture_output=True,
-        timeout=timeout
-    )
-
+    csv_file = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "bt_data", "write_data.csv")
     packets = []
+    if not os.path.exists(csv_file):
+        return packets
+
     try:
-        output = result.stdout.decode('utf-8', errors='ignore')
-    except:
-        output = result.stdout.decode('latin-1', errors='ignore')
-
-    if output:
-        lines = output.split('\n')
-        hex_pattern = r'[0-9A-F]{14,}'
-
-        for line in lines:
-            matches = re.findall(hex_pattern, line.upper())
-            for match in matches:
-                if match.startswith("44400102") and match.endswith("59"):
-                    parsed = parse_volume_packet(match)
-                    if parsed['valid']:
-                        # 提取时间戳
-                        timestamp = ""
-                        time_match = re.search(r'(\d{2}:\d{2}:\d{2}\.\d{3})', line)
-                        if time_match:
-                            timestamp = time_match.group(1)
-                        packets.append({
-                            'timestamp': timestamp,
-                            'raw': match,
-                            'data_int': parsed['data_int'],
-                            'volume_db': parsed['volume_db']
-                        })
-
+        with open(csv_file, 'r', encoding='utf-8') as f:
+            reader = csv.reader(f)
+            headers = next(reader, None)  # 跳过表头
+            for row in reader:
+                if len(row) >= 2:
+                    raw_data = row[1]
+                    # 判断是否是主音量数据包
+                    if raw_data.startswith("44400102") and raw_data.endswith("59"):
+                        parsed = parse_volume_packet(raw_data)
+                        if parsed['valid']:
+                            packets.append({
+                                'timestamp': row[0],
+                                'raw': raw_data,
+                                'data_int': parsed['data_int'],
+                                'volume_db': parsed['volume_db']
+                            })
+    except Exception as e:
+        pass
     return packets
 
 
@@ -186,27 +145,19 @@ def test_volume_sub_click(click_count=10, delay=0.5):
         eq_page = EquipmentListPage(driver, "COBALT 12")
         print(f"\n📋 已定位到设备卡片: COBALT 12")
 
-        # 6. 清空 logcat 准备抓包
-        print("\n🗑️ 清空 logcat 缓存...")
-        subprocess.run(f"adb -s {device_id} logcat -c", shell=True, capture_output=True)
+        # 6. 获取初始数据包
+        print("\n📡 获取初始音量 (从 write_data.csv 中读取)...")
         time.sleep(1)
-
-        # 7. 获取初始音量（点击前的音量）
-        print("\n📡 获取初始音量...")
-        time.sleep(1)
-        initial_packets = read_all_volume_packets_from_logcat(device_id, timeout=3)
+        initial_packets = get_current_volume_packets_from_csv()
+        current_packet_count = len(initial_packets)
         initial_volume = None
-        if initial_packets:
+        if current_packet_count > 0:
             initial_volume = initial_packets[-1]['volume_db']
-            print(f"   📊 初始音量: {initial_volume}dB")
+            print(f"   📊 初始音量: {initial_volume}dB (已记录 {current_packet_count} 个数据包)")
         else:
-            print("   ⚠️ 未捕获到初始音量数据包")
+            print("   ⚠️ 未捕获到初始音量数据包，请确保 start_monitor.py 正在运行")
 
-        # 8. 清空 logcat 准备点击测试
-        subprocess.run(f"adb -s {device_id} logcat -c", shell=True, capture_output=True)
-        time.sleep(1)
-
-        # 9. 连续点击音量减，实时验证
+        # 7. 连续点击音量减，实时验证
         print(f"\n🖱️ 开始连续点击音量减按钮 {click_count} 次（间隔 {delay} 秒）...")
         print("-" * 70)
         print(f"{'序号':<6} {'点击状态':<12} {'数据包':<30} {'音量':<10}")
@@ -225,20 +176,31 @@ def test_volume_sub_click(click_count=10, delay=0.5):
             else:
                 status = "❌ 失败"
 
-            # 等待数据写入
-            time.sleep(0.3)
-
-            # 检查是否有音量数据包被捕获
-            found, packet, volume = check_volume_packet_in_logcat(device_id, timeout=2)
+            # 轮询等待新数据写入 CSV (最多等待 2 秒)
+            timeout = 2.0
+            start_time = time.time()
+            found = False
+            packet = None
+            volume = None
+            
+            while time.time() - start_time < timeout:
+                current_packets = get_current_volume_packets_from_csv()
+                if len(current_packets) > current_packet_count:
+                    # 获取最新的一条音量数据
+                    new_packet = current_packets[-1]
+                    found = True
+                    packet = new_packet['raw']
+                    volume = new_packet['volume_db']
+                    current_packet_count = len(current_packets)
+                    break
+                time.sleep(0.1) # 100ms 轮询间隔
 
             if found and volume is not None:
                 captured_volumes.append(volume)
                 print(f"{i + 1:<6} {status:<12} {packet[:30]}...   {volume}dB")
             else:
-                print(f"{i + 1:<6} {status:<12} {'未捕获到数据包':<30} {'N/A':<10}")
+                print(f"{i + 1:<6} {status:<12} {'未捕获到新数据包':<30} {'N/A':<10}")
 
-            # 清空 logcat 准备下一次检查
-            subprocess.run(f"adb -s {device_id} logcat -c", shell=True, capture_output=True)
             time.sleep(delay)
 
         print("-" * 70)

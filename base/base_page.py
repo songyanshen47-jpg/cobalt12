@@ -39,6 +39,41 @@ class BasePage:
             log.error(f"查找元素失败: {locator}, 错误: {e}")
             return []
 
+    def swipe_find_element(self, locator, max_swipes=3, timeout=3):
+        """通过上下滑动屏幕来寻找被隐藏的元素"""
+        # 先尝试寻找
+        for _ in range(max_swipes):
+            try:
+                element = WebDriverWait(self.driver, timeout).until(
+                    EC.presence_of_element_located(locator)
+                )
+                if element.is_displayed():
+                    log.info(f"滑动查找成功: {locator}")
+                    return element
+            except:
+                pass
+            log.info(f"元素 {locator} 不可见，向上滑动屏幕查找...")
+            self.swipe_up()
+            time.sleep(1)
+            
+        # 如果往下没找到，可能在上面，反向滑一次
+        log.info(f"未找到 {locator}，尝试反向向下滑动屏幕...")
+        for _ in range(2):
+            self.swipe_down()
+            time.sleep(1)
+            try:
+                element = WebDriverWait(self.driver, timeout).until(
+                    EC.presence_of_element_located(locator)
+                )
+                if element.is_displayed():
+                    log.info(f"滑动查找成功: {locator}")
+                    return element
+            except:
+                pass
+                
+        # 如果还是不行，抛出常规查找异常
+        return self.find_element(locator, timeout=5)
+
     def click(self, locator, timeout=20):
         """点击元素"""
         try:

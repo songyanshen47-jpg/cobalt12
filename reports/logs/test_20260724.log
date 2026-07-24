@@ -1,0 +1,520 @@
+2026-07-24 09:03:14 - AppiumTest - INFO - 点击 COBALT 12 的音量降低按钮 (btn_sub)
+2026-07-24 09:03:14 - AppiumTest - INFO - 点击元素成功: ('xpath', '//android.widget.RelativeLayout[@resource-id="com.tonwel.cobalt:id/layout_paired_device"][.//android.widget.TextView[@resource-id="com.tonwel.cobalt:id/tv_paired_device_name" and @text="COBALT 12"]]//*[@resource-id="com.tonwel.cobalt:id/btn_sub"]')
+2026-07-24 09:03:15 - AppiumTest - INFO - 点击 COBALT 12 的音量降低按钮 (btn_sub)
+2026-07-24 09:03:16 - AppiumTest - INFO - 点击元素成功: ('xpath', '//android.widget.RelativeLayout[@resource-id="com.tonwel.cobalt:id/layout_paired_device"][.//android.widget.TextView[@resource-id="com.tonwel.cobalt:id/tv_paired_device_name" and @text="COBALT 12"]]//*[@resource-id="com.tonwel.cobalt:id/btn_sub"]')
+2026-07-24 09:03:17 - AppiumTest - INFO - 点击 COBALT 12 的音量降低按钮 (btn_sub)
+2026-07-24 09:03:17 - AppiumTest - INFO - 点击元素成功: ('xpath', '//android.widget.RelativeLayout[@resource-id="com.tonwel.cobalt:id/layout_paired_device"][.//android.widget.TextView[@resource-id="com.tonwel.cobalt:id/tv_paired_device_name" and @text="COBALT 12"]]//*[@resource-id="com.tonwel.cobalt:id/btn_sub"]')
+2026-07-24 09:03:18 - AppiumTest - INFO - 点击 COBALT 12 的音量降低按钮 (btn_sub)
+2026-07-24 09:03:18 - AppiumTest - INFO - 点击元素成功: ('xpath', '//android.widget.RelativeLayout[@resource-id="com.tonwel.cobalt:id/layout_paired_device"][.//android.widget.TextView[@resource-id="com.tonwel.cobalt:id/tv_paired_device_name" and @text="COBALT 12"]]//*[@resource-id="com.tonwel.cobalt:id/btn_sub"]')
+2026-07-24 09:03:20 - AppiumTest - INFO - 点击 COBALT 12 的音量降低按钮 (btn_sub)
+2026-07-24 09:03:20 - AppiumTest - INFO - 点击元素成功: ('xpath', '//android.widget.RelativeLayout[@resource-id="com.tonwel.cobalt:id/layout_paired_device"][.//android.widget.TextView[@resource-id="com.tonwel.cobalt:id/tv_paired_device_name" and @text="COBALT 12"]]//*[@resource-id="com.tonwel.cobalt:id/btn_sub"]')
+2026-07-24 09:03:21 - AppiumTest - INFO - 点击 COBALT 12 的音量降低按钮 (btn_sub)
+2026-07-24 09:03:21 - AppiumTest - INFO - 点击元素成功: ('xpath', '//android.widget.RelativeLayout[@resource-id="com.tonwel.cobalt:id/layout_paired_device"][.//android.widget.TextView[@resource-id="com.tonwel.cobalt:id/tv_paired_device_name" and @text="COBALT 12"]]//*[@resource-id="com.tonwel.cobalt:id/btn_sub"]')
+2026-07-24 09:03:22 - AppiumTest - INFO - 点击 COBALT 12 的音量降低按钮 (btn_sub)
+2026-07-24 09:03:22 - AppiumTest - INFO - 点击元素成功: ('xpath', '//android.widget.RelativeLayout[@resource-id="com.tonwel.cobalt:id/layout_paired_device"][.//android.widget.TextView[@resource-id="com.tonwel.cobalt:id/tv_paired_device_name" and @text="COBALT 12"]]//*[@resource-id="com.tonwel.cobalt:id/btn_sub"]')
+2026-07-24 09:03:24 - AppiumTest - INFO - 点击 COBALT 12 的音量降低按钮 (btn_sub)
+2026-07-24 09:03:24 - AppiumTest - INFO - 点击元素成功: ('xpath', '//android.widget.RelativeLayout[@resource-id="com.tonwel.cobalt:id/layout_paired_device"][.//android.widget.TextView[@resource-id="com.tonwel.cobalt:id/tv_paired_device_name" and @text="COBALT 12"]]//*[@resource-id="com.tonwel.cobalt:id/btn_sub"]')
+2026-07-24 09:03:25 - AppiumTest - INFO - 点击 COBALT 12 的音量降低按钮 (btn_sub)
+2026-07-24 09:03:25 - AppiumTest - INFO - 点击元素成功: ('xpath', '//android.widget.RelativeLayout[@resource-id="com.tonwel.cobalt:id/layout_paired_device"][.//android.widget.TextView[@resource-id="com.tonwel.cobalt:id/tv_paired_device_name" and @text="COBALT 12"]]//*[@resource-id="com.tonwel.cobalt:id/btn_sub"]')
+2026-07-24 09:03:26 - AppiumTest - INFO - 点击 COBALT 12 的音量降低按钮 (btn_sub)
+2026-07-24 09:03:26 - AppiumTest - INFO - 点击元素成功: ('xpath', '//android.widget.RelativeLayout[@resource-id="com.tonwel.cobalt:id/layout_paired_device"][.//android.widget.TextView[@resource-id="com.tonwel.cobalt:id/tv_paired_device_name" and @text="COBALT 12"]]//*[@resource-id="com.tonwel.cobalt:id/btn_sub"]')
+2026-07-24 09:16:21 - AppiumTest - INFO - 点击 COBALT 12 的音量降低按钮 (btn_sub)
+2026-07-24 09:16:22 - AppiumTest - INFO - 点击元素成功: ('xpath', '//android.widget.RelativeLayout[@resource-id="com.tonwel.cobalt:id/layout_paired_device"][.//android.widget.TextView[@resource-id="com.tonwel.cobalt:id/tv_paired_device_name" and @text="COBALT 12"]]//*[@resource-id="com.tonwel.cobalt:id/btn_sub"]')
+2026-07-24 09:16:23 - AppiumTest - INFO - 点击 COBALT 12 的音量降低按钮 (btn_sub)
+2026-07-24 09:16:23 - AppiumTest - INFO - 点击元素成功: ('xpath', '//android.widget.RelativeLayout[@resource-id="com.tonwel.cobalt:id/layout_paired_device"][.//android.widget.TextView[@resource-id="com.tonwel.cobalt:id/tv_paired_device_name" and @text="COBALT 12"]]//*[@resource-id="com.tonwel.cobalt:id/btn_sub"]')
+2026-07-24 09:16:24 - AppiumTest - INFO - 点击 COBALT 12 的音量降低按钮 (btn_sub)
+2026-07-24 09:16:24 - AppiumTest - INFO - 点击元素成功: ('xpath', '//android.widget.RelativeLayout[@resource-id="com.tonwel.cobalt:id/layout_paired_device"][.//android.widget.TextView[@resource-id="com.tonwel.cobalt:id/tv_paired_device_name" and @text="COBALT 12"]]//*[@resource-id="com.tonwel.cobalt:id/btn_sub"]')
+2026-07-24 09:16:26 - AppiumTest - INFO - 点击 COBALT 12 的音量降低按钮 (btn_sub)
+2026-07-24 09:16:26 - AppiumTest - INFO - 点击元素成功: ('xpath', '//android.widget.RelativeLayout[@resource-id="com.tonwel.cobalt:id/layout_paired_device"][.//android.widget.TextView[@resource-id="com.tonwel.cobalt:id/tv_paired_device_name" and @text="COBALT 12"]]//*[@resource-id="com.tonwel.cobalt:id/btn_sub"]')
+2026-07-24 09:16:27 - AppiumTest - INFO - 点击 COBALT 12 的音量降低按钮 (btn_sub)
+2026-07-24 09:16:27 - AppiumTest - INFO - 点击元素成功: ('xpath', '//android.widget.RelativeLayout[@resource-id="com.tonwel.cobalt:id/layout_paired_device"][.//android.widget.TextView[@resource-id="com.tonwel.cobalt:id/tv_paired_device_name" and @text="COBALT 12"]]//*[@resource-id="com.tonwel.cobalt:id/btn_sub"]')
+2026-07-24 09:16:28 - AppiumTest - INFO - 点击 COBALT 12 的音量降低按钮 (btn_sub)
+2026-07-24 09:16:29 - AppiumTest - INFO - 点击元素成功: ('xpath', '//android.widget.RelativeLayout[@resource-id="com.tonwel.cobalt:id/layout_paired_device"][.//android.widget.TextView[@resource-id="com.tonwel.cobalt:id/tv_paired_device_name" and @text="COBALT 12"]]//*[@resource-id="com.tonwel.cobalt:id/btn_sub"]')
+2026-07-24 09:16:30 - AppiumTest - INFO - 点击 COBALT 12 的音量降低按钮 (btn_sub)
+2026-07-24 09:16:30 - AppiumTest - INFO - 点击元素成功: ('xpath', '//android.widget.RelativeLayout[@resource-id="com.tonwel.cobalt:id/layout_paired_device"][.//android.widget.TextView[@resource-id="com.tonwel.cobalt:id/tv_paired_device_name" and @text="COBALT 12"]]//*[@resource-id="com.tonwel.cobalt:id/btn_sub"]')
+2026-07-24 09:16:31 - AppiumTest - INFO - 点击 COBALT 12 的音量降低按钮 (btn_sub)
+2026-07-24 09:16:31 - AppiumTest - INFO - 点击元素成功: ('xpath', '//android.widget.RelativeLayout[@resource-id="com.tonwel.cobalt:id/layout_paired_device"][.//android.widget.TextView[@resource-id="com.tonwel.cobalt:id/tv_paired_device_name" and @text="COBALT 12"]]//*[@resource-id="com.tonwel.cobalt:id/btn_sub"]')
+2026-07-24 09:16:32 - AppiumTest - INFO - 点击 COBALT 12 的音量降低按钮 (btn_sub)
+2026-07-24 09:16:32 - AppiumTest - INFO - 点击元素成功: ('xpath', '//android.widget.RelativeLayout[@resource-id="com.tonwel.cobalt:id/layout_paired_device"][.//android.widget.TextView[@resource-id="com.tonwel.cobalt:id/tv_paired_device_name" and @text="COBALT 12"]]//*[@resource-id="com.tonwel.cobalt:id/btn_sub"]')
+2026-07-24 09:16:34 - AppiumTest - INFO - 点击 COBALT 12 的音量降低按钮 (btn_sub)
+2026-07-24 09:16:34 - AppiumTest - INFO - 点击元素成功: ('xpath', '//android.widget.RelativeLayout[@resource-id="com.tonwel.cobalt:id/layout_paired_device"][.//android.widget.TextView[@resource-id="com.tonwel.cobalt:id/tv_paired_device_name" and @text="COBALT 12"]]//*[@resource-id="com.tonwel.cobalt:id/btn_sub"]')
+2026-07-24 09:21:37 - AppiumTest - INFO - 点击 COBALT 12 的音量降低按钮 (btn_sub)
+2026-07-24 09:21:37 - AppiumTest - INFO - 点击元素成功: ('xpath', '//android.widget.RelativeLayout[@resource-id="com.tonwel.cobalt:id/layout_paired_device"][.//android.widget.TextView[@resource-id="com.tonwel.cobalt:id/tv_paired_device_name" and @text="COBALT 12"]]//*[@resource-id="com.tonwel.cobalt:id/btn_sub"]')
+2026-07-24 09:21:38 - AppiumTest - INFO - 点击 COBALT 12 的音量降低按钮 (btn_sub)
+2026-07-24 09:21:38 - AppiumTest - INFO - 点击元素成功: ('xpath', '//android.widget.RelativeLayout[@resource-id="com.tonwel.cobalt:id/layout_paired_device"][.//android.widget.TextView[@resource-id="com.tonwel.cobalt:id/tv_paired_device_name" and @text="COBALT 12"]]//*[@resource-id="com.tonwel.cobalt:id/btn_sub"]')
+2026-07-24 09:21:39 - AppiumTest - INFO - 点击 COBALT 12 的音量降低按钮 (btn_sub)
+2026-07-24 09:21:39 - AppiumTest - INFO - 点击元素成功: ('xpath', '//android.widget.RelativeLayout[@resource-id="com.tonwel.cobalt:id/layout_paired_device"][.//android.widget.TextView[@resource-id="com.tonwel.cobalt:id/tv_paired_device_name" and @text="COBALT 12"]]//*[@resource-id="com.tonwel.cobalt:id/btn_sub"]')
+2026-07-24 09:21:40 - AppiumTest - INFO - 点击 COBALT 12 的音量降低按钮 (btn_sub)
+2026-07-24 09:21:40 - AppiumTest - INFO - 点击元素成功: ('xpath', '//android.widget.RelativeLayout[@resource-id="com.tonwel.cobalt:id/layout_paired_device"][.//android.widget.TextView[@resource-id="com.tonwel.cobalt:id/tv_paired_device_name" and @text="COBALT 12"]]//*[@resource-id="com.tonwel.cobalt:id/btn_sub"]')
+2026-07-24 09:21:40 - AppiumTest - INFO - 点击 COBALT 12 的音量降低按钮 (btn_sub)
+2026-07-24 09:21:41 - AppiumTest - INFO - 点击元素成功: ('xpath', '//android.widget.RelativeLayout[@resource-id="com.tonwel.cobalt:id/layout_paired_device"][.//android.widget.TextView[@resource-id="com.tonwel.cobalt:id/tv_paired_device_name" and @text="COBALT 12"]]//*[@resource-id="com.tonwel.cobalt:id/btn_sub"]')
+2026-07-24 09:21:41 - AppiumTest - INFO - 点击 COBALT 12 的音量降低按钮 (btn_sub)
+2026-07-24 09:21:42 - AppiumTest - INFO - 点击元素成功: ('xpath', '//android.widget.RelativeLayout[@resource-id="com.tonwel.cobalt:id/layout_paired_device"][.//android.widget.TextView[@resource-id="com.tonwel.cobalt:id/tv_paired_device_name" and @text="COBALT 12"]]//*[@resource-id="com.tonwel.cobalt:id/btn_sub"]')
+2026-07-24 09:21:42 - AppiumTest - INFO - 点击 COBALT 12 的音量降低按钮 (btn_sub)
+2026-07-24 09:21:42 - AppiumTest - INFO - 点击元素成功: ('xpath', '//android.widget.RelativeLayout[@resource-id="com.tonwel.cobalt:id/layout_paired_device"][.//android.widget.TextView[@resource-id="com.tonwel.cobalt:id/tv_paired_device_name" and @text="COBALT 12"]]//*[@resource-id="com.tonwel.cobalt:id/btn_sub"]')
+2026-07-24 09:21:43 - AppiumTest - INFO - 点击 COBALT 12 的音量降低按钮 (btn_sub)
+2026-07-24 09:21:43 - AppiumTest - INFO - 点击元素成功: ('xpath', '//android.widget.RelativeLayout[@resource-id="com.tonwel.cobalt:id/layout_paired_device"][.//android.widget.TextView[@resource-id="com.tonwel.cobalt:id/tv_paired_device_name" and @text="COBALT 12"]]//*[@resource-id="com.tonwel.cobalt:id/btn_sub"]')
+2026-07-24 09:21:44 - AppiumTest - INFO - 点击 COBALT 12 的音量降低按钮 (btn_sub)
+2026-07-24 09:21:44 - AppiumTest - INFO - 点击元素成功: ('xpath', '//android.widget.RelativeLayout[@resource-id="com.tonwel.cobalt:id/layout_paired_device"][.//android.widget.TextView[@resource-id="com.tonwel.cobalt:id/tv_paired_device_name" and @text="COBALT 12"]]//*[@resource-id="com.tonwel.cobalt:id/btn_sub"]')
+2026-07-24 09:21:45 - AppiumTest - INFO - 点击 COBALT 12 的音量降低按钮 (btn_sub)
+2026-07-24 09:21:45 - AppiumTest - INFO - 点击元素成功: ('xpath', '//android.widget.RelativeLayout[@resource-id="com.tonwel.cobalt:id/layout_paired_device"][.//android.widget.TextView[@resource-id="com.tonwel.cobalt:id/tv_paired_device_name" and @text="COBALT 12"]]//*[@resource-id="com.tonwel.cobalt:id/btn_sub"]')
+2026-07-24 15:18:15 - AppiumTest - INFO - 点击 Auto Dim 开关
+2026-07-24 15:18:16 - AppiumTest - INFO - 点击元素成功: ('id', 'com.tonwel.cobalt:id/btn_cobalt_setting_auto_dim')
+2026-07-24 15:18:16 - AppiumTest - INFO - 选择 Front LED: On
+2026-07-24 15:18:17 - AppiumTest - INFO - 点击元素成功: ('id', 'com.tonwel.cobalt:id/btn_cobalt_setting_frontLed_on')
+2026-07-24 15:18:17 - AppiumTest - INFO - 选择 Front LED: Off
+2026-07-24 15:18:17 - AppiumTest - INFO - 点击元素成功: ('id', 'com.tonwel.cobalt:id/btn_cobalt_setting_frontLed_off')
+2026-07-24 15:18:17 - AppiumTest - INFO - 选择 Front LED: Limit
+2026-07-24 15:18:18 - AppiumTest - INFO - 点击元素成功: ('id', 'com.tonwel.cobalt:id/btn_cobalt_setting_frontLed_limit')
+2026-07-24 15:18:18 - AppiumTest - INFO - 选择 Output Mode: Mixout
+2026-07-24 15:18:19 - AppiumTest - INFO - 点击元素成功: ('id', 'com.tonwel.cobalt:id/btn_cobalt_setting_output_mixout')
+2026-07-24 15:18:19 - AppiumTest - INFO - 选择 Output Mode: Linkout
+2026-07-24 15:18:20 - AppiumTest - INFO - 点击元素成功: ('id', 'com.tonwel.cobalt:id/btn_cobalt_setting_output_linkOut')
+2026-07-24 15:23:34 - AppiumTest - INFO - 点击 Auto Dim 开关
+2026-07-24 15:23:34 - AppiumTest - INFO - 点击元素成功: ('id', 'com.tonwel.cobalt:id/btn_cobalt_setting_auto_dim')
+2026-07-24 15:23:34 - AppiumTest - INFO - 选择 Front LED: On
+2026-07-24 15:23:35 - AppiumTest - INFO - 点击元素成功: ('id', 'com.tonwel.cobalt:id/btn_cobalt_setting_frontLed_on')
+2026-07-24 15:23:35 - AppiumTest - INFO - 选择 Front LED: Off
+2026-07-24 15:23:36 - AppiumTest - INFO - 点击元素成功: ('id', 'com.tonwel.cobalt:id/btn_cobalt_setting_frontLed_off')
+2026-07-24 15:23:36 - AppiumTest - INFO - 选择 Front LED: Limit
+2026-07-24 15:23:36 - AppiumTest - INFO - 点击元素成功: ('id', 'com.tonwel.cobalt:id/btn_cobalt_setting_frontLed_limit')
+2026-07-24 15:23:36 - AppiumTest - INFO - 选择 Output Mode: Mixout
+2026-07-24 15:23:37 - AppiumTest - INFO - 点击元素成功: ('id', 'com.tonwel.cobalt:id/btn_cobalt_setting_output_mixout')
+2026-07-24 15:23:37 - AppiumTest - INFO - 选择 Output Mode: Linkout
+2026-07-24 15:23:38 - AppiumTest - INFO - 点击元素成功: ('id', 'com.tonwel.cobalt:id/btn_cobalt_setting_output_linkOut')
+2026-07-24 15:23:38 - AppiumTest - INFO - 读取主页上显示的固件版本信息
+2026-07-24 15:23:38 - AppiumTest - INFO - 成功找到元素: ('id', 'com.tonwel.cobalt:id/tv_cobalt_setting_fir_version_msg')
+2026-07-24 15:23:38 - AppiumTest - INFO - 获取文本成功: Ver2.0.9
+2026-07-24 15:24:14 - AppiumTest - INFO - 点击 Auto Dim 开关
+2026-07-24 15:24:14 - AppiumTest - INFO - 点击元素成功: ('id', 'com.tonwel.cobalt:id/btn_cobalt_setting_auto_dim')
+2026-07-24 15:24:14 - AppiumTest - INFO - 选择 Front LED: On
+2026-07-24 15:24:16 - AppiumTest - INFO - 点击元素成功: ('id', 'com.tonwel.cobalt:id/btn_cobalt_setting_frontLed_on')
+2026-07-24 15:24:16 - AppiumTest - INFO - 选择 Front LED: Off
+2026-07-24 15:24:16 - AppiumTest - INFO - 点击元素成功: ('id', 'com.tonwel.cobalt:id/btn_cobalt_setting_frontLed_off')
+2026-07-24 15:24:16 - AppiumTest - INFO - 选择 Front LED: Limit
+2026-07-24 15:24:17 - AppiumTest - INFO - 点击元素成功: ('id', 'com.tonwel.cobalt:id/btn_cobalt_setting_frontLed_limit')
+2026-07-24 15:24:17 - AppiumTest - INFO - 选择 Output Mode: Mixout
+2026-07-24 15:24:17 - AppiumTest - INFO - 点击元素成功: ('id', 'com.tonwel.cobalt:id/btn_cobalt_setting_output_mixout')
+2026-07-24 15:24:17 - AppiumTest - INFO - 选择 Output Mode: Linkout
+2026-07-24 15:24:18 - AppiumTest - INFO - 点击元素成功: ('id', 'com.tonwel.cobalt:id/btn_cobalt_setting_output_linkOut')
+2026-07-24 15:24:18 - AppiumTest - INFO - 读取主页上显示的固件版本信息
+2026-07-24 15:24:18 - AppiumTest - INFO - 成功找到元素: ('id', 'com.tonwel.cobalt:id/tv_cobalt_setting_fir_version_msg')
+2026-07-24 15:24:18 - AppiumTest - INFO - 获取文本成功: Ver2.0.9
+2026-07-24 15:25:11 - AppiumTest - INFO - 选择放置模式: Pole
+2026-07-24 15:25:11 - AppiumTest - INFO - 点击元素成功: ('id', 'com.tonwel.cobalt:id/btn_cobalt_master_location_pole')
+2026-07-24 15:25:39 - AppiumTest - INFO - 选择放置模式: Pole
+2026-07-24 15:25:39 - AppiumTest - INFO - 点击元素成功: ('id', 'com.tonwel.cobalt:id/btn_cobalt_master_location_pole')
+2026-07-24 15:35:50 - AppiumTest - INFO - 选择放置模式: Pole
+2026-07-24 15:35:51 - AppiumTest - INFO - 点击元素成功: ('id', 'com.tonwel.cobalt:id/btn_cobalt_master_location_pole')
+2026-07-24 15:35:51 - AppiumTest - INFO - 选择放置模式: Monitor
+2026-07-24 15:35:51 - AppiumTest - INFO - 点击元素成功: ('id', 'com.tonwel.cobalt:id/btn_cobalt_master_location_monitor')
+2026-07-24 15:35:51 - AppiumTest - INFO - 选择放置模式: Bracket
+2026-07-24 15:35:52 - AppiumTest - INFO - 点击元素成功: ('id', 'com.tonwel.cobalt:id/btn_cobalt_master_location_bracket')
+2026-07-24 15:35:52 - AppiumTest - INFO - 选择音乐模式: Normal
+2026-07-24 15:35:53 - AppiumTest - INFO - 点击元素成功: ('id', 'com.tonwel.cobalt:id/btn_cobalt_master_normal_mode')
+2026-07-24 15:35:53 - AppiumTest - INFO - 选择音乐模式: Live
+2026-07-24 15:35:53 - AppiumTest - INFO - 点击元素成功: ('id', 'com.tonwel.cobalt:id/btn_cobalt_master_live_mode')
+2026-07-24 15:35:53 - AppiumTest - INFO - 选择音乐模式: Club
+2026-07-24 15:35:54 - AppiumTest - INFO - 点击元素成功: ('id', 'com.tonwel.cobalt:id/btn_cobalt_master_club_mode')
+2026-07-24 15:35:54 - AppiumTest - INFO - 选择音乐模式: Speech
+2026-07-24 15:35:55 - AppiumTest - INFO - 点击元素成功: ('id', 'com.tonwel.cobalt:id/btn_cobalt_master_speech_mode')
+2026-07-24 15:35:55 - AppiumTest - INFO - 将 Delay 条拖动到 0%
+2026-07-24 15:35:55 - AppiumTest - INFO - 成功找到元素: ('id', 'com.tonwel.cobalt:id/slider_cobalt_master_delay')
+2026-07-24 15:35:56 - AppiumTest - INFO - 成功找到元素: ('xpath', "//*[@resource-id='com.tonwel.cobalt:id/slider_cobalt_master_delay']/android.widget.ImageView[last()]")
+2026-07-24 15:35:58 - AppiumTest - INFO - 读取 Master 页面 Delay 值
+2026-07-24 15:35:58 - AppiumTest - INFO - 成功找到元素: ('id', 'com.tonwel.cobalt:id/tv_cobalt_master_delay_value')
+2026-07-24 15:35:58 - AppiumTest - INFO - 获取文本成功: 0.0m/0.0ms
+2026-07-24 15:36:37 - AppiumTest - INFO - 选择放置模式: Pole
+2026-07-24 15:36:37 - AppiumTest - INFO - 点击元素成功: ('id', 'com.tonwel.cobalt:id/btn_cobalt_master_location_pole')
+2026-07-24 15:36:37 - AppiumTest - INFO - 选择放置模式: Monitor
+2026-07-24 15:36:38 - AppiumTest - INFO - 点击元素成功: ('id', 'com.tonwel.cobalt:id/btn_cobalt_master_location_monitor')
+2026-07-24 15:36:38 - AppiumTest - INFO - 选择放置模式: Bracket
+2026-07-24 15:36:39 - AppiumTest - INFO - 点击元素成功: ('id', 'com.tonwel.cobalt:id/btn_cobalt_master_location_bracket')
+2026-07-24 15:36:39 - AppiumTest - INFO - 选择音乐模式: Normal
+2026-07-24 15:36:39 - AppiumTest - INFO - 点击元素成功: ('id', 'com.tonwel.cobalt:id/btn_cobalt_master_normal_mode')
+2026-07-24 15:36:40 - AppiumTest - INFO - 选择音乐模式: Live
+2026-07-24 15:36:40 - AppiumTest - INFO - 点击元素成功: ('id', 'com.tonwel.cobalt:id/btn_cobalt_master_live_mode')
+2026-07-24 15:36:40 - AppiumTest - INFO - 选择音乐模式: Club
+2026-07-24 15:36:41 - AppiumTest - INFO - 点击元素成功: ('id', 'com.tonwel.cobalt:id/btn_cobalt_master_club_mode')
+2026-07-24 15:36:41 - AppiumTest - INFO - 选择音乐模式: Speech
+2026-07-24 15:36:41 - AppiumTest - INFO - 点击元素成功: ('id', 'com.tonwel.cobalt:id/btn_cobalt_master_speech_mode')
+2026-07-24 15:36:42 - AppiumTest - INFO - 将 Delay 条拖动到 0%
+2026-07-24 15:36:42 - AppiumTest - INFO - 成功找到元素: ('id', 'com.tonwel.cobalt:id/slider_cobalt_master_delay')
+2026-07-24 15:36:42 - AppiumTest - INFO - 成功找到元素: ('xpath', "//*[@resource-id='com.tonwel.cobalt:id/slider_cobalt_master_delay']/android.widget.ImageView[last()]")
+2026-07-24 15:36:44 - AppiumTest - INFO - 读取 Master 页面 Delay 值
+2026-07-24 15:36:44 - AppiumTest - INFO - 成功找到元素: ('id', 'com.tonwel.cobalt:id/tv_cobalt_master_delay_value')
+2026-07-24 15:36:45 - AppiumTest - INFO - 获取文本成功: 0.0m/0.0ms
+2026-07-24 15:36:45 - AppiumTest - INFO - 将 Delay 条拖动到 50%
+2026-07-24 15:36:45 - AppiumTest - INFO - 成功找到元素: ('id', 'com.tonwel.cobalt:id/slider_cobalt_master_delay')
+2026-07-24 15:36:45 - AppiumTest - INFO - 成功找到元素: ('xpath', "//*[@resource-id='com.tonwel.cobalt:id/slider_cobalt_master_delay']/android.widget.ImageView[last()]")
+2026-07-24 15:36:47 - AppiumTest - INFO - 读取 Master 页面 Delay 值
+2026-07-24 15:36:47 - AppiumTest - INFO - 成功找到元素: ('id', 'com.tonwel.cobalt:id/tv_cobalt_master_delay_value')
+2026-07-24 15:36:47 - AppiumTest - INFO - 获取文本成功: 0.0m/0.0ms
+2026-07-24 15:52:35 - AppiumTest - INFO - 选择放置模式: Pole
+2026-07-24 15:52:35 - AppiumTest - INFO - 点击元素成功: ('id', 'com.tonwel.cobalt:id/btn_cobalt_master_location_pole')
+2026-07-24 15:52:35 - AppiumTest - INFO - 选择放置模式: Monitor
+2026-07-24 15:52:36 - AppiumTest - INFO - 点击元素成功: ('id', 'com.tonwel.cobalt:id/btn_cobalt_master_location_monitor')
+2026-07-24 15:52:36 - AppiumTest - INFO - 选择放置模式: Bracket
+2026-07-24 15:52:37 - AppiumTest - INFO - 点击元素成功: ('id', 'com.tonwel.cobalt:id/btn_cobalt_master_location_bracket')
+2026-07-24 15:52:37 - AppiumTest - INFO - 选择音乐模式: Normal
+2026-07-24 15:52:37 - AppiumTest - INFO - 点击元素成功: ('id', 'com.tonwel.cobalt:id/btn_cobalt_master_normal_mode')
+2026-07-24 15:52:38 - AppiumTest - INFO - 选择音乐模式: Live
+2026-07-24 15:52:38 - AppiumTest - INFO - 点击元素成功: ('id', 'com.tonwel.cobalt:id/btn_cobalt_master_live_mode')
+2026-07-24 15:52:38 - AppiumTest - INFO - 选择音乐模式: Club
+2026-07-24 15:52:39 - AppiumTest - INFO - 点击元素成功: ('id', 'com.tonwel.cobalt:id/btn_cobalt_master_club_mode')
+2026-07-24 15:52:39 - AppiumTest - INFO - 选择音乐模式: Speech
+2026-07-24 15:52:39 - AppiumTest - INFO - 点击元素成功: ('id', 'com.tonwel.cobalt:id/btn_cobalt_master_speech_mode')
+2026-07-24 15:52:40 - AppiumTest - INFO - 将 Delay 条拖动到 0%
+2026-07-24 15:52:42 - AppiumTest - INFO - 读取 Master 页面 Delay 值
+2026-07-24 15:52:42 - AppiumTest - INFO - 成功找到元素: ('id', 'com.tonwel.cobalt:id/tv_cobalt_master_delay_value')
+2026-07-24 15:52:42 - AppiumTest - INFO - 获取文本成功: 0.0m/0.0ms
+2026-07-24 15:52:42 - AppiumTest - INFO - 将 Delay 条拖动到 50%
+2026-07-24 15:52:45 - AppiumTest - INFO - 读取 Master 页面 Delay 值
+2026-07-24 15:52:45 - AppiumTest - INFO - 成功找到元素: ('id', 'com.tonwel.cobalt:id/tv_cobalt_master_delay_value')
+2026-07-24 15:52:45 - AppiumTest - INFO - 获取文本成功: 50.0m/147.1ms
+2026-07-24 15:52:45 - AppiumTest - INFO - 将 Delay 条拖动到 100%
+2026-07-24 15:52:47 - AppiumTest - INFO - 读取 Master 页面 Delay 值
+2026-07-24 15:52:47 - AppiumTest - INFO - 成功找到元素: ('id', 'com.tonwel.cobalt:id/tv_cobalt_master_delay_value')
+2026-07-24 15:52:47 - AppiumTest - INFO - 获取文本成功: 100.0m/294.1ms
+2026-07-24 15:52:47 - AppiumTest - INFO - 将 HPF 条拖动到 0%
+2026-07-24 15:59:19 - AppiumTest - INFO - 选择放置模式: Pole
+2026-07-24 15:59:19 - AppiumTest - INFO - 点击元素成功: ('id', 'com.tonwel.cobalt:id/btn_cobalt_master_location_pole')
+2026-07-24 15:59:19 - AppiumTest - INFO - 选择放置模式: Monitor
+2026-07-24 15:59:20 - AppiumTest - INFO - 点击元素成功: ('id', 'com.tonwel.cobalt:id/btn_cobalt_master_location_monitor')
+2026-07-24 15:59:20 - AppiumTest - INFO - 选择放置模式: Bracket
+2026-07-24 15:59:21 - AppiumTest - INFO - 点击元素成功: ('id', 'com.tonwel.cobalt:id/btn_cobalt_master_location_bracket')
+2026-07-24 15:59:21 - AppiumTest - INFO - 选择音乐模式: Normal
+2026-07-24 15:59:21 - AppiumTest - INFO - 点击元素成功: ('id', 'com.tonwel.cobalt:id/btn_cobalt_master_normal_mode')
+2026-07-24 15:59:21 - AppiumTest - INFO - 选择音乐模式: Live
+2026-07-24 15:59:23 - AppiumTest - INFO - 点击元素成功: ('id', 'com.tonwel.cobalt:id/btn_cobalt_master_live_mode')
+2026-07-24 15:59:23 - AppiumTest - INFO - 选择音乐模式: Club
+2026-07-24 15:59:23 - AppiumTest - INFO - 点击元素成功: ('id', 'com.tonwel.cobalt:id/btn_cobalt_master_club_mode')
+2026-07-24 15:59:23 - AppiumTest - INFO - 选择音乐模式: Speech
+2026-07-24 15:59:24 - AppiumTest - INFO - 点击元素成功: ('id', 'com.tonwel.cobalt:id/btn_cobalt_master_speech_mode')
+2026-07-24 15:59:24 - AppiumTest - INFO - 将 Delay 条拖动到 0%
+2026-07-24 15:59:24 - AppiumTest - INFO - 滑动查找成功: ('id', 'com.tonwel.cobalt:id/slider_cobalt_master_delay')
+2026-07-24 15:59:27 - AppiumTest - INFO - 读取 Master 页面 Delay 值
+2026-07-24 15:59:27 - AppiumTest - INFO - 成功找到元素: ('id', 'com.tonwel.cobalt:id/tv_cobalt_master_delay_value')
+2026-07-24 15:59:27 - AppiumTest - INFO - 获取文本成功: 0.0m/0.0ms
+2026-07-24 15:59:27 - AppiumTest - INFO - 将 Delay 条拖动到 50%
+2026-07-24 15:59:27 - AppiumTest - INFO - 滑动查找成功: ('id', 'com.tonwel.cobalt:id/slider_cobalt_master_delay')
+2026-07-24 15:59:29 - AppiumTest - INFO - 读取 Master 页面 Delay 值
+2026-07-24 15:59:29 - AppiumTest - INFO - 成功找到元素: ('id', 'com.tonwel.cobalt:id/tv_cobalt_master_delay_value')
+2026-07-24 15:59:29 - AppiumTest - INFO - 获取文本成功: 50.9m/149.7ms
+2026-07-24 15:59:29 - AppiumTest - INFO - 将 Delay 条拖动到 100%
+2026-07-24 15:59:29 - AppiumTest - INFO - 滑动查找成功: ('id', 'com.tonwel.cobalt:id/slider_cobalt_master_delay')
+2026-07-24 15:59:32 - AppiumTest - INFO - 读取 Master 页面 Delay 值
+2026-07-24 15:59:32 - AppiumTest - INFO - 成功找到元素: ('id', 'com.tonwel.cobalt:id/tv_cobalt_master_delay_value')
+2026-07-24 15:59:32 - AppiumTest - INFO - 获取文本成功: 100.0m/294.1ms
+2026-07-24 15:59:32 - AppiumTest - INFO - 将 HPF 条拖动到 0%
+2026-07-24 15:59:32 - AppiumTest - INFO - 滑动查找成功: ('id', 'com.tonwel.cobalt:id/slider_cobalt_master_hpf')
+2026-07-24 15:59:34 - AppiumTest - INFO - 读取 Master 页面 HPF 值
+2026-07-24 15:59:34 - AppiumTest - INFO - 成功找到元素: ('id', 'com.tonwel.cobalt:id/tv_cobalt_master_hpf_value')
+2026-07-24 15:59:34 - AppiumTest - INFO - 获取文本成功: 20Hz
+2026-07-24 15:59:34 - AppiumTest - INFO - 将 HPF 条拖动到 100%
+2026-07-24 15:59:34 - AppiumTest - INFO - 滑动查找成功: ('id', 'com.tonwel.cobalt:id/slider_cobalt_master_hpf')
+2026-07-24 15:59:36 - AppiumTest - INFO - 读取 Master 页面 HPF 值
+2026-07-24 15:59:36 - AppiumTest - INFO - 成功找到元素: ('id', 'com.tonwel.cobalt:id/tv_cobalt_master_hpf_value')
+2026-07-24 15:59:36 - AppiumTest - INFO - 获取文本成功: 150Hz
+2026-07-24 16:00:54 - AppiumTest - INFO - 点击 Ducking 总开关 (Switch)
+2026-07-24 16:00:55 - AppiumTest - INFO - 点击元素成功: ('id', 'com.tonwel.cobalt:id/btn_cobalt_ducking_switch')
+2026-07-24 16:00:55 - AppiumTest - INFO - 选择 Ducking Source 为 CH1
+2026-07-24 16:00:55 - AppiumTest - INFO - 点击元素成功: ('id', 'com.tonwel.cobalt:id/btn_cobalt_ducking_ch1')
+2026-07-24 16:00:55 - AppiumTest - INFO - 选择 Ducking Source 为 CH2
+2026-07-24 16:00:56 - AppiumTest - INFO - 点击元素成功: ('id', 'com.tonwel.cobalt:id/btn_cobalt_ducking_ch2')
+2026-07-24 16:00:56 - AppiumTest - INFO - 选择 Ducking Source 为 CH1+CH2
+2026-07-24 16:00:57 - AppiumTest - INFO - 点击元素成功: ('id', 'com.tonwel.cobalt:id/btn_cobalt_ducking_ch1_2')
+2026-07-24 16:00:57 - AppiumTest - INFO - 将 Threshold 条拖动到 0%
+2026-07-24 16:00:57 - AppiumTest - INFO - 滑动查找成功: ('id', 'com.tonwel.cobalt:id/slider_cobalt_ducking_threshold')
+2026-07-24 16:00:59 - AppiumTest - INFO - 读取 Ducking 页面 Threshold 值
+2026-07-24 16:00:59 - AppiumTest - INFO - 成功找到元素: ('id', 'com.tonwel.cobalt:id/tv_cobalt_ducking_threshold_value')
+2026-07-24 16:00:59 - AppiumTest - INFO - 获取文本成功: -70 dB
+2026-07-24 16:00:59 - AppiumTest - INFO - 将 Threshold 条拖动到 100%
+2026-07-24 16:01:00 - AppiumTest - INFO - 滑动查找成功: ('id', 'com.tonwel.cobalt:id/slider_cobalt_ducking_threshold')
+2026-07-24 16:01:02 - AppiumTest - INFO - 读取 Ducking 页面 Threshold 值
+2026-07-24 16:01:02 - AppiumTest - INFO - 成功找到元素: ('id', 'com.tonwel.cobalt:id/tv_cobalt_ducking_threshold_value')
+2026-07-24 16:01:02 - AppiumTest - INFO - 获取文本成功: -67 dB
+2026-07-24 16:01:02 - AppiumTest - INFO - 将 Range 条拖动到 0%
+2026-07-24 16:01:02 - AppiumTest - INFO - 滑动查找成功: ('id', 'com.tonwel.cobalt:id/slider_cobalt_ducking_range')
+2026-07-24 16:01:04 - AppiumTest - INFO - 读取 Ducking 页面 Range 值
+2026-07-24 16:01:04 - AppiumTest - INFO - 成功找到元素: ('id', 'com.tonwel.cobalt:id/tv_cobalt_ducking_range_value')
+2026-07-24 16:01:04 - AppiumTest - INFO - 获取文本成功: -70 dB
+2026-07-24 16:01:04 - AppiumTest - INFO - 将 Range 条拖动到 100%
+2026-07-24 16:01:04 - AppiumTest - INFO - 滑动查找成功: ('id', 'com.tonwel.cobalt:id/slider_cobalt_ducking_range')
+2026-07-24 16:01:06 - AppiumTest - INFO - 读取 Ducking 页面 Range 值
+2026-07-24 16:01:06 - AppiumTest - INFO - 成功找到元素: ('id', 'com.tonwel.cobalt:id/tv_cobalt_ducking_range_value')
+2026-07-24 16:01:06 - AppiumTest - INFO - 获取文本成功: 0 dB
+2026-07-24 16:01:06 - AppiumTest - INFO - 将 Release 条拖动到 0%
+2026-07-24 16:01:06 - AppiumTest - INFO - 滑动查找成功: ('id', 'com.tonwel.cobalt:id/slider_cobalt_ducking_release')
+2026-07-24 16:01:08 - AppiumTest - INFO - 读取 Ducking 页面 Release 值
+2026-07-24 16:01:08 - AppiumTest - INFO - 成功找到元素: ('id', 'com.tonwel.cobalt:id/tv_cobalt_ducking_release_value')
+2026-07-24 16:01:08 - AppiumTest - INFO - 获取文本成功: 10 ms
+2026-07-24 16:01:08 - AppiumTest - INFO - 将 Release 条拖动到 100%
+2026-07-24 16:01:08 - AppiumTest - INFO - 滑动查找成功: ('id', 'com.tonwel.cobalt:id/slider_cobalt_ducking_release')
+2026-07-24 16:01:11 - AppiumTest - INFO - 读取 Ducking 页面 Release 值
+2026-07-24 16:01:11 - AppiumTest - INFO - 成功找到元素: ('id', 'com.tonwel.cobalt:id/tv_cobalt_ducking_release_value')
+2026-07-24 16:01:11 - AppiumTest - INFO - 获取文本成功: 1000 ms
+2026-07-24 16:02:03 - AppiumTest - INFO - 点击 Ducking 总开关 (Switch)
+2026-07-24 16:02:03 - AppiumTest - INFO - 点击元素成功: ('id', 'com.tonwel.cobalt:id/btn_cobalt_ducking_switch')
+2026-07-24 16:02:03 - AppiumTest - INFO - 选择 Ducking Source 为 CH1
+2026-07-24 16:02:03 - AppiumTest - INFO - 点击元素成功: ('id', 'com.tonwel.cobalt:id/btn_cobalt_ducking_ch1')
+2026-07-24 16:02:04 - AppiumTest - INFO - 选择 Ducking Source 为 CH2
+2026-07-24 16:02:04 - AppiumTest - INFO - 点击元素成功: ('id', 'com.tonwel.cobalt:id/btn_cobalt_ducking_ch2')
+2026-07-24 16:02:04 - AppiumTest - INFO - 选择 Ducking Source 为 CH1+CH2
+2026-07-24 16:02:05 - AppiumTest - INFO - 点击元素成功: ('id', 'com.tonwel.cobalt:id/btn_cobalt_ducking_ch1_2')
+2026-07-24 16:02:05 - AppiumTest - INFO - 将 Threshold 条拖动到 0%
+2026-07-24 16:02:05 - AppiumTest - INFO - 滑动查找成功: ('id', 'com.tonwel.cobalt:id/slider_cobalt_ducking_threshold')
+2026-07-24 16:02:08 - AppiumTest - INFO - 读取 Ducking 页面 Threshold 值
+2026-07-24 16:02:08 - AppiumTest - INFO - 成功找到元素: ('id', 'com.tonwel.cobalt:id/tv_cobalt_ducking_threshold_value')
+2026-07-24 16:02:08 - AppiumTest - INFO - 获取文本成功: -70 dB
+2026-07-24 16:02:08 - AppiumTest - INFO - 将 Threshold 条拖动到 100%
+2026-07-24 16:02:08 - AppiumTest - INFO - 滑动查找成功: ('id', 'com.tonwel.cobalt:id/slider_cobalt_ducking_threshold')
+2026-07-24 16:02:10 - AppiumTest - INFO - 读取 Ducking 页面 Threshold 值
+2026-07-24 16:02:10 - AppiumTest - INFO - 成功找到元素: ('id', 'com.tonwel.cobalt:id/tv_cobalt_ducking_threshold_value')
+2026-07-24 16:02:10 - AppiumTest - INFO - 获取文本成功: 0 dB
+2026-07-24 16:02:10 - AppiumTest - INFO - 将 Range 条拖动到 0%
+2026-07-24 16:02:10 - AppiumTest - INFO - 滑动查找成功: ('id', 'com.tonwel.cobalt:id/slider_cobalt_ducking_range')
+2026-07-24 16:02:12 - AppiumTest - INFO - 读取 Ducking 页面 Range 值
+2026-07-24 16:02:12 - AppiumTest - INFO - 成功找到元素: ('id', 'com.tonwel.cobalt:id/tv_cobalt_ducking_range_value')
+2026-07-24 16:02:12 - AppiumTest - INFO - 获取文本成功: -70 dB
+2026-07-24 16:02:12 - AppiumTest - INFO - 将 Range 条拖动到 100%
+2026-07-24 16:02:12 - AppiumTest - INFO - 滑动查找成功: ('id', 'com.tonwel.cobalt:id/slider_cobalt_ducking_range')
+2026-07-24 16:02:14 - AppiumTest - INFO - 读取 Ducking 页面 Range 值
+2026-07-24 16:02:15 - AppiumTest - INFO - 成功找到元素: ('id', 'com.tonwel.cobalt:id/tv_cobalt_ducking_range_value')
+2026-07-24 16:02:15 - AppiumTest - INFO - 获取文本成功: 0 dB
+2026-07-24 16:02:15 - AppiumTest - INFO - 将 Release 条拖动到 0%
+2026-07-24 16:02:15 - AppiumTest - INFO - 滑动查找成功: ('id', 'com.tonwel.cobalt:id/slider_cobalt_ducking_release')
+2026-07-24 16:02:17 - AppiumTest - INFO - 读取 Ducking 页面 Release 值
+2026-07-24 16:02:17 - AppiumTest - INFO - 成功找到元素: ('id', 'com.tonwel.cobalt:id/tv_cobalt_ducking_release_value')
+2026-07-24 16:02:17 - AppiumTest - INFO - 获取文本成功: 10 ms
+2026-07-24 16:02:17 - AppiumTest - INFO - 将 Release 条拖动到 100%
+2026-07-24 16:02:17 - AppiumTest - INFO - 滑动查找成功: ('id', 'com.tonwel.cobalt:id/slider_cobalt_ducking_release')
+2026-07-24 16:02:19 - AppiumTest - INFO - 读取 Ducking 页面 Release 值
+2026-07-24 16:02:19 - AppiumTest - INFO - 成功找到元素: ('id', 'com.tonwel.cobalt:id/tv_cobalt_ducking_release_value')
+2026-07-24 16:02:19 - AppiumTest - INFO - 获取文本成功: 1000 ms
+2026-07-24 16:03:53 - AppiumTest - INFO - 获取所有场景名称
+2026-07-24 16:03:53 - AppiumTest - INFO - 成功找到 3 个元素: ('id', 'com.tonwel.cobalt:id/tv_scene_name')
+2026-07-24 16:03:54 - AppiumTest - INFO - 点击添加场景按钮 (+)
+2026-07-24 16:03:54 - AppiumTest - INFO - 点击元素成功: ('id', 'com.tonwel.cobalt:id/btn_scene_add')
+2026-07-24 16:03:55 - AppiumTest - INFO - 读取添加弹窗的标题
+2026-07-24 16:03:55 - AppiumTest - INFO - 成功找到元素: ('id', 'com.tonwel.cobalt:id/tv_title')
+2026-07-24 16:03:55 - AppiumTest - INFO - 获取文本成功: Save Scene Copy
+2026-07-24 16:03:55 - AppiumTest - INFO - 点击输入框并输入新场景名称: AutoTest_Scene
+2026-07-24 16:03:55 - AppiumTest - INFO - 成功找到元素: ('id', 'com.tonwel.cobalt:id/et_scene_name')
+2026-07-24 16:03:56 - AppiumTest - INFO - 输入文字成功: AutoTest_Scene
+2026-07-24 16:03:56 - AppiumTest - INFO - 点击添加弹窗的 OK 按钮
+2026-07-24 16:03:57 - AppiumTest - INFO - 点击元素成功: ('id', 'com.tonwel.cobalt:id/btn_save_scene_ok')
+2026-07-24 16:03:58 - AppiumTest - INFO - 获取所有场景名称
+2026-07-24 16:03:58 - AppiumTest - INFO - 成功找到 4 个元素: ('id', 'com.tonwel.cobalt:id/tv_scene_name')
+2026-07-24 16:07:11 - AppiumTest - INFO - 获取所有场景名称
+2026-07-24 16:07:11 - AppiumTest - INFO - 成功找到 4 个元素: ('id', 'com.tonwel.cobalt:id/tv_scene_name')
+2026-07-24 16:07:11 - AppiumTest - INFO - 点击添加场景按钮 (+)
+2026-07-24 16:07:11 - AppiumTest - INFO - 点击元素成功: ('id', 'com.tonwel.cobalt:id/btn_scene_add')
+2026-07-24 16:07:12 - AppiumTest - INFO - 读取添加弹窗的标题
+2026-07-24 16:07:12 - AppiumTest - INFO - 成功找到元素: ('id', 'com.tonwel.cobalt:id/tv_title')
+2026-07-24 16:07:12 - AppiumTest - INFO - 获取文本成功: Save Scene Copy
+2026-07-24 16:07:12 - AppiumTest - INFO - 点击输入框并输入新场景名称: AutoTest
+2026-07-24 16:07:12 - AppiumTest - INFO - 成功找到元素: ('id', 'com.tonwel.cobalt:id/et_scene_name')
+2026-07-24 16:07:14 - AppiumTest - INFO - 输入文字成功: AutoTest
+2026-07-24 16:07:14 - AppiumTest - INFO - 点击添加弹窗的 OK 按钮
+2026-07-24 16:07:14 - AppiumTest - INFO - 点击元素成功: ('id', 'com.tonwel.cobalt:id/btn_save_scene_ok')
+2026-07-24 16:07:15 - AppiumTest - INFO - 获取所有场景名称
+2026-07-24 16:07:16 - AppiumTest - INFO - 成功找到 5 个元素: ('id', 'com.tonwel.cobalt:id/tv_scene_name')
+2026-07-24 16:07:16 - AppiumTest - INFO - 获取所有场景名称
+2026-07-24 16:07:16 - AppiumTest - INFO - 成功找到 5 个元素: ('id', 'com.tonwel.cobalt:id/tv_scene_name')
+2026-07-24 16:07:16 - AppiumTest - INFO - 点击场景: AutoTest
+2026-07-24 16:07:16 - AppiumTest - INFO - 点击元素成功: ('xpath', "//android.widget.RelativeLayout[@resource-id='com.tonwel.cobalt:id/layout_scene'][.//android.widget.TextView[@resource-id='com.tonwel.cobalt:id/tv_scene_name' and @text='AutoTest']]")
+2026-07-24 16:07:17 - AppiumTest - INFO - 获取所有场景名称
+2026-07-24 16:07:28 - AppiumTest - INFO - 成功找到 5 个元素: ('id', 'com.tonwel.cobalt:id/tv_scene_name')
+2026-07-24 16:07:28 - AppiumTest - INFO - 点击删除场景: AutoTest
+2026-07-24 16:07:28 - AppiumTest - INFO - 点击元素成功: ('xpath', "//android.widget.RelativeLayout[@resource-id='com.tonwel.cobalt:id/layout_scene'][.//android.widget.TextView[@resource-id='com.tonwel.cobalt:id/tv_scene_name' and @text='AutoTest']]//android.widget.ImageView[@resource-id='com.tonwel.cobalt:id/btn_scene_del']")
+2026-07-24 16:07:29 - AppiumTest - INFO - 点击删除弹窗的 Cancel 按钮
+2026-07-24 16:07:30 - AppiumTest - INFO - 点击元素成功: ('id', 'com.tonwel.cobalt:id/btn_invalid_popup_black')
+2026-07-24 16:07:31 - AppiumTest - INFO - 获取所有场景名称
+2026-07-24 16:07:31 - AppiumTest - INFO - 成功找到 5 个元素: ('id', 'com.tonwel.cobalt:id/tv_scene_name')
+2026-07-24 16:07:31 - AppiumTest - INFO - 获取所有场景名称
+2026-07-24 16:07:31 - AppiumTest - INFO - 成功找到 5 个元素: ('id', 'com.tonwel.cobalt:id/tv_scene_name')
+2026-07-24 16:07:31 - AppiumTest - INFO - 点击删除场景: AutoTest
+2026-07-24 16:07:32 - AppiumTest - INFO - 点击元素成功: ('xpath', "//android.widget.RelativeLayout[@resource-id='com.tonwel.cobalt:id/layout_scene'][.//android.widget.TextView[@resource-id='com.tonwel.cobalt:id/tv_scene_name' and @text='AutoTest']]//android.widget.ImageView[@resource-id='com.tonwel.cobalt:id/btn_scene_del']")
+2026-07-24 16:07:33 - AppiumTest - INFO - 读取删除确认弹窗提示词
+2026-07-24 16:07:33 - AppiumTest - INFO - 成功找到元素: ('id', 'com.tonwel.cobalt:id/tv_invalid_popup_msg')
+2026-07-24 16:07:33 - AppiumTest - INFO - 获取文本成功: Scenario 'AutoTest' will be deleted. Are you sure?
+2026-07-24 16:07:33 - AppiumTest - INFO - 点击删除弹窗的 OK 按钮
+2026-07-24 16:07:33 - AppiumTest - INFO - 点击元素成功: ('id', 'com.tonwel.cobalt:id/btn_invalid_popup_green')
+2026-07-24 16:07:34 - AppiumTest - INFO - 获取所有场景名称
+2026-07-24 16:07:34 - AppiumTest - INFO - 成功找到 4 个元素: ('id', 'com.tonwel.cobalt:id/tv_scene_name')
+2026-07-24 16:08:44 - AppiumTest - INFO - 获取所有场景名称
+2026-07-24 16:08:44 - AppiumTest - INFO - 成功找到 4 个元素: ('id', 'com.tonwel.cobalt:id/tv_scene_name')
+2026-07-24 16:08:44 - AppiumTest - INFO - 点击添加场景按钮 (+)
+2026-07-24 16:08:44 - AppiumTest - INFO - 点击元素成功: ('id', 'com.tonwel.cobalt:id/btn_scene_add')
+2026-07-24 16:08:45 - AppiumTest - INFO - 读取添加弹窗的标题
+2026-07-24 16:08:45 - AppiumTest - INFO - 成功找到元素: ('id', 'com.tonwel.cobalt:id/tv_title')
+2026-07-24 16:08:45 - AppiumTest - INFO - 获取文本成功: Save Scene Copy
+2026-07-24 16:08:45 - AppiumTest - INFO - 点击输入框并输入新场景名称: AutoTest
+2026-07-24 16:08:45 - AppiumTest - INFO - 成功找到元素: ('id', 'com.tonwel.cobalt:id/et_scene_name')
+2026-07-24 16:08:47 - AppiumTest - INFO - 输入文字成功: AutoTest
+2026-07-24 16:08:47 - AppiumTest - INFO - 点击添加弹窗的 OK 按钮
+2026-07-24 16:08:48 - AppiumTest - INFO - 点击元素成功: ('id', 'com.tonwel.cobalt:id/btn_save_scene_ok')
+2026-07-24 16:08:49 - AppiumTest - INFO - 获取所有场景名称
+2026-07-24 16:08:49 - AppiumTest - INFO - 成功找到 5 个元素: ('id', 'com.tonwel.cobalt:id/tv_scene_name')
+2026-07-24 16:08:49 - AppiumTest - INFO - 获取所有场景名称
+2026-07-24 16:08:49 - AppiumTest - INFO - 成功找到 5 个元素: ('id', 'com.tonwel.cobalt:id/tv_scene_name')
+2026-07-24 16:08:49 - AppiumTest - INFO - 点击场景: AutoTest
+2026-07-24 16:08:50 - AppiumTest - INFO - 点击元素成功: ('xpath', "//android.widget.RelativeLayout[@resource-id='com.tonwel.cobalt:id/layout_scene'][.//android.widget.TextView[@resource-id='com.tonwel.cobalt:id/tv_scene_name' and @text='AutoTest']]")
+2026-07-24 16:08:51 - AppiumTest - INFO - 获取所有场景名称
+2026-07-24 16:09:11 - AppiumTest - ERROR - 查找元素失败: ('id', 'com.tonwel.cobalt:id/tv_scene_name'), 错误: Message: 
+
+2026-07-24 16:09:11 - AppiumTest - INFO - 获取所有场景名称
+2026-07-24 16:09:13 - AppiumTest - INFO - 成功找到 5 个元素: ('id', 'com.tonwel.cobalt:id/tv_scene_name')
+2026-07-24 16:09:13 - AppiumTest - INFO - 点击删除场景: AutoTest
+2026-07-24 16:09:14 - AppiumTest - INFO - 点击元素成功: ('xpath', "//android.widget.RelativeLayout[@resource-id='com.tonwel.cobalt:id/layout_scene'][.//android.widget.TextView[@resource-id='com.tonwel.cobalt:id/tv_scene_name' and @text='AutoTest']]//android.widget.ImageView[@resource-id='com.tonwel.cobalt:id/btn_scene_del']")
+2026-07-24 16:09:15 - AppiumTest - INFO - 读取删除确认弹窗提示词
+2026-07-24 16:09:15 - AppiumTest - INFO - 成功找到元素: ('id', 'com.tonwel.cobalt:id/tv_invalid_popup_msg')
+2026-07-24 16:09:15 - AppiumTest - INFO - 获取文本成功: Scenario 'AutoTest' will be deleted. Are you sure?
+2026-07-24 16:09:15 - AppiumTest - INFO - 点击删除弹窗的 OK 按钮
+2026-07-24 16:09:15 - AppiumTest - INFO - 点击元素成功: ('id', 'com.tonwel.cobalt:id/btn_invalid_popup_green')
+2026-07-24 16:09:16 - AppiumTest - INFO - 获取所有场景名称
+2026-07-24 16:09:16 - AppiumTest - INFO - 成功找到 4 个元素: ('id', 'com.tonwel.cobalt:id/tv_scene_name')
+2026-07-24 16:11:05 - AppiumTest - INFO - 获取所有场景名称
+2026-07-24 16:11:05 - AppiumTest - INFO - 成功找到 4 个元素: ('id', 'com.tonwel.cobalt:id/tv_scene_name')
+2026-07-24 16:11:05 - AppiumTest - INFO - 点击添加场景按钮 (+)
+2026-07-24 16:11:05 - AppiumTest - INFO - 点击元素成功: ('id', 'com.tonwel.cobalt:id/btn_scene_add')
+2026-07-24 16:11:06 - AppiumTest - INFO - 读取添加弹窗的标题
+2026-07-24 16:11:06 - AppiumTest - INFO - 成功找到元素: ('id', 'com.tonwel.cobalt:id/tv_title')
+2026-07-24 16:11:06 - AppiumTest - INFO - 获取文本成功: Save Scene Copy
+2026-07-24 16:11:06 - AppiumTest - INFO - 点击输入框并输入新场景名称: AutoTest
+2026-07-24 16:11:06 - AppiumTest - INFO - 成功找到元素: ('id', 'com.tonwel.cobalt:id/et_scene_name')
+2026-07-24 16:11:08 - AppiumTest - INFO - 输入文字成功: AutoTest
+2026-07-24 16:11:08 - AppiumTest - INFO - 点击添加弹窗的 OK 按钮
+2026-07-24 16:11:09 - AppiumTest - INFO - 点击元素成功: ('id', 'com.tonwel.cobalt:id/btn_save_scene_ok')
+2026-07-24 16:11:10 - AppiumTest - INFO - 获取所有场景名称
+2026-07-24 16:11:10 - AppiumTest - INFO - 成功找到 5 个元素: ('id', 'com.tonwel.cobalt:id/tv_scene_name')
+2026-07-24 16:11:10 - AppiumTest - INFO - 获取所有场景名称
+2026-07-24 16:11:10 - AppiumTest - INFO - 成功找到 5 个元素: ('id', 'com.tonwel.cobalt:id/tv_scene_name')
+2026-07-24 16:11:10 - AppiumTest - INFO - 点击场景: AutoTest
+2026-07-24 16:11:10 - AppiumTest - INFO - 点击元素成功: ('xpath', "//android.widget.RelativeLayout[@resource-id='com.tonwel.cobalt:id/layout_scene'][.//android.widget.TextView[@resource-id='com.tonwel.cobalt:id/tv_scene_name' and @text='AutoTest']]")
+2026-07-24 16:11:11 - AppiumTest - INFO - 点击删除弹窗的 Cancel 按钮
+2026-07-24 16:11:12 - AppiumTest - INFO - 点击元素成功: ('id', 'com.tonwel.cobalt:id/btn_invalid_popup_black')
+2026-07-24 16:11:13 - AppiumTest - INFO - 获取所有场景名称
+2026-07-24 16:11:13 - AppiumTest - INFO - 成功找到 5 个元素: ('id', 'com.tonwel.cobalt:id/tv_scene_name')
+2026-07-24 16:11:13 - AppiumTest - INFO - 点击删除场景: AutoTest
+2026-07-24 16:11:13 - AppiumTest - INFO - 点击元素成功: ('xpath', "//android.widget.RelativeLayout[@resource-id='com.tonwel.cobalt:id/layout_scene'][.//android.widget.TextView[@resource-id='com.tonwel.cobalt:id/tv_scene_name' and @text='AutoTest']]//android.widget.ImageView[@resource-id='com.tonwel.cobalt:id/btn_scene_del']")
+2026-07-24 16:11:14 - AppiumTest - INFO - 点击删除弹窗的 Cancel 按钮
+2026-07-24 16:11:14 - AppiumTest - INFO - 点击元素成功: ('id', 'com.tonwel.cobalt:id/btn_invalid_popup_black')
+2026-07-24 16:11:15 - AppiumTest - INFO - 获取所有场景名称
+2026-07-24 16:11:16 - AppiumTest - INFO - 成功找到 5 个元素: ('id', 'com.tonwel.cobalt:id/tv_scene_name')
+2026-07-24 16:11:16 - AppiumTest - INFO - 获取所有场景名称
+2026-07-24 16:11:16 - AppiumTest - INFO - 成功找到 5 个元素: ('id', 'com.tonwel.cobalt:id/tv_scene_name')
+2026-07-24 16:11:16 - AppiumTest - INFO - 点击删除场景: AutoTest
+2026-07-24 16:11:16 - AppiumTest - INFO - 点击元素成功: ('xpath', "//android.widget.RelativeLayout[@resource-id='com.tonwel.cobalt:id/layout_scene'][.//android.widget.TextView[@resource-id='com.tonwel.cobalt:id/tv_scene_name' and @text='AutoTest']]//android.widget.ImageView[@resource-id='com.tonwel.cobalt:id/btn_scene_del']")
+2026-07-24 16:11:17 - AppiumTest - INFO - 读取删除确认弹窗提示词
+2026-07-24 16:11:17 - AppiumTest - INFO - 成功找到元素: ('id', 'com.tonwel.cobalt:id/tv_invalid_popup_msg')
+2026-07-24 16:11:17 - AppiumTest - INFO - 获取文本成功: Scenario 'AutoTest' will be deleted. Are you sure?
+2026-07-24 16:11:17 - AppiumTest - INFO - 点击删除弹窗的 OK 按钮
+2026-07-24 16:11:18 - AppiumTest - INFO - 点击元素成功: ('id', 'com.tonwel.cobalt:id/btn_invalid_popup_green')
+2026-07-24 16:11:19 - AppiumTest - INFO - 获取所有场景名称
+2026-07-24 16:11:19 - AppiumTest - INFO - 成功找到 4 个元素: ('id', 'com.tonwel.cobalt:id/tv_scene_name')
+2026-07-24 16:11:48 - AppiumTest - INFO - 点击 Channel 静音按钮
+2026-07-24 16:11:49 - AppiumTest - INFO - 点击元素成功: ('id', 'com.tonwel.cobalt:id/btn_channel_mute')
+2026-07-24 16:11:49 - AppiumTest - INFO - 将 Channel 音量条拖动到 0% 的物理位置
+2026-07-24 16:11:49 - AppiumTest - INFO - 滑动查找成功: ('id', 'com.tonwel.cobalt:id/slider_channel_volume')
+2026-07-24 16:11:52 - AppiumTest - INFO - 读取 Channel 音量值
+2026-07-24 16:11:52 - AppiumTest - INFO - 成功找到元素: ('id', 'com.tonwel.cobalt:id/tv_channel_volume_value')
+2026-07-24 16:11:52 - AppiumTest - INFO - 获取文本成功: -80dB
+2026-07-24 16:11:52 - AppiumTest - INFO - 将 Channel 音量条拖动到 100% 的物理位置
+2026-07-24 16:11:52 - AppiumTest - INFO - 滑动查找成功: ('id', 'com.tonwel.cobalt:id/slider_channel_volume')
+2026-07-24 16:11:54 - AppiumTest - INFO - 读取 Channel 音量值
+2026-07-24 16:11:54 - AppiumTest - INFO - 成功找到元素: ('id', 'com.tonwel.cobalt:id/tv_channel_volume_value')
+2026-07-24 16:11:54 - AppiumTest - INFO - 获取文本成功: -75dB
+2026-07-24 16:11:54 - AppiumTest - INFO - 点击 EQ ON/OFF 开关
+2026-07-24 16:11:54 - AppiumTest - INFO - 点击元素成功: ('id', 'com.tonwel.cobalt:id/btn_input_eq_switcher')
+2026-07-24 16:11:55 - AppiumTest - INFO - 选择 EQ 模式: Custom
+2026-07-24 16:11:55 - AppiumTest - INFO - 点击元素成功: ('id', 'com.tonwel.cobalt:id/btn_input_eq_custom')
+2026-07-24 16:11:55 - AppiumTest - INFO - 选择 EQ 模式: Line
+2026-07-24 16:11:56 - AppiumTest - INFO - 点击元素成功: ('id', 'com.tonwel.cobalt:id/btn_input_eq_line')
+2026-07-24 16:11:56 - AppiumTest - INFO - 选择 EQ 模式: Vocal
+2026-07-24 16:11:57 - AppiumTest - INFO - 点击元素成功: ('id', 'com.tonwel.cobalt:id/btn_input_eq_vocal')
+2026-07-24 16:11:57 - AppiumTest - INFO - 点击开启/关闭 LC (Low Cut) EQ效果
+2026-07-24 16:11:58 - AppiumTest - INFO - 点击元素成功: ('id', 'com.tonwel.cobalt:id/btn_point_lc_sel')
+2026-07-24 16:11:58 - AppiumTest - INFO - 点击开启/关闭 EQ 频段 1 效果
+2026-07-24 16:12:00 - AppiumTest - INFO - 点击元素成功: ('id', 'com.tonwel.cobalt:id/btn_point_1_sel')
+2026-07-24 16:12:32 - AppiumTest - INFO - 选择放置模式: Pole
+2026-07-24 16:12:32 - AppiumTest - INFO - 点击元素成功: ('id', 'com.tonwel.cobalt:id/btn_cobalt_master_location_pole')
+2026-07-24 16:12:32 - AppiumTest - INFO - 选择放置模式: Monitor
+2026-07-24 16:12:33 - AppiumTest - INFO - 点击元素成功: ('id', 'com.tonwel.cobalt:id/btn_cobalt_master_location_monitor')
+2026-07-24 16:12:33 - AppiumTest - INFO - 选择放置模式: Bracket
+2026-07-24 16:12:34 - AppiumTest - INFO - 点击元素成功: ('id', 'com.tonwel.cobalt:id/btn_cobalt_master_location_bracket')
+2026-07-24 16:12:34 - AppiumTest - INFO - 选择音乐模式: Normal
+2026-07-24 16:12:34 - AppiumTest - INFO - 点击元素成功: ('id', 'com.tonwel.cobalt:id/btn_cobalt_master_normal_mode')
+2026-07-24 16:12:34 - AppiumTest - INFO - 选择音乐模式: Live
+2026-07-24 16:12:35 - AppiumTest - INFO - 点击元素成功: ('id', 'com.tonwel.cobalt:id/btn_cobalt_master_live_mode')
+2026-07-24 16:12:35 - AppiumTest - INFO - 选择音乐模式: Club
+2026-07-24 16:12:36 - AppiumTest - INFO - 点击元素成功: ('id', 'com.tonwel.cobalt:id/btn_cobalt_master_club_mode')
+2026-07-24 16:12:36 - AppiumTest - INFO - 选择音乐模式: Speech
+2026-07-24 16:12:36 - AppiumTest - INFO - 点击元素成功: ('id', 'com.tonwel.cobalt:id/btn_cobalt_master_speech_mode')
+2026-07-24 16:12:36 - AppiumTest - INFO - 将 Delay 条拖动到 0%
+2026-07-24 16:12:37 - AppiumTest - INFO - 滑动查找成功: ('id', 'com.tonwel.cobalt:id/slider_cobalt_master_delay')
+2026-07-24 16:12:39 - AppiumTest - INFO - 读取 Master 页面 Delay 值
+2026-07-24 16:12:39 - AppiumTest - INFO - 成功找到元素: ('id', 'com.tonwel.cobalt:id/tv_cobalt_master_delay_value')
+2026-07-24 16:12:39 - AppiumTest - INFO - 获取文本成功: 0.0m/0.0ms
+2026-07-24 16:12:39 - AppiumTest - INFO - 将 Delay 条拖动到 50%
+2026-07-24 16:12:39 - AppiumTest - INFO - 滑动查找成功: ('id', 'com.tonwel.cobalt:id/slider_cobalt_master_delay')
+2026-07-24 16:12:41 - AppiumTest - INFO - 读取 Master 页面 Delay 值
+2026-07-24 16:12:42 - AppiumTest - INFO - 成功找到元素: ('id', 'com.tonwel.cobalt:id/tv_cobalt_master_delay_value')
+2026-07-24 16:12:42 - AppiumTest - INFO - 获取文本成功: 50.6m/148.8ms
+2026-07-24 16:12:42 - AppiumTest - INFO - 将 Delay 条拖动到 100%
+2026-07-24 16:12:42 - AppiumTest - INFO - 滑动查找成功: ('id', 'com.tonwel.cobalt:id/slider_cobalt_master_delay')
+2026-07-24 16:12:44 - AppiumTest - INFO - 读取 Master 页面 Delay 值
+2026-07-24 16:12:44 - AppiumTest - INFO - 成功找到元素: ('id', 'com.tonwel.cobalt:id/tv_cobalt_master_delay_value')
+2026-07-24 16:12:44 - AppiumTest - INFO - 获取文本成功: 100.0m/294.1ms
+2026-07-24 16:12:44 - AppiumTest - INFO - 将 HPF 条拖动到 0%
+2026-07-24 16:12:44 - AppiumTest - INFO - 滑动查找成功: ('id', 'com.tonwel.cobalt:id/slider_cobalt_master_hpf')
+2026-07-24 16:12:46 - AppiumTest - INFO - 读取 Master 页面 HPF 值
+2026-07-24 16:12:46 - AppiumTest - INFO - 成功找到元素: ('id', 'com.tonwel.cobalt:id/tv_cobalt_master_hpf_value')
+2026-07-24 16:12:46 - AppiumTest - INFO - 获取文本成功: 20Hz
+2026-07-24 16:12:46 - AppiumTest - INFO - 将 HPF 条拖动到 100%
+2026-07-24 16:12:46 - AppiumTest - INFO - 滑动查找成功: ('id', 'com.tonwel.cobalt:id/slider_cobalt_master_hpf')
+2026-07-24 16:12:49 - AppiumTest - INFO - 读取 Master 页面 HPF 值
+2026-07-24 16:12:49 - AppiumTest - INFO - 成功找到元素: ('id', 'com.tonwel.cobalt:id/tv_cobalt_master_hpf_value')
+2026-07-24 16:12:49 - AppiumTest - INFO - 获取文本成功: 150Hz
+2026-07-24 16:13:03 - AppiumTest - INFO - 选择放置模式: Pole
+2026-07-24 16:13:04 - AppiumTest - INFO - 点击元素成功: ('id', 'com.tonwel.cobalt:id/btn_cobalt_master_location_pole')
+2026-07-24 16:13:04 - AppiumTest - INFO - 选择放置模式: Monitor
+2026-07-24 16:13:04 - AppiumTest - INFO - 点击元素成功: ('id', 'com.tonwel.cobalt:id/btn_cobalt_master_location_monitor')
+2026-07-24 16:13:04 - AppiumTest - INFO - 选择放置模式: Bracket
+2026-07-24 16:13:05 - AppiumTest - INFO - 点击元素成功: ('id', 'com.tonwel.cobalt:id/btn_cobalt_master_location_bracket')
+2026-07-24 16:13:05 - AppiumTest - INFO - 选择音乐模式: Normal
+2026-07-24 16:13:06 - AppiumTest - INFO - 点击元素成功: ('id', 'com.tonwel.cobalt:id/btn_cobalt_master_normal_mode')
+2026-07-24 16:13:06 - AppiumTest - INFO - 选择音乐模式: Live
+2026-07-24 16:13:06 - AppiumTest - INFO - 点击元素成功: ('id', 'com.tonwel.cobalt:id/btn_cobalt_master_live_mode')
+2026-07-24 16:13:06 - AppiumTest - INFO - 选择音乐模式: Club
+2026-07-24 16:13:07 - AppiumTest - INFO - 点击元素成功: ('id', 'com.tonwel.cobalt:id/btn_cobalt_master_club_mode')
+2026-07-24 16:13:07 - AppiumTest - INFO - 选择音乐模式: Speech
+2026-07-24 16:13:08 - AppiumTest - INFO - 点击元素成功: ('id', 'com.tonwel.cobalt:id/btn_cobalt_master_speech_mode')
+2026-07-24 16:13:08 - AppiumTest - INFO - 将 Delay 条拖动到 0%
+2026-07-24 16:13:08 - AppiumTest - INFO - 滑动查找成功: ('id', 'com.tonwel.cobalt:id/slider_cobalt_master_delay')
+2026-07-24 16:13:11 - AppiumTest - INFO - 读取 Master 页面 Delay 值
+2026-07-24 16:13:11 - AppiumTest - INFO - 成功找到元素: ('id', 'com.tonwel.cobalt:id/tv_cobalt_master_delay_value')
+2026-07-24 16:13:11 - AppiumTest - INFO - 获取文本成功: 0.0m/0.0ms
+2026-07-24 16:13:11 - AppiumTest - INFO - 将 Delay 条拖动到 50%
+2026-07-24 16:13:11 - AppiumTest - INFO - 滑动查找成功: ('id', 'com.tonwel.cobalt:id/slider_cobalt_master_delay')
+2026-07-24 16:13:13 - AppiumTest - INFO - 读取 Master 页面 Delay 值
+2026-07-24 16:13:13 - AppiumTest - INFO - 成功找到元素: ('id', 'com.tonwel.cobalt:id/tv_cobalt_master_delay_value')
+2026-07-24 16:13:13 - AppiumTest - INFO - 获取文本成功: 50.9m/149.7ms
+2026-07-24 16:13:13 - AppiumTest - INFO - 将 Delay 条拖动到 100%
+2026-07-24 16:13:13 - AppiumTest - INFO - 滑动查找成功: ('id', 'com.tonwel.cobalt:id/slider_cobalt_master_delay')
+2026-07-24 16:13:15 - AppiumTest - INFO - 读取 Master 页面 Delay 值
+2026-07-24 16:13:15 - AppiumTest - INFO - 成功找到元素: ('id', 'com.tonwel.cobalt:id/tv_cobalt_master_delay_value')
+2026-07-24 16:13:15 - AppiumTest - INFO - 获取文本成功: 100.0m/294.1ms
+2026-07-24 16:13:15 - AppiumTest - INFO - 将 HPF 条拖动到 0%
+2026-07-24 16:13:19 - AppiumTest - INFO - 元素 ('id', 'com.tonwel.cobalt:id/slider_cobalt_master_hpf') 不可见，向上滑动屏幕查找...
+2026-07-24 16:13:19 - AppiumTest - INFO - 执行向上滑动操作
+2026-07-24 16:13:20 - AppiumTest - INFO - 滑动查找成功: ('id', 'com.tonwel.cobalt:id/slider_cobalt_master_hpf')
+2026-07-24 16:13:23 - AppiumTest - INFO - 读取 Master 页面 HPF 值
+2026-07-24 16:13:23 - AppiumTest - INFO - 成功找到元素: ('id', 'com.tonwel.cobalt:id/tv_cobalt_master_hpf_value')
+2026-07-24 16:13:23 - AppiumTest - INFO - 获取文本成功: 20Hz
+2026-07-24 16:13:23 - AppiumTest - INFO - 将 HPF 条拖动到 100%
+2026-07-24 16:13:23 - AppiumTest - INFO - 滑动查找成功: ('id', 'com.tonwel.cobalt:id/slider_cobalt_master_hpf')
+2026-07-24 16:13:25 - AppiumTest - INFO - 读取 Master 页面 HPF 值
+2026-07-24 16:13:25 - AppiumTest - INFO - 成功找到元素: ('id', 'com.tonwel.cobalt:id/tv_cobalt_master_hpf_value')
+2026-07-24 16:13:25 - AppiumTest - INFO - 获取文本成功: 150Hz

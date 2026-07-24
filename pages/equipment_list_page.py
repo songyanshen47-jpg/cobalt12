@@ -67,3 +67,88 @@ class EquipmentListPage(BasePage):
         log.info(f"点击 {self.device_name} 的音量增加按钮 (btn_add)")
         locator = self._get_button_locator("com.tonwel.cobalt:id/btn_add")
         return self.click(locator)
+
+    def click_edit(self):
+        """点击 Edit 按钮"""
+        log.info(f"点击 {self.device_name} 的 Edit 按钮 (btn_edit)")
+        locator = self._get_button_locator("com.tonwel.cobalt:id/btn_edit")
+        return self.click(locator)
+
+    def click_disconnect(self):
+        """点击 Disconnect 按钮"""
+        log.info(f"点击 {self.device_name} 的 Disconnect 按钮 (btn_disconnect)")
+        locator = self._get_button_locator("com.tonwel.cobalt:id/btn_disconnect")
+        return self.click(locator)
+
+    def get_volume_value(self):
+        """
+        获取当前显示的音量值文本 (如 '-58dB')
+        """
+        log.info(f"读取 {self.device_name} 的音量值文本 (tv_paired_device_volume_value)")
+        locator = self._get_button_locator("com.tonwel.cobalt:id/tv_paired_device_volume_value")
+        return self.get_text(locator)
+
+    def _get_slider_and_thumb(self):
+        """获取音量进度条全长和滑块小白点"""
+        slider_container_id = "com.tonwel.cobalt:id/slider_volume"
+        # 首先确保该滑块在屏幕上可见
+        self.swipe_find_element((AppiumBy.ID, slider_container_id))
+        
+        slider_xpath = self._get_button_locator(slider_container_id)[1]
+        image_views = self.driver.find_elements(AppiumBy.XPATH, f"{slider_xpath}/android.widget.ImageView")
+        if len(image_views) >= 3:
+            # 按钮不在最左侧：[0]=全长, [1]=填充距离, [2]=按钮(thumb)
+            slider = image_views[0]
+            thumb = image_views[2]
+        elif len(image_views) == 2:
+            # 按钮在最左侧：[0]=按钮(thumb), [1]=全长
+            thumb = image_views[0]
+            slider = image_views[1]
+        else:
+            raise Exception(f"无法解析滑块组件布局: {slider_container_id}")
+        return slider, thumb
+
+    def drag_volume_to_max(self, duration=500):
+        """将音量条滑块拖动到最大位置 (最右侧)"""
+        log.info(f"将 {self.device_name} 的音量条拖动到最大位置")
+        slider, thumb = self._get_slider_and_thumb()
+        
+        start_x = int(thumb.location['x'] + thumb.size['width'] / 2)
+        start_y = int(thumb.location['y'] + thumb.size['height'] / 2)
+        
+        end_x = int(slider.location['x'] + slider.size['width'])
+        end_y = start_y
+        
+        self.driver.swipe(start_x, start_y, end_x, end_y, duration)
+
+    def drag_volume_to_min(self, duration=500):
+        """将音量条滑块拖动到最小位置 (最左侧)"""
+        log.info(f"将 {self.device_name} 的音量条拖动到最小位置")
+        slider, thumb = self._get_slider_and_thumb()
+        
+        start_x = int(thumb.location['x'] + thumb.size['width'] / 2)
+        start_y = int(thumb.location['y'] + thumb.size['height'] / 2)
+        
+        end_x = int(slider.location['x'])
+        end_y = start_y
+        
+        self.driver.swipe(start_x, start_y, end_x, end_y, duration)
+
+    def drag_volume_random(self, percentage, duration=500):
+        """
+        将音量条滑块拖动到指定的物理位置比例
+        :param percentage: 0-100 的数值，代表拖动到整个音量条的百分之几的位置
+        """
+        if percentage < 0: percentage = 0
+        if percentage > 100: percentage = 100
+        
+        log.info(f"将 {self.device_name} 的音量条拖动到 {percentage}% 的物理位置")
+        slider, thumb = self._get_slider_and_thumb()
+        
+        start_x = int(thumb.location['x'] + thumb.size['width'] / 2)
+        start_y = int(thumb.location['y'] + thumb.size['height'] / 2)
+        
+        end_x = int(slider.location['x'] + slider.size['width'] * (percentage / 100.0))
+        end_y = start_y
+        
+        self.driver.swipe(start_x, start_y, end_x, end_y, duration)

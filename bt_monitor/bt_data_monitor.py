@@ -223,18 +223,24 @@ class BTDataMonitor:
         os.makedirs(self.data_dir, exist_ok=True)
 
     def _clear_old_data(self):
-        """清空旧数据"""
-        print("\n🗑️ 清空旧数据...")
-        files = [
-            "write_data.csv", "write_data.json",
-            "read_data.csv", "read_data.json",
-            "notify_data.csv", "notify_data.json"
-        ]
-        for f in files:
+        """清空旧数据，并确保文件存在"""
+        print("\n🗑️ 初始化并清空数据文档...")
+        
+        csv_files = ["write_data.csv", "read_data.csv", "notify_data.csv"]
+        json_files = ["write_data.json", "read_data.json", "notify_data.json"]
+        
+        for f in csv_files:
             filepath = os.path.join(self.data_dir, f)
-            if os.path.exists(filepath):
-                os.remove(filepath)
-                print(f"  🗑️ 删除: {f}")
+            with open(filepath, 'w', newline='', encoding='utf-8') as file:
+                writer = csv.writer(file)
+                writer.writerow(['时间', '原始数据', 'FC', 'AC', '数据长度', '数据内容', 'CRC'])
+            print(f"  📄 创建/清空: {f}")
+            
+        for f in json_files:
+            filepath = os.path.join(self.data_dir, f)
+            with open(filepath, 'w', encoding='utf-8') as file:
+                json.dump([], file, ensure_ascii=False, indent=2)
+            print(f"  📄 创建/清空: {f}")
 
         self.write_data = []
         self.read_data = []
@@ -242,7 +248,7 @@ class BTDataMonitor:
         self.stats['write_count'] = 0
         self.stats['read_count'] = 0
         self.stats['notify_count'] = 0
-        print("✅ 旧数据已清空\n")
+        print("✅ 数据文档已准备就绪\n")
 
     def check_device(self) -> bool:
         """检查设备是否在线"""
@@ -400,6 +406,7 @@ class BTDataMonitor:
         timestamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S.%f")[:-3]
 
         packets = split_packets(data)
+        new_records = []
 
         for pkt in packets:
             parsed = self._parse_data_packet(pkt)
@@ -409,6 +416,7 @@ class BTDataMonitor:
                 'parsed': parsed,
                 'raw_line': raw_line.strip()
             }
+            new_records.append(record)
             self.write_data.append(record)
             self.stats['write_count'] += 1
 
@@ -417,13 +425,16 @@ class BTDataMonitor:
                 print(
                     f"   FC=0x{parsed.get('fc', '??')}, AC=0x{parsed.get('ac', '??')}, DATA=0x{parsed.get('data', '??')}")
 
-        self._save_data()
+        if new_records:
+            self._append_csv("write_data.csv", new_records)
+            self._save_json_fast("write_data.json", self.write_data)
 
     def _record_notify_data(self, data: str, raw_line: str):
         """记录通知数据 - 支持拆分"""
         timestamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S.%f")[:-3]
 
         packets = split_packets(data)
+        new_records = []
 
         for pkt in packets:
             parsed = self._parse_data_packet(pkt)
@@ -433,6 +444,7 @@ class BTDataMonitor:
                 'parsed': parsed,
                 'raw_line': raw_line.strip()
             }
+            new_records.append(record)
             self.notify_data.append(record)
             self.stats['notify_count'] += 1
 
@@ -441,7 +453,9 @@ class BTDataMonitor:
                 print(
                     f"   FC=0x{parsed.get('fc', '??')}, AC=0x{parsed.get('ac', '??')}, DATA=0x{parsed.get('data', '??')}")
 
-        self._save_data()
+        if new_records:
+            self._append_csv("notify_data.csv", new_records)
+            self._save_json_fast("notify_data.json", self.notify_data)
 
     def _record_notify_event(self, raw_line: str):
         """记录通知事件"""
@@ -454,7 +468,8 @@ class BTDataMonitor:
         }
         self.notify_data.append(record)
         self.stats['notify_count'] += 1
-        self._save_data()
+        self._append_csv("notify_data.csv", [record])
+        self._save_json_fast("notify_data.json", self.notify_data)
 
     def _record_read_data(self, data: str, raw_line: str):
         """记录读取数据"""
@@ -468,7 +483,8 @@ class BTDataMonitor:
         }
         self.read_data.append(record)
         self.stats['read_count'] += 1
-        self._save_data()
+        self._append_csv("read_data.csv", [record])
+        self._save_json_fast("read_data.json", self.read_data)
 
     def _parse_data_packet(self, data: str) -> Optional[Dict]:
         """解析数据包"""
@@ -483,58 +499,30 @@ class BTDataMonitor:
             }
         return None
 
-    def _save_data(self):
-        """保存数据"""
-        if self.write_data:
-            with open(os.path.join(self.data_dir, "write_data.csv"), 'w', newline='', encoding='utf-8') as f:
-                writer = csv.writer(f)
+    def _append_csv(self, filename: str, records: list):
+        """追加数据到CSV文件，提高写入速度"""
+        filepath = os.path.join(self.data_dir, filename)
+        file_exists = os.path.exists(filepath)
+        with open(filepath, 'a', newline='', encoding='utf-8') as f:
+            writer = csv.writer(f)
+            if not file_exists:
                 writer.writerow(['时间', '原始数据', 'FC', 'AC', '数据长度', '数据内容', 'CRC'])
-                for r in self.write_data:
-                    p = r.get('parsed')
-                    writer.writerow([
-                        r['timestamp'], r['raw_data'],
-                        p.get('fc', '') if p else '',
-                        p.get('ac', '') if p else '',
-                        p.get('len', '') if p else '',
-                        p.get('data', '') if p else '',
-                        p.get('crc', '') if p else ''
-                    ])
-            with open(os.path.join(self.data_dir, "write_data.json"), 'w', encoding='utf-8') as f:
-                json.dump(self.write_data, f, ensure_ascii=False, indent=2)
+            for r in records:
+                p = r.get('parsed') if r.get('parsed') else {}
+                writer.writerow([
+                    r.get('timestamp', ''), r.get('raw_data', ''),
+                    p.get('fc', ''),
+                    p.get('ac', ''),
+                    p.get('len', ''),
+                    p.get('data', ''),
+                    p.get('crc', '')
+                ])
 
-        if self.read_data:
-            with open(os.path.join(self.data_dir, "read_data.csv"), 'w', newline='', encoding='utf-8') as f:
-                writer = csv.writer(f)
-                writer.writerow(['时间', '原始数据', 'FC', 'AC', '数据长度', '数据内容', 'CRC'])
-                for r in self.read_data:
-                    p = r.get('parsed')
-                    writer.writerow([
-                        r['timestamp'], r['raw_data'],
-                        p.get('fc', '') if p else '',
-                        p.get('ac', '') if p else '',
-                        p.get('len', '') if p else '',
-                        p.get('data', '') if p else '',
-                        p.get('crc', '') if p else ''
-                    ])
-            with open(os.path.join(self.data_dir, "read_data.json"), 'w', encoding='utf-8') as f:
-                json.dump(self.read_data, f, ensure_ascii=False, indent=2)
-
-        if self.notify_data:
-            with open(os.path.join(self.data_dir, "notify_data.csv"), 'w', newline='', encoding='utf-8') as f:
-                writer = csv.writer(f)
-                writer.writerow(['时间', '原始数据', 'FC', 'AC', '数据长度', '数据内容', 'CRC'])
-                for r in self.notify_data:
-                    p = r.get('parsed')
-                    writer.writerow([
-                        r['timestamp'], r['raw_data'],
-                        p.get('fc', '') if p else '',
-                        p.get('ac', '') if p else '',
-                        p.get('len', '') if p else '',
-                        p.get('data', '') if p else '',
-                        p.get('crc', '') if p else ''
-                    ])
-            with open(os.path.join(self.data_dir, "notify_data.json"), 'w', encoding='utf-8') as f:
-                json.dump(self.notify_data, f, ensure_ascii=False, indent=2)
+    def _save_json_fast(self, filename: str, data_list: list):
+        """快速保存JSON文件"""
+        filepath = os.path.join(self.data_dir, filename)
+        with open(filepath, 'w', encoding='utf-8') as f:
+            json.dump(data_list, f, ensure_ascii=False, indent=2)
 
     def stop(self):
         self.is_running = False
@@ -551,8 +539,6 @@ class BTDataMonitor:
         print(f"  📖 读取数据: {self.stats['read_count']} 条")
         print(f"  📡 通知数据: {self.stats['notify_count']} 条")
         print("-" * 60)
-
-        self._save_data()
 
         print(f"\n📁 数据已保存到: {self.data_dir}")
         print(f"  📄 write_data.csv / write_data.json")
