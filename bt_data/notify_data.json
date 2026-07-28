@@ -1,464 +1,418 @@
 [
   {
-    "timestamp": "2026-07-24 15:35:26.721",
-    "raw_data": "44670201FF0759",
+    "timestamp": "2026-07-28 11:10:09.842",
+    "raw_data": "44100308566572322E302E396E59",
     "parsed": {
       "sof": "44",
-      "fc": "67",
-      "ac": "02",
-      "len": "01",
-      "data": "FF",
-      "crc": "07",
-      "eof": "59",
-      "data_int": 255
-    },
-    "raw_line": "07-24 15:35:27.657 D/LTLogUnit(21932): ║ \tat com.tonwel.collection.feature.devicesession.DeviceSessionManager$getBleDeviceNotifyAction$1.onNotifySuccess(DeviceSessionManager.kt:233)"
+      "fc": "10",
+      "ac": "03",
+      "len": "08",
+      "data": "566572322E302E39",
+      "crc": "6E",
+      "eof": "59"
+    }
   },
   {
-    "timestamp": "2026-07-24 15:35:26.732",
-    "raw_data": "44670201FF0759",
+    "timestamp": "2026-07-28 11:10:09.852",
+    "raw_data": "44100202AAA03B59",
     "parsed": {
       "sof": "44",
-      "fc": "67",
+      "fc": "10",
+      "ac": "02",
+      "len": "02",
+      "data": "AAA0",
+      "crc": "3B",
+      "eof": "59"
+    }
+  },
+  {
+    "timestamp": "2026-07-28 11:10:09.852",
+    "raw_data": "4440010201040159",
+    "parsed": {
+      "sof": "44",
+      "fc": "40",
+      "ac": "01",
+      "len": "02",
+      "data": "0104",
+      "crc": "01",
+      "eof": "59"
+    }
+  },
+  {
+    "timestamp": "2026-07-28 11:10:09.857",
+    "raw_data": "44400401002559",
+    "parsed": {
+      "sof": "44",
+      "fc": "40",
+      "ac": "04",
+      "len": "01",
+      "data": "00",
+      "crc": "25",
+      "eof": "59"
+    }
+  },
+  {
+    "timestamp": "2026-07-28 11:10:09.857",
+    "raw_data": "4463020102A259",
+    "parsed": {
+      "sof": "44",
+      "fc": "63",
       "ac": "02",
       "len": "01",
-      "data": "FF",
-      "crc": "07",
-      "eof": "59",
-      "data_int": 255
-    },
-    "raw_line": "07-24 15:35:27.657 D/LTLogUnit(21932): ║ \tonNotifySuccess: ---------------------- 打开通知成功"
-  },
-  {
-    "timestamp": "2026-07-24 15:35:26.823",
-    "raw_data": "NOTIFY_EVENT_ONLY",
-    "parsed": null,
-    "raw_line": "07-24 15:35:27.756 D/BluetoothGatt(21932): onNotify() - Device=F1:09:38:**:**:** handle=44"
-  },
-  {
-    "timestamp": "2026-07-24 15:35:26.921",
-    "raw_data": "NOTIFY_EVENT_ONLY",
-    "parsed": null,
-    "raw_line": "07-24 15:35:27.856 D/BluetoothGatt(21932): onNotify() - Device=F1:09:38:**:**:** handle=44"
-  },
-  {
-    "timestamp": "2026-07-24 15:35:27.021",
-    "raw_data": "NOTIFY_EVENT_ONLY",
-    "parsed": null,
-    "raw_line": "07-24 15:35:27.957 D/BluetoothGatt(21932): onNotify() - Device=F1:09:38:**:**:** handle=44"
-  },
-  {
-    "timestamp": "2026-07-24 15:35:29.366",
-    "raw_data": "NOTIFY_EVENT_ONLY",
-    "parsed": null,
-    "raw_line": "07-24 15:35:30.304 D/BluetoothGatt(21932): onNotify() - Device=F1:09:38:**:**:** handle=44"
-  },
-  {
-    "timestamp": "2026-07-24 15:35:29.466",
-    "raw_data": "NOTIFY_EVENT_ONLY",
-    "parsed": null,
-    "raw_line": "07-24 15:35:30.403 D/BluetoothGatt(21932): onNotify() - Device=F1:09:38:**:**:** handle=44"
-  },
-  {
-    "timestamp": "2026-07-24 15:35:29.567",
-    "raw_data": "NOTIFY_EVENT_ONLY",
-    "parsed": null,
-    "raw_line": "07-24 15:35:30.503 D/BluetoothGatt(21932): onNotify() - Device=F1:09:38:**:**:** handle=44"
-  },
-  {
-    "timestamp": "2026-07-24 15:35:29.668",
-    "raw_data": "NOTIFY_EVENT_ONLY",
-    "parsed": null,
-    "raw_line": "07-24 15:35:30.604 D/BluetoothGatt(21932): onNotify() - Device=F1:09:38:**:**:** handle=44"
-  },
-  {
-    "timestamp": "2026-07-24 15:35:29.770",
-    "raw_data": "NOTIFY_EVENT_ONLY",
-    "parsed": null,
-    "raw_line": "07-24 15:35:30.703 D/BluetoothGatt(21932): onNotify() - Device=F1:09:38:**:**:** handle=44"
-  },
-  {
-    "timestamp": "2026-07-24 15:35:29.876",
-    "raw_data": "NOTIFY_EVENT_ONLY",
-    "parsed": null,
-    "raw_line": "07-24 15:35:30.807 D/BluetoothGatt(21932): onNotify() - Device=F1:09:38:**:**:** handle=44"
-  },
-  {
-    "timestamp": "2026-07-24 15:35:29.974",
-    "raw_data": "NOTIFY_EVENT_ONLY",
-    "parsed": null,
-    "raw_line": "07-24 15:35:30.905 D/BluetoothGatt(21932): onNotify() - Device=F1:09:38:**:**:** handle=44"
-  },
-  {
-    "timestamp": "2026-07-24 15:35:30.067",
-    "raw_data": "NOTIFY_EVENT_ONLY",
-    "parsed": null,
-    "raw_line": "07-24 15:35:31.004 D/BluetoothGatt(21932): onNotify() - Device=F1:09:38:**:**:** handle=44"
-  },
-  {
-    "timestamp": "2026-07-24 15:35:30.167",
-    "raw_data": "NOTIFY_EVENT_ONLY",
-    "parsed": null,
-    "raw_line": "07-24 15:35:31.104 D/BluetoothGatt(21932): onNotify() - Device=F1:09:38:**:**:** handle=44"
-  },
-  {
-    "timestamp": "2026-07-24 15:35:30.271",
-    "raw_data": "NOTIFY_EVENT_ONLY",
-    "parsed": null,
-    "raw_line": "07-24 15:35:31.207 D/BluetoothGatt(21932): onNotify() - Device=F1:09:38:**:**:** handle=44"
-  },
-  {
-    "timestamp": "2026-07-24 15:35:30.368",
-    "raw_data": "NOTIFY_EVENT_ONLY",
-    "parsed": null,
-    "raw_line": "07-24 15:35:31.305 D/BluetoothGatt(21932): onNotify() - Device=F1:09:38:**:**:** handle=44"
-  },
-  {
-    "timestamp": "2026-07-24 15:35:30.471",
-    "raw_data": "NOTIFY_EVENT_ONLY",
-    "parsed": null,
-    "raw_line": "07-24 15:35:31.406 D/BluetoothGatt(21932): onNotify() - Device=F1:09:38:**:**:** handle=44"
-  },
-  {
-    "timestamp": "2026-07-24 15:35:30.570",
-    "raw_data": "NOTIFY_EVENT_ONLY",
-    "parsed": null,
-    "raw_line": "07-24 15:35:31.507 D/BluetoothGatt(21932): onNotify() - Device=F1:09:38:**:**:** handle=44"
-  },
-  {
-    "timestamp": "2026-07-24 15:35:30.671",
-    "raw_data": "NOTIFY_EVENT_ONLY",
-    "parsed": null,
-    "raw_line": "07-24 15:35:31.606 D/BluetoothGatt(21932): onNotify() - Device=F1:09:38:**:**:** handle=44"
-  },
-  {
-    "timestamp": "2026-07-24 15:35:30.771",
-    "raw_data": "NOTIFY_EVENT_ONLY",
-    "parsed": null,
-    "raw_line": "07-24 15:35:31.706 D/BluetoothGatt(21932): onNotify() - Device=F1:09:38:**:**:** handle=44"
-  },
-  {
-    "timestamp": "2026-07-24 15:35:30.868",
-    "raw_data": "NOTIFY_EVENT_ONLY",
-    "parsed": null,
-    "raw_line": "07-24 15:35:31.806 D/BluetoothGatt(21932): onNotify() - Device=F1:09:38:**:**:** handle=44"
-  },
-  {
-    "timestamp": "2026-07-24 15:35:30.972",
-    "raw_data": "NOTIFY_EVENT_ONLY",
-    "parsed": null,
-    "raw_line": "07-24 15:35:31.907 D/BluetoothGatt(21932): onNotify() - Device=F1:09:38:**:**:** handle=44"
-  },
-  {
-    "timestamp": "2026-07-24 15:35:31.070",
-    "raw_data": "NOTIFY_EVENT_ONLY",
-    "parsed": null,
-    "raw_line": "07-24 15:35:32.007 D/BluetoothGatt(21932): onNotify() - Device=F1:09:38:**:**:** handle=44"
-  },
-  {
-    "timestamp": "2026-07-24 15:35:31.178",
-    "raw_data": "NOTIFY_EVENT_ONLY",
-    "parsed": null,
-    "raw_line": "07-24 15:35:32.105 D/BluetoothGatt(21932): onNotify() - Device=F1:09:38:**:**:** handle=44"
-  },
-  {
-    "timestamp": "2026-07-24 15:35:31.272",
-    "raw_data": "NOTIFY_EVENT_ONLY",
-    "parsed": null,
-    "raw_line": "07-24 15:35:32.208 D/BluetoothGatt(21932): onNotify() - Device=F1:09:38:**:**:** handle=44"
-  },
-  {
-    "timestamp": "2026-07-24 15:35:31.381",
-    "raw_data": "NOTIFY_EVENT_ONLY",
-    "parsed": null,
-    "raw_line": "07-24 15:35:32.307 D/BluetoothGatt(21932): onNotify() - Device=F1:09:38:**:**:** handle=44"
-  },
-  {
-    "timestamp": "2026-07-24 15:35:31.470",
-    "raw_data": "NOTIFY_EVENT_ONLY",
-    "parsed": null,
-    "raw_line": "07-24 15:35:32.407 D/BluetoothGatt(21932): onNotify() - Device=F1:09:38:**:**:** handle=44"
-  },
-  {
-    "timestamp": "2026-07-24 15:35:31.569",
-    "raw_data": "NOTIFY_EVENT_ONLY",
-    "parsed": null,
-    "raw_line": "07-24 15:35:32.506 D/BluetoothGatt(21932): onNotify() - Device=F1:09:38:**:**:** handle=44"
-  },
-  {
-    "timestamp": "2026-07-24 15:35:31.672",
-    "raw_data": "NOTIFY_EVENT_ONLY",
-    "parsed": null,
-    "raw_line": "07-24 15:35:32.606 D/BluetoothGatt(21932): onNotify() - Device=F1:09:38:**:**:** handle=44"
-  },
-  {
-    "timestamp": "2026-07-24 15:35:31.772",
-    "raw_data": "NOTIFY_EVENT_ONLY",
-    "parsed": null,
-    "raw_line": "07-24 15:35:32.705 D/BluetoothGatt(21932): onNotify() - Device=F1:09:38:**:**:** handle=44"
-  },
-  {
-    "timestamp": "2026-07-24 15:35:31.869",
-    "raw_data": "NOTIFY_EVENT_ONLY",
-    "parsed": null,
-    "raw_line": "07-24 15:35:32.806 D/BluetoothGatt(21932): onNotify() - Device=F1:09:38:**:**:** handle=44"
-  },
-  {
-    "timestamp": "2026-07-24 15:35:32.024",
-    "raw_data": "NOTIFY_EVENT_ONLY",
-    "parsed": null,
-    "raw_line": "07-24 15:35:32.957 D/BluetoothGatt(21932): onNotify() - Device=F1:09:38:**:**:** handle=44"
-  },
-  {
-    "timestamp": "2026-07-24 15:35:32.127",
-    "raw_data": "NOTIFY_EVENT_ONLY",
-    "parsed": null,
-    "raw_line": "07-24 15:35:33.057 D/BluetoothGatt(21932): onNotify() - Device=F1:09:38:**:**:** handle=44"
-  },
-  {
-    "timestamp": "2026-07-24 15:35:32.233",
-    "raw_data": "NOTIFY_EVENT_ONLY",
-    "parsed": null,
-    "raw_line": "07-24 15:35:33.157 D/BluetoothGatt(21932): onNotify() - Device=F1:09:38:**:**:** handle=44"
-  },
-  {
-    "timestamp": "2026-07-24 15:35:32.323",
-    "raw_data": "NOTIFY_EVENT_ONLY",
-    "parsed": null,
-    "raw_line": "07-24 15:35:33.257 D/BluetoothGatt(21932): onNotify() - Device=F1:09:38:**:**:** handle=44"
-  },
-  {
-    "timestamp": "2026-07-24 15:35:32.428",
-    "raw_data": "NOTIFY_EVENT_ONLY",
-    "parsed": null,
-    "raw_line": "07-24 15:35:33.356 D/BluetoothGatt(21932): onNotify() - Device=F1:09:38:**:**:** handle=44"
-  },
-  {
-    "timestamp": "2026-07-24 15:35:32.524",
-    "raw_data": "NOTIFY_EVENT_ONLY",
-    "parsed": null,
-    "raw_line": "07-24 15:35:33.456 D/BluetoothGatt(21932): onNotify() - Device=F1:09:38:**:**:** handle=44"
-  },
-  {
-    "timestamp": "2026-07-24 15:35:32.627",
-    "raw_data": "NOTIFY_EVENT_ONLY",
-    "parsed": null,
-    "raw_line": "07-24 15:35:33.556 D/BluetoothGatt(21932): onNotify() - Device=F1:09:38:**:**:** handle=44"
-  },
-  {
-    "timestamp": "2026-07-24 15:35:32.722",
-    "raw_data": "NOTIFY_EVENT_ONLY",
-    "parsed": null,
-    "raw_line": "07-24 15:35:33.657 D/BluetoothGatt(21932): onNotify() - Device=F1:09:38:**:**:** handle=44"
-  },
-  {
-    "timestamp": "2026-07-24 15:35:32.821",
-    "raw_data": "NOTIFY_EVENT_ONLY",
-    "parsed": null,
-    "raw_line": "07-24 15:35:33.757 D/BluetoothGatt(21932): onNotify() - Device=F1:09:38:**:**:** handle=44"
-  },
-  {
-    "timestamp": "2026-07-24 15:35:32.920",
-    "raw_data": "NOTIFY_EVENT_ONLY",
-    "parsed": null,
-    "raw_line": "07-24 15:35:33.856 D/BluetoothGatt(21932): onNotify() - Device=F1:09:38:**:**:** handle=44"
-  },
-  {
-    "timestamp": "2026-07-24 15:35:33.022",
-    "raw_data": "NOTIFY_EVENT_ONLY",
-    "parsed": null,
-    "raw_line": "07-24 15:35:33.956 D/BluetoothGatt(21932): onNotify() - Device=F1:09:38:**:**:** handle=44"
-  },
-  {
-    "timestamp": "2026-07-24 15:35:33.122",
-    "raw_data": "NOTIFY_EVENT_ONLY",
-    "parsed": null,
-    "raw_line": "07-24 15:35:34.056 D/BluetoothGatt(21932): onNotify() - Device=F1:09:38:**:**:** handle=44"
-  },
-  {
-    "timestamp": "2026-07-24 15:35:33.222",
-    "raw_data": "NOTIFY_EVENT_ONLY",
-    "parsed": null,
-    "raw_line": "07-24 15:35:34.157 D/BluetoothGatt(21932): onNotify() - Device=F1:09:38:**:**:** handle=44"
-  },
-  {
-    "timestamp": "2026-07-24 15:35:33.326",
-    "raw_data": "NOTIFY_EVENT_ONLY",
-    "parsed": null,
-    "raw_line": "07-24 15:35:34.256 D/BluetoothGatt(21932): onNotify() - Device=F1:09:38:**:**:** handle=44"
-  },
-  {
-    "timestamp": "2026-07-24 15:35:33.420",
-    "raw_data": "NOTIFY_EVENT_ONLY",
-    "parsed": null,
-    "raw_line": "07-24 15:35:34.356 D/BluetoothGatt(21932): onNotify() - Device=F1:09:38:**:**:** handle=44"
-  },
-  {
-    "timestamp": "2026-07-24 15:35:33.520",
-    "raw_data": "NOTIFY_EVENT_ONLY",
-    "parsed": null,
-    "raw_line": "07-24 15:35:34.456 D/BluetoothGatt(21932): onNotify() - Device=F1:09:38:**:**:** handle=44"
-  },
-  {
-    "timestamp": "2026-07-24 15:35:33.620",
-    "raw_data": "NOTIFY_EVENT_ONLY",
-    "parsed": null,
-    "raw_line": "07-24 15:35:34.557 D/BluetoothGatt(21932): onNotify() - Device=F1:09:38:**:**:** handle=44"
-  },
-  {
-    "timestamp": "2026-07-24 15:35:33.720",
-    "raw_data": "NOTIFY_EVENT_ONLY",
-    "parsed": null,
-    "raw_line": "07-24 15:35:34.656 D/BluetoothGatt(21932): onNotify() - Device=F1:09:38:**:**:** handle=44"
-  },
-  {
-    "timestamp": "2026-07-24 15:35:33.824",
-    "raw_data": "NOTIFY_EVENT_ONLY",
-    "parsed": null,
-    "raw_line": "07-24 15:35:34.756 D/BluetoothGatt(21932): onNotify() - Device=F1:09:38:**:**:** handle=44"
-  },
-  {
-    "timestamp": "2026-07-24 15:35:33.920",
-    "raw_data": "NOTIFY_EVENT_ONLY",
-    "parsed": null,
-    "raw_line": "07-24 15:35:34.856 D/BluetoothGatt(21932): onNotify() - Device=F1:09:38:**:**:** handle=44"
-  },
-  {
-    "timestamp": "2026-07-24 15:35:34.022",
-    "raw_data": "NOTIFY_EVENT_ONLY",
-    "parsed": null,
-    "raw_line": "07-24 15:35:34.957 D/BluetoothGatt(21932): onNotify() - Device=F1:09:38:**:**:** handle=44"
-  },
-  {
-    "timestamp": "2026-07-24 15:35:34.117",
-    "raw_data": "NOTIFY_EVENT_ONLY",
-    "parsed": null,
-    "raw_line": "07-24 15:35:35.056 D/BluetoothGatt(21932): onNotify() - Device=F1:09:38:**:**:** handle=44"
-  },
-  {
-    "timestamp": "2026-07-24 15:35:34.219",
-    "raw_data": "NOTIFY_EVENT_ONLY",
-    "parsed": null,
-    "raw_line": "07-24 15:35:35.156 D/BluetoothGatt(21932): onNotify() - Device=F1:09:38:**:**:** handle=44"
-  },
-  {
-    "timestamp": "2026-07-24 15:35:34.326",
-    "raw_data": "NOTIFY_EVENT_ONLY",
-    "parsed": null,
-    "raw_line": "07-24 15:35:35.257 D/BluetoothGatt(21932): onNotify() - Device=F1:09:38:**:**:** handle=44"
-  },
-  {
-    "timestamp": "2026-07-24 15:35:34.420",
-    "raw_data": "NOTIFY_EVENT_ONLY",
-    "parsed": null,
-    "raw_line": "07-24 15:35:35.357 D/BluetoothGatt(21932): onNotify() - Device=F1:09:38:**:**:** handle=44"
-  },
-  {
-    "timestamp": "2026-07-24 15:35:34.519",
-    "raw_data": "NOTIFY_EVENT_ONLY",
-    "parsed": null,
-    "raw_line": "07-24 15:35:35.457 D/BluetoothGatt(21932): onNotify() - Device=F1:09:38:**:**:** handle=44"
-  },
-  {
-    "timestamp": "2026-07-24 15:35:34.622",
-    "raw_data": "NOTIFY_EVENT_ONLY",
-    "parsed": null,
-    "raw_line": "07-24 15:35:35.557 D/BluetoothGatt(21932): onNotify() - Device=F1:09:38:**:**:** handle=44"
-  },
-  {
-    "timestamp": "2026-07-24 15:35:34.721",
-    "raw_data": "NOTIFY_EVENT_ONLY",
-    "parsed": null,
-    "raw_line": "07-24 15:35:35.657 D/BluetoothGatt(21932): onNotify() - Device=F1:09:38:**:**:** handle=44"
-  },
-  {
-    "timestamp": "2026-07-24 15:35:34.819",
-    "raw_data": "NOTIFY_EVENT_ONLY",
-    "parsed": null,
-    "raw_line": "07-24 15:35:35.756 D/BluetoothGatt(21932): onNotify() - Device=F1:09:38:**:**:** handle=44"
-  },
-  {
-    "timestamp": "2026-07-24 15:35:34.920",
-    "raw_data": "NOTIFY_EVENT_ONLY",
-    "parsed": null,
-    "raw_line": "07-24 15:35:35.856 D/BluetoothGatt(21932): onNotify() - Device=F1:09:38:**:**:** handle=44"
-  },
-  {
-    "timestamp": "2026-07-24 15:35:35.019",
-    "raw_data": "NOTIFY_EVENT_ONLY",
-    "parsed": null,
-    "raw_line": "07-24 15:35:35.957 D/BluetoothGatt(21932): onNotify() - Device=F1:09:38:**:**:** handle=44"
-  },
-  {
-    "timestamp": "2026-07-24 15:35:35.119",
-    "raw_data": "NOTIFY_EVENT_ONLY",
-    "parsed": null,
-    "raw_line": "07-24 15:35:36.056 D/BluetoothGatt(21932): onNotify() - Device=F1:09:38:**:**:** handle=44"
-  },
-  {
-    "timestamp": "2026-07-24 15:35:35.222",
-    "raw_data": "NOTIFY_EVENT_ONLY",
-    "parsed": null,
-    "raw_line": "07-24 15:35:36.156 D/BluetoothGatt(21932): onNotify() - Device=F1:09:38:**:**:** handle=44"
-  },
-  {
-    "timestamp": "2026-07-24 15:35:35.319",
-    "raw_data": "NOTIFY_EVENT_ONLY",
-    "parsed": null,
-    "raw_line": "07-24 15:35:36.256 D/BluetoothGatt(21932): onNotify() - Device=F1:09:38:**:**:** handle=44"
-  },
-  {
-    "timestamp": "2026-07-24 15:35:35.419",
-    "raw_data": "NOTIFY_EVENT_ONLY",
-    "parsed": null,
-    "raw_line": "07-24 15:35:36.356 D/BluetoothGatt(21932): onNotify() - Device=F1:09:38:**:**:** handle=44"
-  },
-  {
-    "timestamp": "2026-07-24 15:35:35.528",
-    "raw_data": "NOTIFY_EVENT_ONLY",
-    "parsed": null,
-    "raw_line": "07-24 15:35:36.457 D/BluetoothGatt(21932): onNotify() - Device=F1:09:38:**:**:** handle=44"
-  },
-  {
-    "timestamp": "2026-07-24 15:35:35.620",
-    "raw_data": "NOTIFY_EVENT_ONLY",
-    "parsed": null,
-    "raw_line": "07-24 15:35:36.557 D/BluetoothGatt(21932): onNotify() - Device=F1:09:38:**:**:** handle=44"
-  },
-  {
-    "timestamp": "2026-07-24 15:35:35.718",
-    "raw_data": "NOTIFY_EVENT_ONLY",
-    "parsed": null,
-    "raw_line": "07-24 15:35:36.656 D/BluetoothGatt(21932): onNotify() - Device=F1:09:38:**:**:** handle=44"
-  },
-  {
-    "timestamp": "2026-07-24 15:35:35.821",
-    "raw_data": "NOTIFY_EVENT_ONLY",
-    "parsed": null,
-    "raw_line": "07-24 15:35:36.757 D/BluetoothGatt(21932): onNotify() - Device=F1:09:38:**:**:** handle=44"
-  },
-  {
-    "timestamp": "2026-07-24 15:35:35.920",
-    "raw_data": "NOTIFY_EVENT_ONLY",
-    "parsed": null,
-    "raw_line": "07-24 15:35:36.856 D/BluetoothGatt(21932): onNotify() - Device=F1:09:38:**:**:** handle=44"
-  },
-  {
-    "timestamp": "2026-07-24 15:35:36.022",
-    "raw_data": "NOTIFY_EVENT_ONLY",
-    "parsed": null,
-    "raw_line": "07-24 15:35:36.957 D/BluetoothGatt(21932): onNotify() - Device=F1:09:38:**:**:** handle=44"
-  },
-  {
-    "timestamp": "2026-07-24 15:35:36.124",
-    "raw_data": "NOTIFY_EVENT_ONLY",
-    "parsed": null,
-    "raw_line": "07-24 15:35:37.057 D/BluetoothGatt(21932): onNotify() - Device=F1:09:38:**:**:** handle=44"
-  },
-  {
-    "timestamp": "2026-07-24 15:35:36.271",
-    "raw_data": "NOTIFY_EVENT_ONLY",
-    "parsed": null,
-    "raw_line": "07-24 15:35:37.206 D/BluetoothGatt(21932): onNotify() - Device=F1:09:38:**:**:** handle=44"
+      "data": "02",
+      "crc": "A2",
+      "eof": "59"
+    }
+  },
+  {
+    "timestamp": "2026-07-28 11:10:22.911",
+    "raw_data": "4420010203207B59",
+    "parsed": {
+      "sof": "44",
+      "fc": "20",
+      "ac": "01",
+      "len": "02",
+      "data": "0320",
+      "crc": "7B",
+      "eof": "59"
+    }
+  },
+  {
+    "timestamp": "2026-07-28 11:10:22.911",
+    "raw_data": "44200102032A4D59",
+    "parsed": {
+      "sof": "44",
+      "fc": "20",
+      "ac": "01",
+      "len": "02",
+      "data": "032A",
+      "crc": "4D",
+      "eof": "59"
+    }
+  },
+  {
+    "timestamp": "2026-07-28 11:10:23.024",
+    "raw_data": "4420010203341759",
+    "parsed": {
+      "sof": "44",
+      "fc": "20",
+      "ac": "01",
+      "len": "02",
+      "data": "0334",
+      "crc": "17",
+      "eof": "59"
+    }
+  },
+  {
+    "timestamp": "2026-07-28 11:10:23.129",
+    "raw_data": "44200102033E2159",
+    "parsed": {
+      "sof": "44",
+      "fc": "20",
+      "ac": "01",
+      "len": "02",
+      "data": "033E",
+      "crc": "21",
+      "eof": "59"
+    }
+  },
+  {
+    "timestamp": "2026-07-28 11:10:23.958",
+    "raw_data": "4420010203486459",
+    "parsed": {
+      "sof": "44",
+      "fc": "20",
+      "ac": "01",
+      "len": "02",
+      "data": "0348",
+      "crc": "64",
+      "eof": "59"
+    }
+  },
+  {
+    "timestamp": "2026-07-28 11:10:24.070",
+    "raw_data": "4420010203522259",
+    "parsed": {
+      "sof": "44",
+      "fc": "20",
+      "ac": "01",
+      "len": "02",
+      "data": "0352",
+      "crc": "22",
+      "eof": "59"
+    }
+  },
+  {
+    "timestamp": "2026-07-28 11:10:24.224",
+    "raw_data": "4420010203522259",
+    "parsed": {
+      "sof": "44",
+      "fc": "20",
+      "ac": "01",
+      "len": "02",
+      "data": "0352",
+      "crc": "22",
+      "eof": "59"
+    }
+  },
+  {
+    "timestamp": "2026-07-28 11:10:24.652",
+    "raw_data": "4420010203486459",
+    "parsed": {
+      "sof": "44",
+      "fc": "20",
+      "ac": "01",
+      "len": "02",
+      "data": "0348",
+      "crc": "64",
+      "eof": "59"
+    }
+  },
+  {
+    "timestamp": "2026-07-28 11:10:24.652",
+    "raw_data": "44200102033E2159",
+    "parsed": {
+      "sof": "44",
+      "fc": "20",
+      "ac": "01",
+      "len": "02",
+      "data": "033E",
+      "crc": "21",
+      "eof": "59"
+    }
+  },
+  {
+    "timestamp": "2026-07-28 11:10:24.761",
+    "raw_data": "4420010203341759",
+    "parsed": {
+      "sof": "44",
+      "fc": "20",
+      "ac": "01",
+      "len": "02",
+      "data": "0334",
+      "crc": "17",
+      "eof": "59"
+    }
+  },
+  {
+    "timestamp": "2026-07-28 11:10:24.986",
+    "raw_data": "44200102032A4D59",
+    "parsed": {
+      "sof": "44",
+      "fc": "20",
+      "ac": "01",
+      "len": "02",
+      "data": "032A",
+      "crc": "4D",
+      "eof": "59"
+    }
+  },
+  {
+    "timestamp": "2026-07-28 11:10:25.807",
+    "raw_data": "4420010203207B59",
+    "parsed": {
+      "sof": "44",
+      "fc": "20",
+      "ac": "01",
+      "len": "02",
+      "data": "0320",
+      "crc": "7B",
+      "eof": "59"
+    }
+  },
+  {
+    "timestamp": "2026-07-28 11:11:11.326",
+    "raw_data": "4440010203A4A259",
+    "parsed": {
+      "sof": "44",
+      "fc": "40",
+      "ac": "01",
+      "len": "02",
+      "data": "03A4",
+      "crc": "A2",
+      "eof": "59"
+    }
+  },
+  {
+    "timestamp": "2026-07-28 11:12:51.506",
+    "raw_data": "44200102032A4D59",
+    "parsed": {
+      "sof": "44",
+      "fc": "20",
+      "ac": "01",
+      "len": "02",
+      "data": "032A",
+      "crc": "4D",
+      "eof": "59"
+    }
+  },
+  {
+    "timestamp": "2026-07-28 11:12:51.592",
+    "raw_data": "4420010203341759",
+    "parsed": {
+      "sof": "44",
+      "fc": "20",
+      "ac": "01",
+      "len": "02",
+      "data": "0334",
+      "crc": "17",
+      "eof": "59"
+    }
+  },
+  {
+    "timestamp": "2026-07-28 11:12:51.730",
+    "raw_data": "44200102033E2159",
+    "parsed": {
+      "sof": "44",
+      "fc": "20",
+      "ac": "01",
+      "len": "02",
+      "data": "033E",
+      "crc": "21",
+      "eof": "59"
+    }
+  },
+  {
+    "timestamp": "2026-07-28 11:12:54.627",
+    "raw_data": "4420010203341759",
+    "parsed": {
+      "sof": "44",
+      "fc": "20",
+      "ac": "01",
+      "len": "02",
+      "data": "0334",
+      "crc": "17",
+      "eof": "59"
+    }
+  },
+  {
+    "timestamp": "2026-07-28 11:12:54.721",
+    "raw_data": "44200102032A4D59",
+    "parsed": {
+      "sof": "44",
+      "fc": "20",
+      "ac": "01",
+      "len": "02",
+      "data": "032A",
+      "crc": "4D",
+      "eof": "59"
+    }
+  },
+  {
+    "timestamp": "2026-07-28 11:12:54.825",
+    "raw_data": "4420010203207B59",
+    "parsed": {
+      "sof": "44",
+      "fc": "20",
+      "ac": "01",
+      "len": "02",
+      "data": "0320",
+      "crc": "7B",
+      "eof": "59"
+    }
+  },
+  {
+    "timestamp": "2026-07-28 11:12:54.901",
+    "raw_data": "442001020316F959",
+    "parsed": {
+      "sof": "44",
+      "fc": "20",
+      "ac": "01",
+      "len": "02",
+      "data": "0316",
+      "crc": "F9",
+      "eof": "59"
+    }
+  },
+  {
+    "timestamp": "2026-07-28 11:13:15.030",
+    "raw_data": "4420010203207B59",
+    "parsed": {
+      "sof": "44",
+      "fc": "20",
+      "ac": "01",
+      "len": "02",
+      "data": "0320",
+      "crc": "7B",
+      "eof": "59"
+    }
+  },
+  {
+    "timestamp": "2026-07-28 11:13:15.158",
+    "raw_data": "44200102032A4D59",
+    "parsed": {
+      "sof": "44",
+      "fc": "20",
+      "ac": "01",
+      "len": "02",
+      "data": "032A",
+      "crc": "4D",
+      "eof": "59"
+    }
+  },
+  {
+    "timestamp": "2026-07-28 11:13:15.280",
+    "raw_data": "4420010203341759",
+    "parsed": {
+      "sof": "44",
+      "fc": "20",
+      "ac": "01",
+      "len": "02",
+      "data": "0334",
+      "crc": "17",
+      "eof": "59"
+    }
+  },
+  {
+    "timestamp": "2026-07-28 11:25:08.642",
+    "raw_data": "44200102032A4D59",
+    "parsed": {
+      "sof": "44",
+      "fc": "20",
+      "ac": "01",
+      "len": "02",
+      "data": "032A",
+      "crc": "4D",
+      "eof": "59"
+    }
+  },
+  {
+    "timestamp": "2026-07-28 11:25:09.969",
+    "raw_data": "4420010203341759",
+    "parsed": {
+      "sof": "44",
+      "fc": "20",
+      "ac": "01",
+      "len": "02",
+      "data": "0334",
+      "crc": "17",
+      "eof": "59"
+    }
+  },
+  {
+    "timestamp": "2026-07-28 11:25:11.290",
+    "raw_data": "44200102032A4D59",
+    "parsed": {
+      "sof": "44",
+      "fc": "20",
+      "ac": "01",
+      "len": "02",
+      "data": "032A",
+      "crc": "4D",
+      "eof": "59"
+    }
+  },
+  {
+    "timestamp": "2026-07-28 11:25:12.950",
+    "raw_data": "4420010203341759",
+    "parsed": {
+      "sof": "44",
+      "fc": "20",
+      "ac": "01",
+      "len": "02",
+      "data": "0334",
+      "crc": "17",
+      "eof": "59"
+    }
   }
 ]
