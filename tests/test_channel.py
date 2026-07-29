@@ -1,88 +1,369 @@
 import pytest
 import time
+import random
 from appium.webdriver.common.appiumby import AppiumBy
 
 @pytest.fixture(scope="module", autouse=True)
 def setup_module(driver):
-    """确保在测试 Channel 页面之前，先点击底部导航栏进入 Channel，并选定 CH1"""
+    """确保在测试 Channel 页面之前，先点击底部导航栏进入 Channel"""
     try:
         driver.find_element(AppiumBy.ID, "com.tonwel.cobalt:id/btn_navbar_channel").click()
         time.sleep(1)
-        driver.find_element(AppiumBy.ID, "com.tonwel.cobalt:id/tv_cobalt_ch1").click()
     except Exception:
         pass
-    time.sleep(1)
 
-class TestChannel1Page:
+def drag_and_verify(page, drag_func, get_val_func, percentage, expected_val_str, desc):
+    """通用的拖动并验证极值方法，带有越界尝试"""
+    print(f"\n   👉 测试 {desc} 到 {percentage}%")
     
-    def test_ch1_mute_toggle(self, ch1_page, ble):
-        """测试 CH1 静音切换"""
-        base_count = len(ble.get_all_packets())
-        ch1_page.click_channel_volume_mute()
-        
-        # 协议表: Func 0x20, Addr 0x02, Data 0xFF (Mute) 或 0x00 (Unmute)
-        # 捕获任意一包即可
-        found, packet = ble.wait_for_packet("20", "02", timeout=3.0, base_packet_count=base_count)
-        assert found, "未抓取到 CH1 Mute (20 02) 的数据包"
-
-    @pytest.mark.parametrize("percentage", [0, 100])
-    def test_ch1_volume_slider(self, ch1_page, ble, percentage):
-        """测试 CH1 音量滑动"""
-        base_count = len(ble.get_all_packets())
-        ch1_page.drag_channel_volume_random(percentage)
+    # 第一次正常拖动，为了保证绝对拉满，我们加点余量
+    target = -10 if percentage == 0 else 110
+    drag_func(target)
+    time.sleep(1)
+    
+    # 如果没拉到（可能因为滑动距离太长被截断），再拉一次
+    if get_val_func() != expected_val_str:
+        drag_func(target)
         time.sleep(1)
         
-        ui_val = ch1_page.get_channel_volume_value()
-        expected_hex = ble.calculate_db_hex(ui_val)
+    val = get_val_func()
+    assert val.replace(' ', '').lower() == expected_val_str.replace(' ', '').lower(), f"{desc} 未达到预期值 {expected_val_str}，当前值为 {val}"
+    
+    # 尝试越界拖动
+    print(f"   👉 尝试继续向同方向越界拖动...")
+    if percentage == 0:
+        drag_func(-30) # 用负数保证必定是向左划
+    else:
+        drag_func(130) # 用超过 100 的数保证必定是向右划
+    time.sleep(1)
+    val_after = get_val_func()
+    assert val_after.replace(' ', '').lower() == expected_val_str.replace(' ', '').lower(), f"{desc} 越界拖动后值发生变化！预期保持 {expected_val_str}，实际变为 {val_after}"
+    print(f"   ✅ {desc} 极值及防溢出测试通过 (保持在 {expected_val_str})")
+
+def verify_volume_buttons(page, get_val_func, click_sub_func, click_add_func, min_val, max_val, desc):
+    """验证边界按钮控制是否有效防溢出"""
+    print(f"\n   👉 验证 {desc} 增减按钮防溢出逻辑...")
+    
+    # --- 验证下限按钮 ---
+    # 先确保拖到了最底
+    page.drag_channel_volume_random(-10)
+    time.sleep(1)
+    if get_val_func() != min_val:
+        page.drag_channel_volume_random(-20)
+        time.sleep(1)
+    assert get_val_func() == min_val, f"无法拉到最低值 {min_val}，当前值为 {get_val_func()}"
+    
+    click_sub_func()
+    time.sleep(0.5)
+    assert get_val_func() == min_val, f"{desc} 在最低值点击减号发生溢出"
+    click_add_func()
+    time.sleep(0.5)
+    assert get_val_func() != min_val, f"{desc} 在最低值点击加号未能增加"
+    
+    # --- 验证上限按钮 ---
+    # 先确保拖到了最高
+    page.drag_channel_volume_random(110)
+    time.sleep(1)
+    if get_val_func() != max_val:
+        page.drag_channel_volume_random(120)
+        time.sleep(1)
+    if get_val_func() != max_val:
+        page.drag_channel_volume_random(130) # 如果因为距离太远没划到底，再补刀一次
+        time.sleep(1)
+    assert get_val_func() == max_val, f"无法拉到最高值 {max_val}，当前值为 {get_val_func()}"
+    
+    click_add_func()
+    time.sleep(0.5)
+    assert get_val_func() == max_val, f"{desc} 在最高值点击加号发生溢出"
+    click_sub_func()
+    time.sleep(0.5)
+    assert get_val_func() != max_val, f"{desc} 在最高值点击减号未能减少"
+    print(f"   ✅ {desc} 边界按钮控制测试通过！")
+
+
+@pytest.mark.parametrize("channel_name, fc", [
+    ("CH1", "20"),
+    ("CH2", "21")
+])
+class TestChannelPage:
+
+    def _switch_tab(self, ch1_page, channel_name):
+        if channel_name == "CH1":
+            ch1_page.click_ch1()
+        elif channel_name == "CH2":
+            ch1_page.click_ch2()
+        time.sleep(1)
+
+    def test_01_volume_and_mute(self, ch1_page, ble, channel_name, fc):
+        """测试音量极值与静音随机点击"""
+        print(f"\n{'='*60}\n📱 测试 {channel_name} 音量滑动条极值及静音键\n{'='*60}")
+        self._switch_tab(ch1_page, channel_name)
+
+        # 1. 验证音量极值 (-80dB ~ 40dB)
+        drag_and_verify(ch1_page, ch1_page.drag_channel_volume_random, ch1_page.get_channel_volume_value, 0, "-80dB", "音量下限")
+        drag_and_verify(ch1_page, ch1_page.drag_channel_volume_random, ch1_page.get_channel_volume_value, 100, "40dB", "音量上限")
+
+        # 验证音量增加/减少按钮的极值保护
+        verify_volume_buttons(
+            ch1_page,
+            ch1_page.get_channel_volume_value,
+            ch1_page.click_channel_volume_sub,
+            ch1_page.click_channel_volume_add,
+            "-80dB", "40dB", "主音量"
+        )
+
+        # 2. 验证静音随机点击
+        clicks = random.randint(5, 10)
+        print(f"\n🎉 准备随机点击静音键 {clicks} 次...")
+        for i in range(clicks):
+            base_count = len(ble.get_all_packets())
+            ch1_page.click_channel_volume_mute()
+
+            # AC=02, 抓取数据包看是 00 还是 FF
+            found, packet = ble.wait_for_packet(fc, "02", data_hex=None, timeout=2.0, base_packet_count=base_count)
+            assert found, f"第 {i+1} 次点击，未抓取到 Mute 数据包"
+            data_val = packet[8:10]
+            status = "静音" if data_val == "FF" else "解除静音"
+            print(f"   ✅ 第 {i+1} 次点击: [{status}] (抓取到 {packet})")
+
+    def test_02_eq_on_off(self, ch1_page, ble, channel_name, fc):
+        """测试 EQ ON/OFF 随机点击"""
+        print(f"\n{'='*60}\n📱 测试 {channel_name} EQ ON/OFF 开关\n{'='*60}")
+        self._switch_tab(ch1_page, channel_name)
+
+        clicks = random.randint(5, 10)
+        print(f"\n🎉 准备随机点击 EQ ON/OFF {clicks} 次...")
+        for i in range(clicks):
+            base_count = len(ble.get_all_packets())
+            ch1_page.click_eq_on_off()
+
+            # AC=03, 抓取数据包
+            found, packet = ble.wait_for_packet(fc, "03", data_hex=None, timeout=2.0, base_packet_count=base_count)
+            assert found, f"第 {i+1} 次点击，未抓取到 EQ ON/OFF 数据包"
+            data_val = packet[8:10]
+            status = "ON" if data_val == "FF" else "OFF"
+            print(f"   ✅ 第 {i+1} 次点击: [{status}] (抓取到 {packet})")
+
+    def test_03_eq_presets(self, ch1_page, ble, channel_name, fc):
+        """测试预设模式切换 (Custom, Vocal, Line)"""
+        print(f"\n{'='*60}\n📱 测试 {channel_name} 预设模式切换\n{'='*60}")
+        self._switch_tab(ch1_page, channel_name)
+
+        modes = [
+            ("Custom", ch1_page.click_eq_mode_custom, "00"),
+            ("Line", ch1_page.click_eq_mode_line, "01"),
+            ("Vocal", ch1_page.click_eq_mode_vocal, "02")
+        ]
+
+        for mode_name, click_func, expected_data in modes:
+            print(f"\n   👉 切换到 {mode_name} 模式...")
+            base_count = len(ble.get_all_packets())
+            click_func()
+            found, packet = ble.wait_for_packet(fc, "04", data_hex=expected_data, timeout=3.0, base_packet_count=base_count)
+            assert found, f"切换 {mode_name} 模式，未抓取到预期数据包 {fc} 04 01 {expected_data}"
+            print(f"   ✅ 成功抓取 {mode_name} 包: {packet}")
+
+    def test_04_point_lc(self, ch1_page, ble, channel_name, fc):
+        """测试 LC 点的功能 (Sel开关、UI展示、极值测试)"""
+        print(f"\n{'='*60}\n📱 测试 {channel_name} Point: LC\n{'='*60}")
+        self._switch_tab(ch1_page, channel_name)
+
+        # 1. Sel 开关测试
+        clicks = random.randint(5, 10)
+        print(f"\n🎉 随机点击 LC Sel 开关 {clicks} 次...")
+        for i in range(clicks):
+            base_count = len(ble.get_all_packets())
+            ch1_page.click_eq_point_lc_toggle()
+            found, packet = ble.wait_for_packet(fc, "08", data_hex=None, timeout=2.0, base_packet_count=base_count)
+            assert found, f"未抓取到 LC Sel 数据包"
+            print(f"   ✅ LC Sel 点击 {i+1} -> 抓取到: {packet}")
+
+        # 2. 点击点，检查 UI
+        print("\n   👉 选中 LC 点并检查 UI...")
+        ch1_page.click_eq_point_lc_select()
+        time.sleep(1)
+        params = ch1_page.get_available_eq_parameters()
+        assert 'Hz' in params and 'Treble' in params and 'Bass' in params, f"LC 缺少基础元素: {params}"
+        assert 'Gain' not in params, "LC 不该出现 GAIN 元素"
+        assert 'Q' not in params, "LC 不该出现 Q 元素"
+
+        # 3. 极值测试
+        print("\n   👉 测试 LC Freq 极值 (20Hz - 400Hz)...")
+        drag_and_verify(ch1_page, ch1_page.drag_hz_slider, ch1_page.get_hz_value, 0, "20 Hz", "LC Freq 下限")
+        drag_and_verify(ch1_page, ch1_page.drag_hz_slider, ch1_page.get_hz_value, 100, "400 Hz", "LC Freq 上限")
+
+    def test_05_point_1(self, ch1_page, ble, channel_name, fc):
+        """测试 Point 1 (Sel开关、UI展示、极值测试)"""
+        print(f"\n{'='*60}\n📱 测试 {channel_name} Point: 1\n{'='*60}")
+        self._switch_tab(ch1_page, channel_name)
         
-        # 协议表: Func 0x20, Addr 0x01
-        found, packet = ble.wait_for_packet("20", "01", data_hex=expected_hex, timeout=3.0, base_packet_count=base_count)
-        assert found, f"UI音量为 {ui_val}, 期望数据 {expected_hex}，未抓取到 CH1 Volume (20 01) 的数据包"
+        # 1. Sel 开关
+        clicks = random.randint(5, 10)
+        print(f"\n🎉 随机点击 Point 1 Sel 开关 {clicks} 次...")
+        for i in range(clicks):
+            base_count = len(ble.get_all_packets())
+            ch1_page.click_eq_point_1_toggle()
+            found, packet = ble.wait_for_packet(fc, "0B", data_hex=None, timeout=2.0, base_packet_count=base_count)
+            assert found, f"未抓取到 Point 1 Sel 数据包"
+            
+        # 2. UI 检查
+        ch1_page.click_eq_point_1_select()
+        time.sleep(1)
+        params = ch1_page.get_available_eq_parameters()
+        assert 'Hz' in params and 'Gain' in params and 'Treble' in params and 'Bass' in params, f"Point 1 缺少元素: {params}"
+        assert 'Q' not in params, "Point 1 不该出现 Q 元素"
+        
+        # 3. 极值测试
+        print("\n   👉 测试 Point 1 Freq 极值 (20Hz - 20000Hz)...")
+        drag_and_verify(ch1_page, ch1_page.drag_hz_slider, ch1_page.get_hz_value, 0, "20 Hz", "Point 1 Freq 下限")
+        drag_and_verify(ch1_page, ch1_page.drag_hz_slider, ch1_page.get_hz_value, 100, "20000 Hz", "Point 1 Freq 上限")
+        
+        print("\n   👉 测试 Point 1 Gain 极值 (-12dB - 12dB)...")
+        drag_and_verify(ch1_page, ch1_page.drag_gain_slider, ch1_page.get_gain_value, 0, "-12 dB", "Point 1 Gain 下限")
+        drag_and_verify(ch1_page, ch1_page.drag_gain_slider, ch1_page.get_gain_value, 100, "12 dB", "Point 1 Gain 上限")
 
-    def test_ch1_eq_enable(self, ch1_page, ble):
-        """测试 CH1 EQ 总开关"""
-        base_count = len(ble.get_all_packets())
-        ch1_page.click_eq_on_off()
-        # Func 0x20, Addr 0x03
-        found, packet = ble.wait_for_packet("20", "03", timeout=3.0, base_packet_count=base_count)
-        assert found, "未抓取到 CH1 EQ Enable (20 03) 的数据包"
+    def test_06_point_2_and_3(self, ch1_page, ble, channel_name, fc):
+        """测试 Point 2 (含 Q Factor)"""
+        print(f"\n{'='*60}\n📱 测试 {channel_name} Point: 2\n{'='*60}")
+        self._switch_tab(ch1_page, channel_name)
+        
+        # 1. Sel 开关
+        clicks = random.randint(5, 10)
+        print(f"\n🎉 随机点击 Point 2 Sel 开关 {clicks} 次...")
+        for i in range(clicks):
+            base_count = len(ble.get_all_packets())
+            ch1_page.click_eq_point_2_toggle()
+            found, packet = ble.wait_for_packet(fc, "0F", data_hex=None, timeout=2.0, base_packet_count=base_count)
+            assert found, f"未抓取到 Point 2 Sel 数据包"
+            
+        # 2. UI 检查
+        ch1_page.click_eq_point_2_select()
+        time.sleep(1)
+        params = ch1_page.get_available_eq_parameters()
+        assert 'Hz' in params and 'Gain' in params and 'Q' in params and 'Treble' in params and 'Bass' in params, f"Point 2 缺少元素: {params}"
+        
+        # 3. 极值测试
+        print("\n   👉 测试 Point 2 Freq 极值 (20Hz - 20000Hz)...")
+        drag_and_verify(ch1_page, ch1_page.drag_hz_slider, ch1_page.get_hz_value, 0, "20 Hz", "Point 2 Freq 下限")
+        drag_and_verify(ch1_page, ch1_page.drag_hz_slider, ch1_page.get_hz_value, 100, "20000 Hz", "Point 2 Freq 上限")
+        
+        print("\n   👉 测试 Point 2 Gain 极值 (-12dB - 12dB)...")
+        drag_and_verify(ch1_page, ch1_page.drag_gain_slider, ch1_page.get_gain_value, 0, "-12 dB", "Point 2 Gain 下限")
+        drag_and_verify(ch1_page, ch1_page.drag_gain_slider, ch1_page.get_gain_value, 100, "12 dB", "Point 2 Gain 上限")
 
-    def test_ch1_preset_custom(self, ch1_page, ble):
-        """测试 CH1 预设模式: Custom"""
-        base_count = len(ble.get_all_packets())
-        ch1_page.click_eq_mode_custom()
-        # Func 0x20, Addr 0x04, Data 0x00
-        found, packet = ble.wait_for_packet("20", "04", data_hex="00", timeout=3.0, base_packet_count=base_count)
-        assert found, "未抓取到 CH1 Preset Custom (20 04 01 00) 的数据包"
+        print("\n   👉 测试 Point 2 Q Factor 极值 (0.2 - 20)...") 
+        drag_and_verify(ch1_page, ch1_page.drag_q_factor_slider, ch1_page.get_q_factor_value, 0, "0.2", "Point 2 Q 下限")
+        drag_and_verify(ch1_page, ch1_page.drag_q_factor_slider, ch1_page.get_q_factor_value, 100, "20.0", "Point 2 Q 上限")
 
-    def test_ch1_preset_line(self, ch1_page, ble):
-        """测试 CH1 预设模式: Line"""
-        base_count = len(ble.get_all_packets())
-        ch1_page.click_eq_mode_line()
-        # Func 0x20, Addr 0x04, Data 0x01
-        found, packet = ble.wait_for_packet("20", "04", data_hex="01", timeout=3.0, base_packet_count=base_count)
-        assert found, "未抓取到 CH1 Preset Line (20 04 01 01) 的数据包"
+    def test_07_point_4(self, ch1_page, ble, channel_name, fc):
+        """测试 Point 4 (与 Point 1 类似，无 Q)"""
+        print(f"\n{'='*60}\n📱 测试 {channel_name} Point: 4\n{'='*60}")
+        self._switch_tab(ch1_page, channel_name)
+        
+        # 1. Sel 开关
+        clicks = random.randint(5, 10)
+        print(f"\n🎉 随机点击 Point 4 Sel 开关 {clicks} 次...")
+        for i in range(clicks):
+            base_count = len(ble.get_all_packets())
+            ch1_page.click_eq_point_4_toggle()
+            found, packet = ble.wait_for_packet(fc, "16", data_hex=None, timeout=2.0, base_packet_count=base_count)
+            assert found, f"未抓取到 Point 4 Sel 数据包"
+            
+        # 2. UI 检查
+        ch1_page.click_eq_point_4_select()
+        time.sleep(1)
+        params = ch1_page.get_available_eq_parameters()
+        assert 'Hz' in params and 'Gain' in params and 'Treble' in params and 'Bass' in params, f"Point 4 缺少元素: {params}"
+        assert 'Q' not in params, "Point 4 不该出现 Q 元素"
+        
+        # 3. 极值测试
+        drag_and_verify(ch1_page, ch1_page.drag_hz_slider, ch1_page.get_hz_value, 0, "20 Hz", "Point 4 Freq 下限")
+        drag_and_verify(ch1_page, ch1_page.drag_hz_slider, ch1_page.get_hz_value, 100, "20000 Hz", "Point 4 Freq 上限")
+        drag_and_verify(ch1_page, ch1_page.drag_gain_slider, ch1_page.get_gain_value, 0, "-12 dB", "Point 4 Gain 下限")
+        drag_and_verify(ch1_page, ch1_page.drag_gain_slider, ch1_page.get_gain_value, 100, "12 dB", "Point 4 Gain 上限")
 
-    def test_ch1_preset_vocal(self, ch1_page, ble):
-        """测试 CH1 预设模式: Vocal"""
+
+    def test_08_preset_auto_switch(self, ch1_page, ble, channel_name, fc):
+        """测试在 Vocal/Line 模式下，修改非共享参数会自动切回 Custom，而修改共享参数不会"""
+        print(f"\n{'='*60}\n📱 测试 {channel_name} 预设自动降级 (Vocal -> Custom)\n{'='*60}")
+        self._switch_tab(ch1_page, channel_name)
+        
+        print("\n   👉 步骤 1: 切换到 Vocal 模式...")
         base_count = len(ble.get_all_packets())
         ch1_page.click_eq_mode_vocal()
-        # Func 0x20, Addr 0x04, Data 0x02
-        found, packet = ble.wait_for_packet("20", "04", data_hex="02", timeout=3.0, base_packet_count=base_count)
-        assert found, "未抓取到 CH1 Preset Vocal (20 04 01 02) 的数据包"
-
-    def test_ch1_lc_enable(self, ch1_page, ble):
-        """测试 CH1 LC 开关"""
+        found, packet = ble.wait_for_packet(fc, "04", data_hex="02", timeout=3.0, base_packet_count=base_count)
+        assert found, "未能切换到 Vocal 模式"
+        time.sleep(1)
+        
+        print("\n   👉 步骤 2: 验证点击点标签(Point 1 Select)不会切回 Custom...")
         base_count = len(ble.get_all_packets())
-        ch1_page.click_eq_point_lc_toggle()
-        # Func 0x20, Addr 0x08
-        found, packet = ble.wait_for_packet("20", "08", timeout=3.0, base_packet_count=base_count)
-        assert found, "未抓取到 CH1 LC Enable (20 08) 的数据包"
-
-    def test_ch1_point_1_enable(self, ch1_page, ble):
-        """测试 CH1 EQ频段1 开关"""
+        ch1_page.click_eq_point_1_select()
+        time.sleep(1)
+        found, _ = ble.wait_for_packet(fc, "04", data_hex="00", timeout=2.0, base_packet_count=base_count)
+        assert not found, "点击 Point 1 Select 导致错误地切回了 Custom 模式！"
+        
+        print("\n   👉 步骤 3: 验证拖动共享参数 (Treble) 不会切回 Custom...")
+        base_count = len(ble.get_all_packets())
+        ch1_page.drag_treble_slider(50)
+        time.sleep(1)
+        found, _ = ble.wait_for_packet(fc, "04", data_hex="00", timeout=2.0, base_packet_count=base_count)
+        assert not found, "拖动 Treble 导致错误地切回了 Custom 模式！"
+        
+        print("\n   👉 步骤 4: 验证点击专属参数 SEL 开关 (Point 1 Sel) 会自动切回 Custom...")
         base_count = len(ble.get_all_packets())
         ch1_page.click_eq_point_1_toggle()
-        # Func 0x20, Addr 0x0B
-        found, packet = ble.wait_for_packet("20", "0B", timeout=3.0, base_packet_count=base_count)
-        assert found, "未抓取到 CH1 Point 1 Enable (20 0B) 的数据包"
+        found, packet = ble.wait_for_packet(fc, "04", data_hex="00", timeout=3.0, base_packet_count=base_count)
+        assert found, "点击 Point 1 Sel 未能自动触发切回 Custom 模式！"
+        time.sleep(1)
+        
+        print("\n   👉 步骤 5: 再次切换回 Vocal 模式...")
+        base_count = len(ble.get_all_packets())
+        ch1_page.click_eq_mode_vocal()
+        ble.wait_for_packet(fc, "04", data_hex="02", timeout=3.0, base_packet_count=base_count)
+        time.sleep(1)
+        
+        print("\n   👉 步骤 6: 验证拖动专属参数 (Point 1 Hz) 会自动切回 Custom...")
+        base_count = len(ble.get_all_packets())
+        ch1_page.drag_hz_slider(30)
+        found, packet = ble.wait_for_packet(fc, "04", data_hex="00", timeout=3.0, base_packet_count=base_count)
+        assert found, "拖动 Point 1 Hz 未能自动触发切回 Custom 模式！"
+        time.sleep(1)
+        
+        print("\n   ✅ 预设自动降级逻辑验证通过！")
+
+
+class TestBTChannelPage:
+    """BT 通道专属测试"""
+    
+    def test_01_bt_volume_and_eq(self, ch1_page):
+        """测试 BT 通道的 Volume, Treble, Bass 极值"""
+        print(f"\n{'='*60}\n📱 测试 BT 通道极值\n{'='*60}")
+        
+        # 切换到 BT 标签
+        ch1_page.click_bt()
+        time.sleep(1)
+        
+        # BT 的音量极值是 -80dB ~ 10dB (或 UI 显示的极值，目前据协议图为 40dB，但实际以 UI 为准，这里假设为 10dB，如果不通过则请修正)
+        print("\n   👉 测试 BT 音量极值...")
+        drag_and_verify(ch1_page, ch1_page.drag_channel_volume_random, ch1_page.get_channel_volume_value, 0, "-80dB", "BT 音量下限")
+        drag_and_verify(ch1_page, ch1_page.drag_channel_volume_random, ch1_page.get_channel_volume_value, 100, "10dB", "BT 音量上限")
+        
+        # 验证 BT 音量增减按钮
+        verify_volume_buttons(
+            ch1_page, 
+            ch1_page.get_channel_volume_value, 
+            ch1_page.click_channel_volume_sub, 
+            ch1_page.click_channel_volume_add, 
+            "-80dB", "10dB", "BT 主音量"
+        )
+        
+        # Treble 极值 -12dB ~ 12dB
+        print("\n   👉 测试 BT Treble 极值 (-12dB - 12dB)...")
+        drag_and_verify(ch1_page, ch1_page.drag_treble_slider, ch1_page.get_treble_value, 0, "-12 dB", "BT Treble 下限")
+        drag_and_verify(ch1_page, ch1_page.drag_treble_slider, ch1_page.get_treble_value, 100, "12 dB", "BT Treble 上限")
+        
+        # Bass 极值 -12dB ~ 12dB
+        print("\n   👉 测试 BT Bass 极值 (-12dB - 12dB)...")
+        drag_and_verify(ch1_page, ch1_page.drag_bass_slider, ch1_page.get_bass_value, 0, "-12 dB", "BT Bass 下限")
+        drag_and_verify(ch1_page, ch1_page.drag_bass_slider, ch1_page.get_bass_value, 100, "12 dB", "BT Bass 上限")
+

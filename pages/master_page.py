@@ -53,28 +53,69 @@ class MasterPage(BasePage):
         self.swipe_find_element((AppiumBy.ID, slider_id))
         
         image_views = self.driver.find_elements(AppiumBy.XPATH, f"//*[@resource-id='{slider_id}']/android.widget.ImageView")
-        if len(image_views) >= 3:
-            # 按钮不在最左侧：[0]=全长, [1]=填充距离, [2]=按钮(thumb)
-            slider = image_views[0]
-            thumb = image_views[2]
-        elif len(image_views) == 2:
-            # 按钮在最左侧：[0]=按钮(thumb), [1]=全长
-            thumb = image_views[0]
-            slider = image_views[1]
-        else:
-            raise Exception(f"无法解析滑块组件布局: {slider_id}")
+        if not image_views:
+            raise Exception(f"无法在 {slider_id} 中找到 ImageView")
+            
+        # 记录日志，供调试排查
+        log_str = f"🔍 {slider_id} 找到 {len(image_views)} 个 ImageView:"
+        for i, iv in enumerate(image_views):
+            log_str += f"\n   [{i}] size={iv.size}, loc={iv.location}"
+        log.info(log_str)
+        
+        # 绝对真理：无论顺序如何，Thumb（按钮）永远是高度(height)最大的元素！
+        thumb = max(image_views, key=lambda iv: iv.size['height'])
+        
+        # 绝对真理：剩下的元素中，总轨道(Slider)永远是宽度(width)最大的元素！
+        remaining = [iv for iv in image_views if iv != thumb]
+        slider = max(remaining, key=lambda iv: iv.size['width']) if remaining else thumb
+        
+        log.info(f"👉 智能锁定: Slider={slider.size}, Thumb={thumb.size} loc={thumb.location}")
+            
         return slider, thumb
 
-    def _drag_slider(self, slider_id, percentage, duration=500):
+    def _drag_slider(self, slider_id, percentage, duration=800):
         """通用拖动滑块逻辑"""
-        if percentage < 0: percentage = 0
-        if percentage > 100: percentage = 100
+        if percentage < -30: percentage = -30
+        if percentage > 130: percentage = 130
         
         slider, thumb = self._get_slider_and_thumb(slider_id)
         start_x = int(thumb.location['x'] + thumb.size['width'] / 2)
         start_y = int(thumb.location['y'] + thumb.size['height'] / 2)
+        
         end_x = int(slider.location['x'] + slider.size['width'] * (percentage / 100.0))
+        
+        # 确保不会拖动到屏幕外面导致 Appium 报错
+        screen_width = self.driver.get_window_size()['width']
+        end_x = max(10, min(end_x, screen_width - 10))
+        
+        log.info(f"📏 准备拖动 {slider_id}: 从 ({start_x}, {start_y}) 到 ({end_x}, {start_y}), target {percentage}%")
         self.driver.swipe(start_x, start_y, end_x, start_y, duration)
+
+    # === Volume (主音量) 操作 ===
+    def click_volume_mute(self):
+        """点击音量静音/取消静音按钮"""
+        log.info("点击主音量 Mute 按钮")
+        return self.click((AppiumBy.ID, "com.tonwel.cobalt:id/btn_cobalt_master_volume_mute"))
+
+    def click_volume_sub(self):
+        """点击音量减小按钮 (-)"""
+        log.info("点击音量减小按钮")
+        return self.click((AppiumBy.ID, "com.tonwel.cobalt:id/btn_cobalt_master_volume_sub"))
+
+    def click_volume_add(self):
+        """点击音量增大按钮 (+)"""
+        log.info("点击音量增大按钮")
+        return self.click((AppiumBy.ID, "com.tonwel.cobalt:id/btn_cobalt_master_volume_add"))
+
+    def get_volume_value(self):
+        """读取音量值文本"""
+        log.info("读取 Master 页面 Volume 值")
+        return self.get_text((AppiumBy.ID, "com.tonwel.cobalt:id/tv_cobalt_master_volume_value"))
+
+    def drag_volume_random(self, percentage, duration=800):
+        """拖动 Volume 音量条到指定百分比"""
+        log.info(f"将 Volume 条拖动到 {percentage}%")
+        self._drag_slider("com.tonwel.cobalt:id/slider_cobalt_master_volume", percentage, duration)
 
     # === Delay (延迟) 操作 ===
     def click_delay_sub(self):
