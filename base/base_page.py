@@ -15,8 +15,8 @@ class BasePage:
         self.driver = driver
         self.wait = WebDriverWait(driver, 20)  # 显式等待20秒
 
-    def find_element(self, locator, timeout=20):
-        """查找单个元素"""
+    def _raw_find_element(self, locator, timeout=20):
+        """底层原生查找单个元素（不包含滑动）"""
         try:
             element = WebDriverWait(self.driver, timeout).until(
                 EC.presence_of_element_located(locator)
@@ -24,8 +24,55 @@ class BasePage:
             log.info(f"成功找到元素: {locator}")
             return element
         except Exception as e:
-            log.error(f"查找元素失败: {locator}, 错误: {e}")
+            log.error(f"底层查找元素失败: {locator}, 错误: {e}")
             raise
+
+    def find_element(self, locator, timeout=20, max_swipes=2):
+        """智能查找单个元素：如果一开始没找到，会自动上下滑动去寻找"""
+        # 1. 先进行一次短时间的尝试 (3秒)
+        try:
+            element = WebDriverWait(self.driver, 3).until(
+                EC.presence_of_element_located(locator)
+            )
+            if element.is_displayed():
+                log.info(f"成功找到元素: {locator}")
+                return element
+        except:
+            pass
+
+        # 2. 如果没找到，尝试向上滑动寻找 (查看下方内容)
+        log.info(f"元素 {locator} 不可见，向上滑动屏幕查找...")
+        for _ in range(max_swipes):
+            self.swipe_up()
+            time.sleep(1)
+            try:
+                element = WebDriverWait(self.driver, 2).until(
+                    EC.presence_of_element_located(locator)
+                )
+                if element.is_displayed():
+                    log.info(f"滑动查找成功: {locator}")
+                    return element
+            except:
+                pass
+                
+        # 3. 如果没找到，尝试向下滑动寻找 (查看上方内容)
+        log.info(f"仍未找到 {locator}，尝试反向向下滑动屏幕...")
+        for _ in range(max_swipes + 1):  # 反向多滑一次以覆盖原有位置
+            self.swipe_down()
+            time.sleep(1)
+            try:
+                element = WebDriverWait(self.driver, 2).until(
+                    EC.presence_of_element_located(locator)
+                )
+                if element.is_displayed():
+                    log.info(f"滑动查找成功: {locator}")
+                    return element
+            except:
+                pass
+                
+        # 4. 如果还是不行，用完整的超时时间进行最后一次查找并报错
+        log.info(f"滑动搜索结束，进行最后一次尝试查找: {locator}")
+        return self._raw_find_element(locator, timeout=5)
 
     def find_elements(self, locator, timeout=20):
         """查找多个元素"""
@@ -40,44 +87,17 @@ class BasePage:
             return []
 
     def swipe_find_element(self, locator, max_swipes=3, timeout=3):
-        """通过上下滑动屏幕来寻找被隐藏的元素"""
-        # 先尝试寻找
-        for _ in range(max_swipes):
-            try:
-                element = WebDriverWait(self.driver, timeout).until(
-                    EC.presence_of_element_located(locator)
-                )
-                if element.is_displayed():
-                    log.info(f"滑动查找成功: {locator}")
-                    return element
-            except:
-                pass
-            log.info(f"元素 {locator} 不可见，向上滑动屏幕查找...")
-            self.swipe_up()
-            time.sleep(1)
-            
-        # 如果往下没找到，可能在上面，反向滑一次
-        log.info(f"未找到 {locator}，尝试反向向下滑动屏幕...")
-        for _ in range(2):
-            self.swipe_down()
-            time.sleep(1)
-            try:
-                element = WebDriverWait(self.driver, timeout).until(
-                    EC.presence_of_element_located(locator)
-                )
-                if element.is_displayed():
-                    log.info(f"滑动查找成功: {locator}")
-                    return element
-            except:
-                pass
-                
-        # 如果还是不行，抛出常规查找异常
-        return self.find_element(locator, timeout=5)
+        """向下兼容旧的 swipe_find_element，直接调用智能 find_element"""
+        return self.find_element(locator, timeout=timeout, max_swipes=max_swipes)
 
     def click(self, locator, timeout=20):
-        """点击元素"""
+        """点击元素 (自带滑动寻找)"""
         try:
-            element = WebDriverWait(self.driver, timeout).until(
+            # 1. 先用智能查找（带滑动）把元素弄到屏幕上
+            element = self.find_element(locator, timeout=timeout)
+            
+            # 2. 确保它处于可点击状态
+            element = WebDriverWait(self.driver, 5).until(
                 EC.element_to_be_clickable(locator)
             )
             element.click()

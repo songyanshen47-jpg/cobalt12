@@ -1,5 +1,5 @@
 # bt_monitor/wireshark_monitor.py
-"""Wireshark 蓝牙实时抓包监听系统 - 动态扫描与手动确认版"""
+"""Wireshark 蓝牙实时抓包监听系统 - 动态扫描与手动确认版 (完美解决延迟版)"""
 
 import subprocess
 import threading
@@ -15,6 +15,7 @@ from datetime import datetime
 TARGET_NAME = "COBALT"             # 目标设备名称关键字
 INTERFACE = "COM4-4.6"             # Wireshark 识别到的嗅探接口
 TSHARK_EXE = r"D:\Program Files\Wireshark\tshark.exe"
+EXTCAP_BAT = r"D:\Program Files\Wireshark\extcap\nrf_sniffer_ble.bat"
 # ===============================================
 
 class WiresharkMonitor:
@@ -23,7 +24,7 @@ class WiresharkMonitor:
         self.script_dir = os.path.dirname(os.path.abspath(__file__))
         self.project_dir = os.path.dirname(self.script_dir)
         self.data_dir = os.path.join(self.project_dir, "bt_data")
-        
+
         self._create_dirs()
 
         self.write_data = []
@@ -46,7 +47,7 @@ class WiresharkMonitor:
         self._clear_old_data()
 
         print("=" * 60)
-        print("[Wireshark] 蓝牙动态扫描锁定系统 (手动确认过滤版)")
+        print("[Wireshark - 全双工版] 蓝牙动态扫描锁定系统 (双向数据同步版)")
         print("=" * 60)
         print(f"[DIR] 数据目录: {self.data_dir}")
         print(f"[TARGET] 目标名称: {TARGET_NAME}")
@@ -61,74 +62,70 @@ class WiresharkMonitor:
         print("\n[INIT] 初始化并清空数据文档...")
         csv_files = ["write_data.csv", "notify_data.csv"]
         json_files = ["write_data.json", "notify_data.json"]
-        
+
         for f in csv_files:
             filepath = os.path.join(self.data_dir, f)
             with open(filepath, 'w', newline='', encoding='utf-8') as file:
                 writer = csv.writer(file)
                 writer.writerow(['时间', '原始数据', 'FC', 'AC', '数据长度', '数据内容', 'CRC'])
-            print(f"  [+] 创建/清空: {f}")
-            
+
         for f in json_files:
             filepath = os.path.join(self.data_dir, f)
             with open(filepath, 'w', encoding='utf-8') as file:
                 json.dump([], file, ensure_ascii=False, indent=2)
-            print(f"  [+] 创建/清空: {f}")
 
     def scan_for_device(self) -> str:
         """运行 tshark 扫描当前环境，寻找目标名称并返回其最新 MAC 地址"""
         print(f"\n[SCAN] 正在雷达扫描环境中 '{TARGET_NAME}' 的最新 MAC 地址 (请保持设备未连接)...")
-        
-        # 清除环境变量，确保 extcap 处于纯净扫描模式
+
         if "NRF_SNIFFER_AUTO_FOLLOW" in os.environ:
             del os.environ["NRF_SNIFFER_AUTO_FOLLOW"]
-            
+
         scan_cmd = [
             TSHARK_EXE,
+            "-n", 
             "-i", self.interface,
             "-l",
             "-T", "fields",
             "-e", "_ws.col.Source",
             "-e", "btcommon.eir_ad.entry.device_name"
         ]
-        
+
         try:
             scan_process = subprocess.Popen(
-                scan_cmd, 
-                stdout=subprocess.PIPE, 
-                stderr=subprocess.PIPE, 
-                text=True, 
-                encoding='utf-8', 
+                scan_cmd,
+                stdout=subprocess.PIPE,
+                stderr=subprocess.PIPE,
+                text=True,
+                encoding='utf-8',
                 errors='ignore'
             )
-            
+
             found_mac = None
             start_scan_time = time.time()
-            
+
             while True:
-                # 扫描超时控制 (30秒)
                 if time.time() - start_scan_time > 30:
                     print("[SCAN] 扫描超时！请确保设备处于闪烁(广播)状态。")
                     break
-                    
+
                 line = scan_process.stdout.readline()
                 if not line:
                     break
-                    
+
                 parts = line.strip().split('\t')
                 if len(parts) >= 2:
                     mac = parts[0]
                     name = parts[1]
-                    # 模糊匹配
                     if TARGET_NAME.lower() in name.lower():
                         found_mac = mac
                         print(f"[SCAN] ✅ 成功发现目标！最新 MAC 地址为: {found_mac} (设备名: {name})")
                         break
-                        
+
             scan_process.terminate()
             scan_process.wait(timeout=2)
             return found_mac
-            
+
         except Exception as e:
             print(f"[SCAN] 扫描过程发生异常: {e}")
             return None
@@ -143,27 +140,32 @@ class WiresharkMonitor:
             print("\n[ERROR] 无法找到目标设备，请重试！")
             return
 
-        print(f"\n[RUN] 正在重启嗅探器并强行锁定目标: {target_mac} ...")
-        
+        print(f"\n[CONFIG] 已自动在底层配置 Device 为: {target_mac}")
+        print(f"[RUN] 正在重启嗅探器并强行锁定目标，准备记录加密握手...")
+
         # 传递给我们在 nrf_sniffer_ble.py 中注入的补丁，触发底层 follow_device
         os.environ["NRF_SNIFFER_AUTO_FOLLOW"] = target_mac
 
-        # 第二步：先在后台启动真正的 tshark 抓包线程，确保不会漏掉手机连接的那一瞬间数据
+        # 第二步：启动后台管线，并 **立刻开启 ATT 过滤**！
+        self.start_processing = True
         self.monitor_thread = threading.Thread(target=self._run_pipeline, daemon=True)
         self.monitor_thread.start()
 
+        # 等待管线创建并跑起来
+        time.sleep(1)
+        print("\n[FILTER] 已在底层应用显示过滤 ATT (btatt)！(此时底层已开始过滤并缓存数据)")
+
         # 第三步：提示用户连接并等待输入 1
         print("-" * 60)
-        print("【抓包已在后台悄悄启动！请现在去手机连接蓝牙。】")
-        print("【手机连接成功后，请输入数字 1 并回车，开始向显示过滤器输入 btatt.value 进行过滤处理：】")
+        print("【抓包与过滤引擎已就绪！请现在去手机连接蓝牙。】")
+        print("【手机连接成功后，请输入数字 1 并回车，将立刻把过滤到的数据输出到屏幕：】")
         print("-" * 60)
-        
+
         while self.is_running:
             try:
                 user_input = input().strip()
                 if user_input == "1":
-                    print("\n[INFO] 已确认连接！正在向显示过滤器应用 btatt.value 并输出同步数据...\n")
-                    self.start_processing = True
+                    print("\n[INFO] 正在输出 ATT 过滤数据...\n")
                     self._process_queue_loop()
                     break
                 else:
@@ -174,10 +176,8 @@ class WiresharkMonitor:
                 break
 
     def _process_queue_loop(self):
-        """主线程负责从队列中取出数据并解析，持续到停止"""
         while self.is_running:
             try:
-                # 阻塞读取队列，超时0.5秒以便检查 is_running 标志
                 line = self.packet_queue.get(timeout=0.5)
                 self._parse_tshark_output(line)
             except queue.Empty:
@@ -189,72 +189,83 @@ class WiresharkMonitor:
         self.stop()
 
     def _run_pipeline(self):
-        """后台抓包管线：负责调用 tshark 并将输出存入队列"""
-        tshark_cmd = [
-            TSHARK_EXE,
-            "-i", self.interface, 
-            "-l",  # 强制 tshark 实时刷新标准输出
-            "-T", "fields", 
-            "-e", "btatt.value",
-            "-e", "btatt.opcode",
-            "-Y", "btatt"
+        """后台抓包管线：终极单文件极速追溯解密架构"""
+        pcap_file = os.path.join(self.data_dir, "live_capture.pcapng")
+
+        try:
+            if os.path.exists(pcap_file):
+                os.remove(pcap_file)
+        except: pass
+
+        # 直接调用底层的 extcap 脚本写入，彻底绕过 Windows 管道 Bug！
+        cmd_capture = [
+            EXTCAP_BAT,
+            "--extcap-interface", self.interface,
+            "--capture",
+            "--fifo", pcap_file
         ]
 
         try:
-            # bufsize=0 要求不带缓冲，且必须是二进制模式
-            self._process = subprocess.Popen(
-                tshark_cmd, 
-                stdout=subprocess.PIPE, 
-                stderr=subprocess.PIPE,
-                bufsize=0
-            )
+            self._process = subprocess.Popen(cmd_capture, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
-            # 采用逐行阻塞读取二进制流的方式，完全绕开 Python 的 TextIOWrapper 缓冲
+            while not os.path.exists(pcap_file) or os.path.getsize(pcap_file) < 100:
+                if not self.is_running:
+                    return
+                time.sleep(0.1)
+
+            # 在读取时，应用 btatt 显示过滤器
+            cmd_read = [
+                TSHARK_EXE,
+                "-n", "-r", pcap_file,
+                "-T", "fields",
+                "-e", "btatt.value",
+                "-e", "btatt.opcode",
+                "-Y", "btatt"  # <--- 这就是应用 ATT 显示过滤的地方
+            ]
+
+            packet_count = 0
             while self.is_running:
-                line_bytes = self._process.stdout.readline()
-                if not line_bytes:
-                    break  # EOF
+                if self.start_processing:
+                    try:
+                        # 每次从头追溯读取以确保解密完整性，但只取新增的行
+                        result = subprocess.run(cmd_read, capture_output=True, text=True)
+                        lines = result.stdout.strip().split('\n')
+                        if lines == ['']: lines = []
+                        new_lines = lines[packet_count:]
+                        for line in new_lines:
+                            packet_count += 1
+                            line = line.strip()
+                            if line:
+                                self.packet_queue.put(line)
+                    except:
+                        pass
                 
-                try:
-                    line = line_bytes.decode('utf-8', errors='ignore').strip()
-                    if line:
-                        # 核心控制逻辑：抓到的数据存入缓冲队列，等待主线程(输入1之后)来消费
-                        self.packet_queue.put(line)
-                except:
-                    pass
-            
-            if self.is_running:
-                self.stop()
+                time.sleep(0.05)  # 极速轮询
 
         except Exception as e:
-            print(f"\n[ERROR] 抓包进程异常: {e}")
-            import sys
-            sys.stdout.flush()
+            print(f"\n[ERROR] 管线异常: {e}")
             self.stop()
 
     def _parse_tshark_output(self, line: str):
-        """解析 tshark 输出的字段: value\topcode"""
         parts = line.split('\t')
         if not parts or len(parts) < 1: return
-        
+
         value_hex = parts[0].replace(':', '').upper()
         if not value_hex: return
 
         opcode = parts[1] if len(parts) > 1 else ""
-        
+
         if "52" in opcode or "12" in opcode:
             self._record_data(value_hex, "WRITE")
-        elif "1B" in opcode.upper():
-            self._record_data(value_hex, "NOTIFY")
         else:
             self._record_data(value_hex, "NOTIFY")
 
     def _record_data(self, data: str, direction: str):
         timestamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S.%f")[:-3]
-        
+
         pattern = r'44([0-9A-F]{2})([0-9A-F]{2})([0-9A-F]{2})([0-9A-F]{2,}?)([0-9A-F]{2})59'
         matches = list(re.finditer(pattern, data))
-        
+
         if not matches:
             return
 
@@ -262,22 +273,22 @@ class WiresharkMonitor:
         for match in matches:
             pkt = match.group(0)
             parsed = {
-                'sof': '44', 
-                'fc': match.group(1), 
+                'sof': '44',
+                'fc': match.group(1),
                 'ac': match.group(2),
-                'len': match.group(3), 
-                'data': match.group(4), 
-                'crc': match.group(5), 
+                'len': match.group(3),
+                'data': match.group(4),
+                'crc': match.group(5),
                 'eof': '59'
             }
-            
+
             record = {
                 'timestamp': timestamp,
                 'raw_data': pkt,
                 'parsed': parsed
             }
             new_records.append(record)
-            
+
             if direction == "WRITE":
                 self.write_data.append(record)
                 self.stats['write_count'] += 1
@@ -288,9 +299,10 @@ class WiresharkMonitor:
                 icon = "[NOTIFY]"
 
             import sys
-            print(f"\n{icon} [#{self.stats['write_count'] if direction == 'WRITE' else self.stats['notify_count']}] {pkt}")
-            print(f"   FC=0x{parsed['fc']}, AC=0x{parsed['ac']}, DATA=0x{parsed['data']}")
-            sys.stdout.flush() # 强制刷新终端输出，消除终端卡顿
+            # 无论什么类型，都打印到终端
+            print(f"\n{icon} [#{self.stats['write_count'] if direction == 'WRITE' else self.stats['notify_count']}] {pkt}", flush=True)
+            print(f"   FC=0x{parsed['fc']}, AC=0x{parsed['ac']}, DATA=0x{parsed['data']}", flush=True)
+            sys.stdout.flush()
 
         if new_records:
             if direction == "WRITE":
@@ -322,12 +334,11 @@ class WiresharkMonitor:
 
     def stop(self):
         self.is_running = False
-        if self._process:
-            try:
-                self._process.terminate()
-            except:
-                pass
+        if hasattr(self, '_process') and self._process:
+            try: self._process.terminate()
+            except: pass
 
 if __name__ == "__main__":
     monitor = WiresharkMonitor()
     monitor.start()
+

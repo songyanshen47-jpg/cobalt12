@@ -2,17 +2,22 @@ import pytest
 import time
 from appium.webdriver.common.appiumby import AppiumBy
 
+from pages.master_page import MasterPage
+
 @pytest.fixture(scope="module", autouse=True)
 def setup_module(driver):
-    """确保在测试 Ducking 页面之前，先点击底部导航栏进入 Master，再点击 Ducking 入口"""
+    """确保在测试 Ducking 页面之前，先点击底部导航栏进入 Master，再滑动并点击 Ducking 入口"""
     try:
-        # 1. 切换到 Master 页面
-        driver.find_element(AppiumBy.ID, "com.tonwel.cobalt:id/btn_navbar_master").click()
+        master_page = MasterPage(driver)
+        
+        # 1. 切换到 Master 页面 (此处使用底层的智能查找和点击)
+        master_page.click((AppiumBy.ID, "com.tonwel.cobalt:id/btn_navbar_master"))
         time.sleep(1)
-        # 2. 点击 Ducking 菜单
-        driver.find_element(AppiumBy.ID, "com.tonwel.cobalt:id/layout_cobalt_master_ducking").click()
-    except Exception:
-        pass
+        
+        # 2. 智能滑动并点击 Ducking 菜单
+        master_page.click_ducking_entrance()
+    except Exception as e:
+        print(f"进入 Ducking 页面失败: {e}")
     time.sleep(1)
 
 class TestDuckingPage:

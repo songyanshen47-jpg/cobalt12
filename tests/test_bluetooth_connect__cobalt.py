@@ -1,5 +1,6 @@
 """完整版 - 连接COBALT12蓝牙设备（含配对确认）- 支持 USB/WiFi"""
 import sys
+import pytest
 
 from appium import webdriver
 from appium.options.android import UiAutomator2Options
@@ -400,223 +401,136 @@ def safe_quit_driver(driver):
         pass
 
 
-def connect_cobalt(device_id=None):
-    """
-    完整连接 COBALT12 流程（支持 USB/WiFi）
+class TestBluetoothConnect:
+    def test_connect_cobalt(self, driver):
+        """完整连接 COBALT12 流程（支持 USB/WiFi）"""
+        # 获取设备 ID
+        device_id = driver.capabilities.get('udid')
+        print(f"\n📱 使用设备: {device_id}")
 
-    Args:
-        device_id: 设备 ID，如果为 None 则自动检测
-    """
-
-    # 获取设备 ID
-    device_id = get_device_id(device_id)
-    if not device_id:
-        print("❌ 未找到可用的设备")
-        return False
-
-    print(f"\n📱 使用设备: {device_id} [{get_device_type(device_id)}]")
-
-    cleanup(device_id)
-
-    # 检查设备在线状态
-    result = subprocess.run(
-        f"adb -s {device_id} shell echo 'test'",
-        shell=True, capture_output=True, text=True, timeout=5
-    )
-    if result.returncode != 0 or 'test' not in result.stdout:
-        # 如果设备离线，尝试重启 ADB
-        if not restart_adb(device_id):
-            print("❌ 设备不在线，请检查连接")
-            return False
-
-    options = UiAutomator2Options()
-    options.platform_name = "Android"
-    options.device_name = device_id
-    options.udid = device_id
-    options.platform_version = "10"
-    options.automation_name = "UiAutomator2"
-    options.no_reset = True
-    options.auto_grant_permissions = True
-    options.new_command_timeout = 180
-    options.system_port = 0
-
-    # WiFi 模式增加稳定性配置
-    if ':' in device_id:
-        print("   📡 WiFi 模式，启用稳定性配置...")
-        options.set_capability("appium:uiautomator2ServerLaunchTimeout", 60000)
-        options.set_capability("appium:uiautomator2ServerInstallTimeout", 60000)
-        options.set_capability("appium:skipServerInstallation", True)
-        options.set_capability("appium:disableWindowAnimation", True)
-        options.set_capability("appium:disableIdleTimeout", True)
-        options.new_command_timeout = 300
-
-    print("🚀 连接Appium...")
-    driver = None
-    try:
-        driver = webdriver.Remote("http://127.0.0.1:4723", options=options)
-        print("✅ Appium连接成功")
-    except Exception as e:
-        print(f"❌ Appium连接失败: {e}")
-        return False
-
-    try:
-        # ========== 1. 进入蓝牙设置 ==========
-        print("📱 打开蓝牙设置...")
-        driver.activate_app("com.android.settings")
-        time.sleep(3)
-
-        # 等待蓝牙设置出现
-        bt_item = wait_for_element(driver, AppiumBy.XPATH, "//*[@text='蓝牙']", timeout=10)
-        if not bt_item:
+        try:
+            # ========== 1. 进入蓝牙设置 ==========
+            print("📱 打开蓝牙设置...")
             driver.activate_app("com.android.settings")
             time.sleep(3)
-            bt_item = wait_for_element(driver, AppiumBy.XPATH, "//*[@text='蓝牙']", timeout=5)
+
+            # 等待蓝牙设置出现
+            bt_item = wait_for_element(driver, AppiumBy.XPATH, "//*[@text='蓝牙']", timeout=10)
             if not bt_item:
-                print("❌ 找不到蓝牙设置")
-                safe_quit_driver(driver)
-                return False
+                driver.activate_app("com.android.settings")
+                time.sleep(3)
+                bt_item = wait_for_element(driver, AppiumBy.XPATH, "//*[@text='蓝牙']", timeout=5)
+                assert bt_item, "找不到蓝牙设置"
 
-        bt_item.click()
-        time.sleep(3)
-        print("✅ 已进入蓝牙设置")
-
-        # ========== 2. 检查蓝牙是否开启 ==========
-        try:
-            switch = safe_find_element(driver, AppiumBy.ID, "com.android.settings:id/switch_widget")
-            if switch:
-                checked = switch.get_attribute("checked")
-                if checked == "false":
-                    switch.click()
-                    print("✅ 已开启蓝牙")
-                    time.sleep(3)
-        except:
-            pass
-
-        # ========== 3. 检查设备是否已连接 ==========
-        print("🔍 检查当前连接状态...")
-        time.sleep(2)
-
-        if check_device_already_connected(driver, "COBALT12", device_id):
-            safe_quit_driver(driver)
-            return True
-
-        # ========== 4. 查找COBALT12 ==========
-        time.sleep(5)
-        target_name = "COBALT12"
-        target_elem, is_paired = find_device_and_check_paired(driver, target_name)
-
-        if not target_elem:
-            print("❌ 未找到COBALT12")
-            safe_quit_driver(driver)
-            return False
-
-        print(f"📌 设备位置: {'已配对设备' if is_paired else '可用设备'}")
-
-        # ========== 5. 点击设备 ==========
-        print(f"🖱️ 点击设备: {target_name}")
-        try:
-            target_elem.click()
-            print("✅ 已点击设备")
+            bt_item.click()
             time.sleep(3)
-        except Exception as e:
-            print(f"点击设备失败: {e}")
-            new_elem = wait_for_element(driver, AppiumBy.XPATH, f"//*[@text='{target_name}']", timeout=5)
-            if new_elem:
-                try:
-                    new_elem.click()
-                    print("✅ 已点击设备 (重试)")
-                    time.sleep(3)
-                except:
-                    pass
-            else:
-                print("❌ 无法点击设备")
-                safe_quit_driver(driver)
-                return False
+            print("✅ 已进入蓝牙设置")
 
-        # ========== 6. 处理配对弹窗 ==========
-        if not is_paired:
-            print("⏳ 设备在'可用设备'列表，等待配对弹窗...")
+            # ========== 2. 检查蓝牙是否开启 ==========
+            try:
+                switch = safe_find_element(driver, AppiumBy.ID, "com.android.settings:id/switch_widget")
+                if switch:
+                    checked = switch.get_attribute("checked")
+                    if checked == "false":
+                        switch.click()
+                        print("✅ 已开启蓝牙")
+                        time.sleep(3)
+            except:
+                pass
+
+            # ========== 3. 检查设备是否已连接 ==========
+            print("🔍 检查当前连接状态...")
             time.sleep(2)
 
-            pair_methods = [
-                (AppiumBy.XPATH, "//*[@text='配对']"),
-                (AppiumBy.XPATH, "//*[@text='确定']"),
-                (AppiumBy.XPATH, "//*[@text='允许']"),
-                (AppiumBy.ID, "android:id/button1"),
-            ]
+            if check_device_already_connected(driver, "COBALT12", device_id):
+                return True
 
-            for by, value in pair_methods:
-                btn = safe_find_element(driver, by, value)
-                if btn and btn.is_displayed():
-                    btn.click()
-                    print(f"✅ 已点击配对按钮: {value}")
-                    time.sleep(3)
-                    break
-        else:
-            print("✅ 设备已在配对列表中，无需处理配对弹窗，等待连接...")
+            # ========== 4. 查找COBALT12 ==========
+            time.sleep(5)
+            target_name = "COBALT12"
+            target_elem, is_paired = find_device_and_check_paired(driver, target_name)
 
-        # ========== 7. 等待连接 ==========
-        print("⏳ 等待设备连接...")
-        time.sleep(5)
+            assert target_elem, "未找到COBALT12"
 
-        # ========== 8. 验证连接 ==========
-        connected = verify_connection_with_retry(driver, target_name, device_id, max_retries=3)
+            print(f"📌 设备位置: {'已配对设备' if is_paired else '可用设备'}")
 
-        # ========== 9. 截图 ==========
-        try:
-            os.makedirs("reports/screenshots", exist_ok=True)
+            # ========== 5. 点击设备 ==========
+            print(f"🖱️ 点击设备: {target_name}")
+            try:
+                target_elem.click()
+                print("✅ 已点击设备")
+                time.sleep(3)
+            except Exception as e:
+                print(f"点击设备失败: {e}")
+                new_elem = wait_for_element(driver, AppiumBy.XPATH, f"//*[@text='{target_name}']", timeout=5)
+                if new_elem:
+                    try:
+                        new_elem.click()
+                        print("✅ 已点击设备 (重试)")
+                        time.sleep(3)
+                    except:
+                        pass
+                
+                assert new_elem, "无法点击设备"
 
-            if connected:
-                driver.save_screenshot("reports/screenshots/cobalt_connected_success.png")
-                print("📸 连接成功截图已保存")
-                print("🎉 COBALT12 连接成功！")
+            # ========== 6. 处理配对弹窗 ==========
+            if not is_paired:
+                print("⏳ 设备在'可用设备'列表，等待配对弹窗...")
+                time.sleep(2)
+
+                pair_methods = [
+                    (AppiumBy.XPATH, "//*[@text='配对']"),
+                    (AppiumBy.XPATH, "//*[@text='确定']"),
+                    (AppiumBy.XPATH, "//*[@text='允许']"),
+                    (AppiumBy.ID, "android:id/button1"),
+                ]
+
+                for by, value in pair_methods:
+                    btn = safe_find_element(driver, by, value)
+                    if btn and btn.is_displayed():
+                        btn.click()
+                        print(f"✅ 已点击配对按钮: {value}")
+                        time.sleep(3)
+                        break
             else:
-                try:
-                    result = subprocess.run(
-                        f"adb -s {device_id} shell dumpsys bluetooth_manager | findstr -i 'cobalt'",
-                        shell=True, capture_output=True, text=True
-                    )
-                    if "cobalt" in result.stdout.lower():
-                        print("🎉 COBALT12 可能已连接 (通过 ADB 确认)")
-                        connected = True
-                    else:
+                print("✅ 设备已在配对列表中，无需处理配对弹窗，等待连接...")
+
+            # ========== 7. 等待连接 ==========
+            print("⏳ 等待设备连接...")
+            time.sleep(5)
+
+            # ========== 8. 验证连接 ==========
+            connected = verify_connection_with_retry(driver, target_name, device_id, max_retries=3)
+
+            # ========== 9. 截图 ==========
+            try:
+                os.makedirs("reports/screenshots", exist_ok=True)
+
+                if connected:
+                    driver.save_screenshot("reports/screenshots/cobalt_connected_success.png")
+                    print("📸 连接成功截图已保存")
+                    print("🎉 COBALT12 连接成功！")
+                else:
+                    try:
+                        result = subprocess.run(
+                            f"adb -s {device_id} shell dumpsys bluetooth_manager | findstr -i 'cobalt'",
+                            shell=True, capture_output=True, text=True
+                        )
+                        if "cobalt" in result.stdout.lower():
+                            print("🎉 COBALT12 可能已连接 (通过 ADB 确认)")
+                            connected = True
+                        else:
+                            driver.save_screenshot("reports/screenshots/cobalt_connect_failed.png")
+                            print("📸 连接失败截图已保存")
+                            print("⚠️ 未能确认连接状态")
+                    except:
                         driver.save_screenshot("reports/screenshots/cobalt_connect_failed.png")
                         print("📸 连接失败截图已保存")
                         print("⚠️ 未能确认连接状态")
-                except:
-                    driver.save_screenshot("reports/screenshots/cobalt_connect_failed.png")
-                    print("📸 连接失败截图已保存")
-                    print("⚠️ 未能确认连接状态")
+            except Exception as e:
+                print(f"截图保存失败: {e}")
+
+            assert connected, "未能确认连接状态"
+
         except Exception as e:
-            print(f"截图保存失败: {e}")
-
-        # ========== 10. 清理 ==========
-        safe_quit_driver(driver)
-
-        return connected
-
-    except Exception as e:
-        print(f"❌ 执行过程中发生错误: {e}")
-        safe_quit_driver(driver)
-        return False
-
-
-if __name__ == "__main__":
-    print("=" * 50)
-    print("蓝牙连接测试 - COBALT12 (支持 USB/WiFi)")
-    print("=" * 50)
-
-    # 可以通过命令行参数指定设备 ID
-    device_id = None
-    if len(sys.argv) > 1:
-        device_id = sys.argv[1]
-        print(f"📱 使用指定设备: {device_id}")
-
-    success = connect_cobalt(device_id)
-
-    print("\n" + "=" * 50)
-    if success:
-        print("✅ 测试通过 - COBALT12 已连接")
-    else:
-        print("❌ 测试失败 - 请检查设备状态")
-    print("=" * 50)
+            pytest.fail(f"执行过程中发生错误: {e}")

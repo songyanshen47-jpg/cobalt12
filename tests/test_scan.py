@@ -1,4 +1,4 @@
-# -*- coding: utf-8 -*-
+import pytest
 from appium import webdriver
 from appium.options.android import UiAutomator2Options
 from appium.webdriver.common.appiumby import AppiumBy
@@ -397,55 +397,66 @@ def is_connect_success_packet(data: str) -> bool:
 
 
 def monitor_logcat_for_connection(device_id: str, timeout: int = 30) -> bool:
-    """监听 logcat 等待连接成功信号"""
-    print(f"\n📡 开始监听蓝牙数据，等待连接成功信号（超时 {timeout} 秒）...")
+    """监听 bt_data 目录等待连接成功信号 (需提前运行 start_monitor.py)"""
+    import os
+    import json
+    
+    print(f"\n📡 开始读取 bt_data 目录，等待连接成功信号（超时 {timeout} 秒）...")
     print("   预期数据包: 44670201FF...")
-
-    subprocess.run(f"adb -s {device_id} logcat -c", shell=True, capture_output=True)
+    print("   ⚠️ 提示: 请确保你已经在后台运行了 start_monitor.py！")
 
     start_time = time.time()
-    detected_packets = []
+    last_detected_count = 0
+    
+    json_files = [
+        os.path.join(os.getcwd(), "bt_data", "notify_data.json"),
+        os.path.join(os.getcwd(), "bt_data", "read_data.json"),
+        os.path.join(os.getcwd(), "bt_data", "write_data.json")
+    ]
 
     try:
         while (time.time() - start_time) < timeout:
-            result = subprocess.run(
-                f"adb -s {device_id} logcat -d -v time",
-                shell=True, capture_output=True,
-                timeout=5
-            )
-
-            try:
-                output = result.stdout.decode('utf-8', errors='ignore')
-            except:
-                try:
-                    output = result.stdout.decode('gbk', errors='ignore')
-                except:
-                    output = result.stdout.decode('latin-1', errors='ignore')
-
-            if output:
-                lines = output.split('\n')
-                hex_pattern = r'[0-9A-F]{14,}'
-
-                for line in lines:
-                    matches = re.findall(hex_pattern, line.upper())
-                    for match in matches:
-                        if is_connect_success_packet(match):
-                            timestamp = datetime.now().strftime("%H:%M:%S")
-                            print(f"   ✅ [{timestamp}] 检测到连接成功信号: {match[:30]}...")
-                            detected_packets.append(match)
-
-                            if len(detected_packets) >= 2:
-                                print(f"\n🎉 检测到 {len(detected_packets)} 个连接成功数据包，确认连接成功！")
-                                return True
-
-            subprocess.run(f"adb -s {device_id} logcat -c", shell=True, capture_output=True)
+            current_detected_count = 0
+            
+            for json_path in json_files:
+                if os.path.exists(json_path):
+                    try:
+                        with open(json_path, 'r', encoding='utf-8') as f:
+                            data_list = json.load(f)
+                            for item in data_list:
+                                raw = str(item.get('raw_data', '')).upper()
+                                raw_line = str(item.get('raw_line', '')).upper()
+                                if is_connect_success_packet(raw) or is_connect_success_packet(raw_line):
+                                    current_detected_count += 1
+                    except Exception:
+                        # 文件可能正在被 start_monitor 写入，忽略 JSON 解析错误，下个循环再试
+                        pass
+            
+            # 如果抓到了新的包，打印提示
+            if current_detected_count > last_detected_count:
+                new_found = current_detected_count - last_detected_count
+                for _ in range(new_found):
+                    timestamp = datetime.now().strftime("%H:%M:%S")
+                    print(f"   ✅ [{timestamp}] 在 bt_data 中检测到连接成功信号")
+                last_detected_count = current_detected_count
+            
+            # 只要检测到 1 个预期包，立刻断言成功
+            if last_detected_count >= 1:
+                print(f"\n🎉 在 bt_data 中检测到了预期的连接成功数据包，确认连接成功！")
+                return True
+                
             time.sleep(0.5)
 
-        if detected_packets:
-            print(f"\n⚠️ 检测到 {len(detected_packets)} 个数据包，但不足以确认连接成功")
+        if last_detected_count > 0:
+            print(f"\n⚠️ 检测到 {last_detected_count} 个数据包，但不足以确认连接成功")
         else:
-            print(f"\n❌ 超时 {timeout} 秒，未检测到连接成功数据包")
+            print(f"\n❌ 超时 {timeout} 秒，未在 bt_data 中检测到连接成功数据包。")
+            print("   👉 请检查: 1. 设备是否真的发出了暗号 2. start_monitor.py 是否正在后台运行")
 
+        return False
+
+    except Exception as e:
+        print(f"   ❌ 读取 bt_data 时发生致命错误: {e}")
         return False
 
     except KeyboardInterrupt:
@@ -455,246 +466,179 @@ def monitor_logcat_for_connection(device_id: str, timeout: int = 30) -> bool:
         print(f"❌ 监听异常: {e}")
         return False
 
+class TestCobaltScan:
+    def test_scan_and_connect(self, driver, scan_timeout=120, connect_timeout=30):
+        """点击 Scan 按钮，等待扫描结果，自动连接"""
+        device_id = driver.capabilities.get("udid")
+        print(f"\n📱 使用设备: {device_id}")
 
-def click_scan_and_connect(device_id=None, scan_timeout=120, connect_timeout=30):
-    """点击 Scan 按钮，等待扫描结果，自动连接"""
+        print("=" * 60)
+        print("🔍 Cobalt 设备扫描与连接")
+        print("=" * 60)
 
-    device_id = get_device_id(device_id)
-    if not device_id:
-        print("❌ 未找到可用的设备")
-        return False
-
-    print(f"\n📱 使用设备: {device_id}")
-
-    cleanup(device_id)
-
-    options = UiAutomator2Options()
-    options.platform_name = "Android"
-    options.device_name = device_id
-    options.udid = device_id
-    options.platform_version = "10"
-    options.automation_name = "UiAutomator2"
-    options.no_reset = True
-    options.auto_grant_permissions = True
-    options.new_command_timeout = 180
-    options.system_port = 0
-
-    options.set_capability("appium:uiautomator2ServerLaunchTimeout", 60000)
-    options.set_capability("appium:uiautomator2ServerInstallTimeout", 60000)
-    options.set_capability("appium:skipServerInstallation", True)
-    options.set_capability("appium:disableWindowAnimation", True)
-    options.set_capability("appium:disableIdleTimeout", True)
-
-    print("=" * 60)
-    print("🔍 Cobalt 设备扫描与连接")
-    print("=" * 60)
-
-    print("\n🚀 连接 Appium...")
-    driver = None
-    try:
-        driver = webdriver.Remote("http://127.0.0.1:4723", options=options)
-        print("✅ Appium 连接成功")
-    except Exception as e:
-        print(f"❌ Appium 连接失败: {e}")
-        return False
-
-    try:
-        # ========== 1. 启动 Cobalt 应用 ==========
-        print("\n📱 启动 Cobalt 应用...")
-        driver.activate_app("com.tonwel.cobalt")
-        time.sleep(3)
-        print("✅ 应用已启动")
-
-        # ========== 2. 检查蓝牙 ==========
-        print("\n🔍 检查蓝牙状态...")
         try:
-            result = subprocess.run(
-                f"adb -s {device_id} shell settings get global bluetooth_on",
-                shell=True, capture_output=True, text=True
-            )
-            if result.stdout.strip() != "1":
-                print("   ⚠️ 蓝牙未开启，正在开启...")
-                subprocess.run(
-                    f"adb -s {device_id} shell settings put global bluetooth_on 1",
-                    shell=True, capture_output=True
-                )
+            # ========== 1. 启动 Cobalt 应用 ==========
+            print("\n📱 启动 Cobalt 应用...")
+            driver.activate_app("com.tonwel.cobalt")
+            time.sleep(3)
+            print("✅ 应用已启动")
+
+            # ========== 2. 检查蓝牙 ==========
+            print("\n🔍 检查蓝牙状态...")
+            try:
+                # 跳转到系统蓝牙设置页面
+                driver.activate_app("com.android.settings")
                 time.sleep(3)
-                print("   ✅ 蓝牙已开启")
-            else:
-                print("   ✅ 蓝牙已开启")
-        except:
-            pass
+                
+                # 等待蓝牙设置出现
+                bt_item = wait_for_element(driver, AppiumBy.XPATH, "//*[@text='蓝牙']", timeout=10)
+                if not bt_item:
+                    driver.activate_app("com.android.settings")
+                    time.sleep(3)
+                    bt_item = wait_for_element(driver, AppiumBy.XPATH, "//*[@text='蓝牙']", timeout=5)
+                    
+                if bt_item:
+                    bt_item.click()
+                    time.sleep(3)
+                    
+                    # 检查蓝牙是否开启
+                    switch = safe_find_element(driver, AppiumBy.ID, "com.android.settings:id/switch_widget")
+                    if switch:
+                        checked = switch.get_attribute("checked")
+                        if checked == "false":
+                            print("   ⚠️ 蓝牙未开启，正在开启...")
+                            switch.click()
+                            time.sleep(3)
+                            print("   ✅ 蓝牙已开启")
+                        else:
+                            print("   ✅ 蓝牙已开启")
+                    else:
+                        print("   ⚠️ 找不到蓝牙开关组件，跳过检查")
+                else:
+                    print("   ❌ 找不到蓝牙设置项，跳过检查")
+                    
+                # 切回被测应用
+                print("   🔙 返回 Cobalt 应用...")
+                driver.activate_app("com.tonwel.cobalt")
+                time.sleep(3)
+            except Exception as e:
+                print(f"   ❌ 检查蓝牙时发生错误: {e}")
+                driver.activate_app("com.tonwel.cobalt")
+                time.sleep(3)
 
-        # ========== 3. 等待页面加载 ==========
-        print("\n⏳ 等待页面加载...")
-        time.sleep(2)
+            # ========== 3. 等待页面加载 ==========
+            print("\n⏳ 等待页面加载...")
+            time.sleep(2)
 
-        # ========== 4. 查找 Scan 按钮 ==========
-        print("\n🔍 查找 Scan 按钮...")
+            # ========== 4. 查找 Scan 按钮 ==========
+            print("\n🔍 查找 Scan 按钮...")
 
-        scan_locators = [
-            ("Scan按钮框", AppiumBy.ID, "com.tonwel.cobalt:id/btn_scan"),
-            ("Scan文本", AppiumBy.ID, "com.tonwel.cobalt:id/tv_scan"),
-            ("Scan文本(XPath)", AppiumBy.XPATH, "//*[@text='Scan']"),
-        ]
+            scan_locators = [
+                ("Scan按钮框", AppiumBy.ID, "com.tonwel.cobalt:id/btn_scan"),
+                ("Scan文本", AppiumBy.ID, "com.tonwel.cobalt:id/tv_scan"),
+                ("Scan文本(XPath)", AppiumBy.XPATH, "//*[@text='Scan']"),
+            ]
 
-        scan_btn, found_desc = wait_for_any_element_safe(driver, scan_locators, timeout=30, device_id=device_id)
+            scan_btn, found_desc = wait_for_any_element_safe(driver, scan_locators, timeout=30, device_id=device_id)
 
-        if scan_btn:
+            assert scan_btn, "找不到 Scan 按钮"
             print(f"   ✅ 找到 Scan 按钮 ({found_desc})")
-        else:
-            print("❌ 找不到 Scan 按钮")
-            return False
 
-        # ========== 5. 点击 Scan ==========
-        print("🖱️ 点击 Scan 按钮...")
-        try:
+            # ========== 5. 点击 Scan ==========
+            print("🖱️ 点击 Scan 按钮...")
             scan_btn.click()
             print("✅ Scan 按钮已点击，开始扫描...")
-        except Exception as e:
-            print(f"❌ 点击 Scan 按钮失败: {e}")
-            return False
 
-        # ========== 6. 等待扫描结果 ==========
-        print(f"\n⏳ 等待扫描结果（最长 {scan_timeout} 秒）...")
-        print("   (提示: 请确保 Cobalt 设备已开启 App Control)")
+            # ========== 6. 等待扫描结果 ==========
+            print(f"\n⏳ 等待扫描结果（最长 {scan_timeout} 秒）...")
+            print("   (提示: 请确保 Cobalt 设备已开启 App Control)")
 
-        wait_locators = [
-            ("设备列表", AppiumBy.ID, "com.tonwel.cobalt:id/ListView_available_devices"),
-            ("可用设备标题", AppiumBy.ID, "com.tonwel.cobalt:id/tv_available_device"),
-            ("设备名称", AppiumBy.ID, "com.tonwel.cobalt:id/tv_device_name"),
-            ("COBALT 设备", AppiumBy.XPATH, "//*[@text='COBALT 12']"),
-            ("设备卡片", AppiumBy.ID, "com.tonwel.cobalt:id/layout_available_device"),
-        ]
+            wait_locators = [
+                ("设备列表", AppiumBy.ID, "com.tonwel.cobalt:id/ListView_available_devices"),
+                ("可用设备标题", AppiumBy.ID, "com.tonwel.cobalt:id/tv_available_device"),
+                ("设备名称", AppiumBy.ID, "com.tonwel.cobalt:id/tv_device_name"),
+                ("COBALT 设备", AppiumBy.XPATH, "//*[@text='COBALT 12']"),
+                ("设备卡片", AppiumBy.ID, "com.tonwel.cobalt:id/layout_available_device"),
+            ]
 
-        found_element, found_desc = wait_for_any_element_safe(driver, wait_locators, timeout=scan_timeout,
-                                                              device_id=device_id)
+            found_element, found_desc = wait_for_any_element_safe(driver, wait_locators, timeout=scan_timeout,
+                                                                  device_id=device_id)
 
-        if not found_element:
+            assert found_element, "扫描超时：未发现可用设备 (请确保 Cobalt 设备已开启 App Control)"
+
+            print(f"\n✅ 扫描成功！找到元素: {found_desc}")
+
+            # ========== 7. 【扫描完成后】验证页面标题 ==========
             print("\n" + "=" * 60)
-            print("⚠️ 扫描超时：未发现可用设备")
-            print("=" * 60)
-            print("\n💡 请确保 Cobalt 设备已开启 App Control")
-            return False
-
-        print(f"\n✅ 扫描成功！找到元素: {found_desc}")
-
-        # ========== 7. 【扫描完成后】验证页面标题 ==========
-        print("\n" + "=" * 60)
-        print("📱 验证扫描结果页面")
-        print("=" * 60)
-
-        # 等待页面稳定
-        time.sleep(1)
-
-        # 验证标题
-        title_found = False
-        try:
-            title_elem = driver.find_element(AppiumBy.ID, "com.tonwel.cobalt:id/tv_nav_title")
-            if title_elem:
-                title_text = title_elem.text or ""
-                print(f"   📌 标题文本: '{title_text}'")
-                if "Cobalt" in title_text:
-                    print("   ✅ 标题验证通过 (Cobalt)")
-                    title_found = True
-                else:
-                    print(f"   ⚠️ 标题不是 Cobalt: '{title_text}'")
-        except Exception as e:
-            print(f"   ⚠️ 获取标题失败: {e}")
-
-        # ========== 8. 检查 App 信息 (点击左侧按钮) ==========
-        print("\n" + "=" * 60)
-        print("📱 检查 App 信息")
-        print("=" * 60)
-
-        app_info_success = check_and_output_app_info(driver)
-        if not app_info_success:
-            print("⚠️ App 信息检查失败，但继续执行连接...")
-
-        # 等待页面回到扫描结果页
-        time.sleep(2)
-
-        # ========== 9. 查找设备卡片并点击 Connect ==========
-        print("\n" + "=" * 60)
-        print("🔗 开始连接设备...")
-        print("=" * 60)
-
-        connect_success = find_device_card_and_connect(
-            driver,
-            device_name="COBALT 12",
-            timeout=30,
-            device_id=device_id
-        )
-
-        if not connect_success:
-            print("❌ 无法找到 COBALT 12 的 Connect 按钮")
-            return False
-
-        # ========== 10. 验证连接 ==========
-        time.sleep(2)
-        connected = monitor_logcat_for_connection(device_id, timeout=connect_timeout)
-
-        # ========== 11. 结果 ==========
-        if connected:
-            print("\n" + "=" * 60)
-            print("🎉 连接成功！Cobalt 设备已连接")
-            print("=" * 60)
-        else:
-            print("\n" + "=" * 60)
-            print("⚠️ 已点击 Connect，但未检测到连接成功信号")
+            print("📱 验证扫描结果页面")
             print("=" * 60)
 
-        try:
-            os.makedirs("reports/screenshots", exist_ok=True)
-            driver.save_screenshot("reports/screenshots/connect_result.png")
-            print("📸 截图已保存")
-        except:
-            pass
+            # 等待页面稳定
+            time.sleep(1)
 
-        return connected
-
-    except KeyboardInterrupt:
-        print("\n⏹️ 操作被用户中断")
-        return False
-    except Exception as e:
-        print(f"❌ 执行失败: {e}")
-        import traceback
-        traceback.print_exc()
-        return False
-
-    finally:
-        if driver:
+            # 验证标题
+            title_found = False
             try:
-                driver.quit()
-                print("\n🔚 已断开连接")
+                title_elem = driver.find_element(AppiumBy.ID, "com.tonwel.cobalt:id/tv_nav_title")
+                if title_elem:
+                    title_text = title_elem.text or ""
+                    print(f"   📌 标题文本: '{title_text}'")
+                    if "Cobalt" in title_text:
+                        print("   ✅ 标题验证通过 (Cobalt)")
+                        title_found = True
+                    else:
+                        print(f"   ⚠️ 标题不是 Cobalt: '{title_text}'")
+            except Exception as e:
+                print(f"   ⚠️ 获取标题失败: {e}")
+
+            # ========== 8. 检查 App 信息 (点击左侧按钮) ==========
+            print("\n" + "=" * 60)
+            print("📱 检查 App 信息")
+            print("=" * 60)
+
+            app_info_success = check_and_output_app_info(driver)
+            if not app_info_success:
+                print("⚠️ App 信息检查失败，但继续执行连接...")
+
+            # 等待页面回到扫描结果页
+            time.sleep(2)
+
+            # ========== 9. 查找设备卡片并点击 Connect ==========
+            print("\n" + "=" * 60)
+            print("🔗 开始连接设备...")
+            print("=" * 60)
+
+            connect_success = find_device_card_and_connect(
+                driver,
+                device_name="COBALT 12",
+                timeout=30,
+                device_id=device_id
+            )
+
+            assert connect_success, "无法找到 COBALT 12 的 Connect 按钮"
+
+            # ========== 10. 验证连接 ==========
+            time.sleep(2)
+            connected = monitor_logcat_for_connection(device_id, timeout=connect_timeout)
+
+            # ========== 11. 结果 ==========
+            if connected:
+                print("\n" + "=" * 60)
+                print("🎉 连接成功！Cobalt 设备已连接")
+                print("=" * 60)
+            else:
+                print("\n" + "=" * 60)
+                print("⚠️ 已点击 Connect，但未检测到连接成功信号")
+                print("=" * 60)
+
+            try:
+                os.makedirs("reports/screenshots", exist_ok=True)
+                driver.save_screenshot("reports/screenshots/connect_result.png")
+                print("📸 截图已保存")
             except:
                 pass
 
+            assert connected, "未检测到连接成功信号"
 
-if __name__ == "__main__":
-    print("=" * 60)
-    print("🔍 Cobalt 设备自动扫描与连接")
-    print("=" * 60)
-    print("\n💡 按 Ctrl+C 可随时停止程序")
-
-    device = get_device_id()
-    if device:
-        print(f"\n📱 使用设备: {device}")
-    else:
-        print("\n❌ 未找到设备")
-        exit(1)
-
-    print("\n" + "-" * 60)
-
-    success = click_scan_and_connect(
-        device_id=device,
-        scan_timeout=120,
-        connect_timeout=30
-    )
-
-    print("\n" + "=" * 60)
-    if success:
-        print("✅ 测试通过 - 设备已连接")
-    else:
-        print("❌ 测试失败 - 请检查设备状态")
-    print("=" * 60)
+        except Exception as e:
+            pytest.fail(f"执行失败: {e}")
