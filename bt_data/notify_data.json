@@ -1,992 +1,1904 @@
 [
   {
-    "timestamp": "2026-07-30 13:59:41.694",
+    "timestamp": "2026-07-30 15:07:31.407",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 13:59:41.925 I/HiBoard_14.1.28.302_HiBoardNotifyObserver(12506): onNotifyMsgChange"
+    "raw_line": "07-30 15:07:31.626 I/HiBoard_14.1.28.302_HiBoardNotifyObserver(21304): onNotifyMsgChange"
   },
   {
-    "timestamp": "2026-07-30 13:59:41.745",
+    "timestamp": "2026-07-30 15:07:31.443",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 13:59:42.105 I/HiBoard_14.1.28.302_HiBoardNotifyObserver(12506): onNotifyMsgChange"
+    "raw_line": "07-30 15:07:31.758 I/HiBoard_14.1.28.302_ServiceCardsView(21304): onNotifyFaCardVisibleForResume, is background"
   },
   {
-    "timestamp": "2026-07-30 13:59:41.748",
+    "timestamp": "2026-07-30 15:07:32.900",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 13:59:42.106 I/HiBoard_14.1.28.302_HiBoardNotifyObserver(12506): onNotifyMsgChange"
+    "raw_line": "07-30 15:07:33.274 I/HiBoard_14.1.28.302_CommonOperationalManager(21304): getLoadFailedOperationNotifyMsgData, await: true"
   },
   {
-    "timestamp": "2026-07-30 13:59:41.752",
+    "timestamp": "2026-07-30 15:07:32.908",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 13:59:42.122 I/HiBoard_14.1.28.302_ServiceCardsView(12506): onNotifyFaCardVisibleForResume, is background"
+    "raw_line": "07-30 15:07:33.274 I/HiBoard_14.1.28.302_HiBoardNotifyObserver(21304): handleMessage, loadFailedOperationNotifyMsgData size:0"
   },
   {
-    "timestamp": "2026-07-30 13:59:42.676",
+    "timestamp": "2026-07-30 15:07:32.957",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 13:59:43.223 I/HiBoard_14.1.28.302_CommonOperationalManager(12506): getLoadFailedOperationNotifyMsgData, await: true"
+    "raw_line": "07-30 15:07:33.330 I/HiBoard_14.1.28.302_HiBoardNotifyObserver(21304): onNotifyMsgChange"
   },
   {
-    "timestamp": "2026-07-30 13:59:42.679",
+    "timestamp": "2026-07-30 15:07:32.966",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 13:59:43.223 I/HiBoard_14.1.28.302_HiBoardNotifyObserver(12506): handleMessage, loadFailedOperationNotifyMsgData size:0"
+    "raw_line": "07-30 15:07:33.331 I/HiBoard_14.1.28.302_HiBoardNotifyObserver(21304): onNotifyMsgChange"
   },
   {
-    "timestamp": "2026-07-30 13:59:42.701",
+    "timestamp": "2026-07-30 15:07:32.970",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 13:59:43.257 I/HiBoard_14.1.28.302_HiBoardNotifyObserver(12506): onNotifyMsgChange"
+    "raw_line": "07-30 15:07:33.331 I/HiBoard_14.1.28.302_HiBoardNotifyObserver(21304): onNotifyMsgChange"
   },
   {
-    "timestamp": "2026-07-30 13:59:42.785",
+    "timestamp": "2026-07-30 15:07:33.006",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 13:59:43.343 I/HiBoard_14.1.28.302_HiBoardNotifyObserver(12506): onNotifyMsgChange"
+    "raw_line": "07-30 15:07:33.382 I/HiBoard_14.1.28.302_CommonOperationalManager(21304): getLoadFailedOperationNotifyMsgData, await: true"
   },
   {
-    "timestamp": "2026-07-30 13:59:42.789",
+    "timestamp": "2026-07-30 15:07:33.018",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 13:59:43.346 I/HiBoard_14.1.28.302_CommonOperationalManager(12506): getLoadFailedOperationNotifyMsgData, await: true"
+    "raw_line": "07-30 15:07:33.382 I/HiBoard_14.1.28.302_HiBoardNotifyObserver(21304): handleMessage, loadFailedOperationNotifyMsgData size:0"
   },
   {
-    "timestamp": "2026-07-30 13:59:42.792",
+    "timestamp": "2026-07-30 15:07:33.037",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 13:59:43.346 I/HiBoard_14.1.28.302_HiBoardNotifyObserver(12506): handleMessage, loadFailedOperationNotifyMsgData size:0"
+    "raw_line": "07-30 15:07:33.383 I/HiBoard_14.1.28.302_CommonOperationalManager(21304): getLoadFailedOperationNotifyMsgData, await: true"
   },
   {
-    "timestamp": "2026-07-30 13:59:42.830",
+    "timestamp": "2026-07-30 15:07:33.053",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 13:59:43.395 I/HiBoard_14.1.28.302_CommonOperationalManager(12506): getLoadFailedOperationNotifyMsgData, await: true"
+    "raw_line": "07-30 15:07:33.383 I/HiBoard_14.1.28.302_HiBoardNotifyObserver(21304): handleMessage, loadFailedOperationNotifyMsgData size:0"
   },
   {
-    "timestamp": "2026-07-30 13:59:42.834",
+    "timestamp": "2026-07-30 15:07:33.080",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 13:59:43.396 I/HiBoard_14.1.28.302_HiBoardNotifyObserver(12506): handleMessage, loadFailedOperationNotifyMsgData size:0"
+    "raw_line": "07-30 15:07:33.415 I/HiSuggestion_14.1.28.302_CommonNotifyContentView(21304): updateView: tipStr is 以获得停车、通勤等相关服务提醒功能"
   },
   {
-    "timestamp": "2026-07-30 13:59:43.010",
+    "timestamp": "2026-07-30 15:07:33.084",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 13:59:43.572 I/HiSuggestion_14.1.28.302_CommonNotifyContentView(12506): updateView: tipStr is 以获得停车、通勤等相关服务提醒功能"
+    "raw_line": "07-30 15:07:33.415 I/HiSuggestion_14.1.28.302_CommonNotifyContentView(21304): setTipSplitStyle: enter"
   },
   {
-    "timestamp": "2026-07-30 13:59:43.014",
+    "timestamp": "2026-07-30 15:07:33.088",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 13:59:43.572 I/HiSuggestion_14.1.28.302_CommonNotifyContentView(12506): setTipSplitStyle: enter"
+    "raw_line": "07-30 15:07:33.415 I/HiSuggestion_14.1.28.302_CommonNotifyContentView(21304): setTipSplitStyle: position < 0"
   },
   {
-    "timestamp": "2026-07-30 13:59:43.017",
+    "timestamp": "2026-07-30 15:07:33.092",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 13:59:43.572 I/HiSuggestion_14.1.28.302_CommonNotifyContentView(12506): setTipSplitStyle: position < 0"
+    "raw_line": "07-30 15:07:33.417 I/HiSuggestion_14.1.28.302_CommonNotifyContentView(21304): updateView: tipStr is 以获得停车、通勤等相关服务提醒功能"
   },
   {
-    "timestamp": "2026-07-30 13:59:43.021",
+    "timestamp": "2026-07-30 15:07:33.096",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 13:59:43.575 I/HiSuggestion_14.1.28.302_CommonNotifyContentView(12506): updateView: tipStr is 以获得停车、通勤等相关服务提醒功能"
+    "raw_line": "07-30 15:07:33.417 I/HiSuggestion_14.1.28.302_CommonNotifyContentView(21304): setTipSplitStyle: enter"
   },
   {
-    "timestamp": "2026-07-30 13:59:43.024",
+    "timestamp": "2026-07-30 15:07:33.101",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 13:59:43.576 I/HiSuggestion_14.1.28.302_CommonNotifyContentView(12506): setTipSplitStyle: enter"
+    "raw_line": "07-30 15:07:33.418 I/HiSuggestion_14.1.28.302_CommonNotifyContentView(21304): setTipSplitStyle: position < 0"
   },
   {
-    "timestamp": "2026-07-30 13:59:43.028",
+    "timestamp": "2026-07-30 15:08:41.733",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 13:59:43.576 I/HiSuggestion_14.1.28.302_CommonNotifyContentView(12506): setTipSplitStyle: position < 0"
+    "raw_line": "07-30 15:08:42.112 D/LTLogUnit(23159): ║ \tat com.tonwel.collection.feature.devicesession.DeviceSessionManager$getBleDeviceNotifyAction$1.onNotifySuccess(DeviceSessionManager.kt:233)"
   },
   {
-    "timestamp": "2026-07-30 14:00:29.835",
+    "timestamp": "2026-07-30 15:08:41.738",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 14:00:30.395 D/LTLogUnit(13432): ║ \tat com.tonwel.collection.feature.devicesession.DeviceSessionManager$getBleDeviceNotifyAction$1.onNotifySuccess(DeviceSessionManager.kt:233)"
+    "raw_line": "07-30 15:08:42.112 D/LTLogUnit(23159): ║ \tonNotifySuccess: ---------------------- 打开通知成功"
   },
   {
-    "timestamp": "2026-07-30 14:00:29.839",
+    "timestamp": "2026-07-30 15:08:41.791",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 14:00:30.395 D/LTLogUnit(13432): ║ \tonNotifySuccess: ---------------------- 打开通知成功"
+    "raw_line": "07-30 15:08:42.161 D/BluetoothGatt(23159): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
   },
   {
-    "timestamp": "2026-07-30 14:00:29.928",
+    "timestamp": "2026-07-30 15:08:41.889",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 14:00:30.494 D/BluetoothGatt(13432): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+    "raw_line": "07-30 15:08:42.262 D/BluetoothGatt(23159): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
   },
   {
-    "timestamp": "2026-07-30 14:00:30.029",
+    "timestamp": "2026-07-30 15:08:41.983",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 14:00:30.595 D/BluetoothGatt(13432): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+    "raw_line": "07-30 15:08:42.360 D/BluetoothGatt(23159): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
   },
   {
-    "timestamp": "2026-07-30 14:00:30.138",
+    "timestamp": "2026-07-30 15:09:13.148",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 14:00:30.695 D/BluetoothGatt(13432): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+    "raw_line": "07-30 15:09:13.522 D/BluetoothGatt(23159): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
   },
   {
-    "timestamp": "2026-07-30 14:00:59.385",
+    "timestamp": "2026-07-30 15:09:13.257",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 14:00:59.951 D/BluetoothGatt(13432): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+    "raw_line": "07-30 15:09:13.632 D/BluetoothGatt(23159): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
   },
   {
-    "timestamp": "2026-07-30 14:00:59.494",
+    "timestamp": "2026-07-30 15:09:13.369",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 14:01:00.061 D/BluetoothGatt(13432): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+    "raw_line": "07-30 15:09:13.742 D/BluetoothGatt(23159): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
   },
   {
-    "timestamp": "2026-07-30 14:00:59.549",
+    "timestamp": "2026-07-30 15:09:13.477",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 14:01:00.116 D/BluetoothGatt(13432): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+    "raw_line": "07-30 15:09:13.852 D/BluetoothGatt(23159): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
   },
   {
-    "timestamp": "2026-07-30 14:00:59.661",
+    "timestamp": "2026-07-30 15:09:13.536",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 14:01:00.226 D/BluetoothGatt(13432): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+    "raw_line": "07-30 15:09:13.908 D/BluetoothGatt(23159): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
   },
   {
-    "timestamp": "2026-07-30 14:00:59.777",
+    "timestamp": "2026-07-30 15:09:13.755",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 14:01:00.337 D/BluetoothGatt(13432): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+    "raw_line": "07-30 15:09:14.128 D/BluetoothGatt(23159): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
   },
   {
-    "timestamp": "2026-07-30 14:00:59.884",
+    "timestamp": "2026-07-30 15:09:13.873",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 14:01:00.448 D/BluetoothGatt(13432): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+    "raw_line": "07-30 15:09:14.240 D/BluetoothGatt(23159): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
   },
   {
-    "timestamp": "2026-07-30 14:00:59.992",
+    "timestamp": "2026-07-30 15:09:13.942",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 14:01:00.558 D/BluetoothGatt(13432): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+    "raw_line": "07-30 15:09:14.297 D/BluetoothGatt(23159): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
   },
   {
-    "timestamp": "2026-07-30 14:01:00.113",
+    "timestamp": "2026-07-30 15:09:14.043",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 14:01:00.670 D/BluetoothGatt(13432): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+    "raw_line": "07-30 15:09:14.405 D/BluetoothGatt(23159): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
   },
   {
-    "timestamp": "2026-07-30 14:01:00.157",
+    "timestamp": "2026-07-30 15:09:14.144",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 14:01:00.723 D/BluetoothGatt(13432): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+    "raw_line": "07-30 15:09:14.514 D/BluetoothGatt(23159): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
   },
   {
-    "timestamp": "2026-07-30 14:01:00.270",
+    "timestamp": "2026-07-30 15:09:14.253",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 14:01:00.833 D/BluetoothGatt(13432): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+    "raw_line": "07-30 15:09:14.625 D/BluetoothGatt(23159): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
   },
   {
-    "timestamp": "2026-07-30 14:01:00.488",
+    "timestamp": "2026-07-30 15:09:14.370",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 14:01:01.053 D/BluetoothGatt(13432): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+    "raw_line": "07-30 15:09:14.735 D/BluetoothGatt(23159): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
   },
   {
-    "timestamp": "2026-07-30 14:01:00.657",
+    "timestamp": "2026-07-30 15:09:14.476",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 14:01:01.220 D/BluetoothGatt(13432): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+    "raw_line": "07-30 15:09:14.845 D/BluetoothGatt(23159): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
   },
   {
-    "timestamp": "2026-07-30 14:01:00.662",
+    "timestamp": "2026-07-30 15:09:14.546",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 14:01:01.223 D/BluetoothGatt(13432): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+    "raw_line": "07-30 15:09:14.898 D/BluetoothGatt(23159): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
   },
   {
-    "timestamp": "2026-07-30 14:01:00.772",
+    "timestamp": "2026-07-30 15:09:14.632",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 14:01:01.329 D/BluetoothGatt(13432): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+    "raw_line": "07-30 15:09:15.008 D/BluetoothGatt(23159): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
   },
   {
-    "timestamp": "2026-07-30 14:01:00.870",
+    "timestamp": "2026-07-30 15:09:14.748",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 14:01:01.437 D/BluetoothGatt(13432): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+    "raw_line": "07-30 15:09:15.118 D/BluetoothGatt(23159): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
   },
   {
-    "timestamp": "2026-07-30 14:01:00.980",
+    "timestamp": "2026-07-30 15:09:14.871",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 14:01:01.547 D/BluetoothGatt(13432): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+    "raw_line": "07-30 15:09:15.232 D/BluetoothGatt(23159): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
   },
   {
-    "timestamp": "2026-07-30 14:01:01.095",
+    "timestamp": "2026-07-30 15:09:14.966",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 14:01:01.659 D/BluetoothGatt(13432): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+    "raw_line": "07-30 15:09:15.338 D/BluetoothGatt(23159): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
   },
   {
-    "timestamp": "2026-07-30 14:01:01.147",
+    "timestamp": "2026-07-30 15:09:15.081",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 14:01:01.714 D/BluetoothGatt(13432): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+    "raw_line": "07-30 15:09:15.448 D/BluetoothGatt(23159): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
   },
   {
-    "timestamp": "2026-07-30 14:01:01.386",
+    "timestamp": "2026-07-30 15:09:15.130",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 14:01:01.933 D/BluetoothGatt(13432): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+    "raw_line": "07-30 15:09:15.504 D/BluetoothGatt(23159): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
   },
   {
-    "timestamp": "2026-07-30 14:01:01.391",
+    "timestamp": "2026-07-30 15:09:15.244",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 14:01:01.935 D/BluetoothGatt(13432): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+    "raw_line": "07-30 15:09:15.616 D/BluetoothGatt(23159): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
   },
   {
-    "timestamp": "2026-07-30 14:01:01.487",
+    "timestamp": "2026-07-30 15:09:15.355",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 14:01:02.043 D/BluetoothGatt(13432): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+    "raw_line": "07-30 15:09:15.724 D/BluetoothGatt(23159): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
   },
   {
-    "timestamp": "2026-07-30 14:01:01.597",
+    "timestamp": "2026-07-30 15:09:15.468",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 14:01:02.155 D/BluetoothGatt(13432): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+    "raw_line": "07-30 15:09:15.835 D/BluetoothGatt(23159): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
   },
   {
-    "timestamp": "2026-07-30 14:01:01.694",
+    "timestamp": "2026-07-30 15:09:15.569",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 14:01:02.262 D/BluetoothGatt(13432): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+    "raw_line": "07-30 15:09:15.945 D/BluetoothGatt(23159): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
   },
   {
-    "timestamp": "2026-07-30 14:01:01.762",
+    "timestamp": "2026-07-30 15:09:15.685",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 14:01:02.322 D/BluetoothGatt(13432): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+    "raw_line": "07-30 15:09:16.054 D/BluetoothGatt(23159): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
   },
   {
-    "timestamp": "2026-07-30 14:01:01.877",
+    "timestamp": "2026-07-30 15:09:15.808",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 14:01:02.432 D/BluetoothGatt(13432): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+    "raw_line": "07-30 15:09:16.169 D/BluetoothGatt(23159): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
   },
   {
-    "timestamp": "2026-07-30 14:01:01.974",
+    "timestamp": "2026-07-30 15:09:15.848",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 14:01:02.539 D/BluetoothGatt(13432): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+    "raw_line": "07-30 15:09:16.219 D/BluetoothGatt(23159): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
   },
   {
-    "timestamp": "2026-07-30 14:01:02.112",
+    "timestamp": "2026-07-30 15:09:15.966",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 14:01:02.650 D/BluetoothGatt(13432): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+    "raw_line": "07-30 15:09:16.329 D/BluetoothGatt(23159): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
   },
   {
-    "timestamp": "2026-07-30 14:01:02.195",
+    "timestamp": "2026-07-30 15:09:16.074",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 14:01:02.759 D/BluetoothGatt(13432): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+    "raw_line": "07-30 15:09:16.440 D/BluetoothGatt(23159): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
   },
   {
-    "timestamp": "2026-07-30 14:01:02.314",
+    "timestamp": "2026-07-30 15:09:16.179",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 14:01:02.868 D/BluetoothGatt(13432): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+    "raw_line": "07-30 15:09:16.555 D/BluetoothGatt(23159): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
   },
   {
-    "timestamp": "2026-07-30 14:01:02.356",
+    "timestamp": "2026-07-30 15:09:16.289",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 14:01:02.923 D/BluetoothGatt(13432): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+    "raw_line": "07-30 15:09:16.658 D/BluetoothGatt(23159): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
   },
   {
-    "timestamp": "2026-07-30 14:01:02.482",
+    "timestamp": "2026-07-30 15:09:16.348",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 14:01:03.034 D/BluetoothGatt(13432): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+    "raw_line": "07-30 15:09:16.714 D/BluetoothGatt(23159): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
   },
   {
-    "timestamp": "2026-07-30 14:01:02.579",
+    "timestamp": "2026-07-30 15:09:16.453",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 14:01:03.143 D/BluetoothGatt(13432): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+    "raw_line": "07-30 15:09:16.826 D/BluetoothGatt(23159): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
   },
   {
-    "timestamp": "2026-07-30 14:01:02.804",
+    "timestamp": "2026-07-30 15:09:16.566",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 14:01:03.364 D/BluetoothGatt(13432): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+    "raw_line": "07-30 15:09:16.937 D/BluetoothGatt(23159): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
   },
   {
-    "timestamp": "2026-07-30 14:01:02.809",
+    "timestamp": "2026-07-30 15:09:16.673",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 14:01:03.365 D/BluetoothGatt(13432): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+    "raw_line": "07-30 15:09:17.045 D/BluetoothGatt(23159): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
   },
   {
-    "timestamp": "2026-07-30 14:01:02.916",
+    "timestamp": "2026-07-30 15:09:16.786",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 14:01:03.474 D/BluetoothGatt(13432): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+    "raw_line": "07-30 15:09:17.156 D/BluetoothGatt(23159): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
   },
   {
-    "timestamp": "2026-07-30 14:01:02.967",
+    "timestamp": "2026-07-30 15:09:16.887",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 14:01:03.528 D/BluetoothGatt(13432): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+    "raw_line": "07-30 15:09:17.264 D/BluetoothGatt(23159): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
   },
   {
-    "timestamp": "2026-07-30 14:01:03.076",
+    "timestamp": "2026-07-30 15:09:17.003",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 14:01:03.638 D/BluetoothGatt(13432): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+    "raw_line": "07-30 15:09:17.373 D/BluetoothGatt(23159): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
   },
   {
-    "timestamp": "2026-07-30 14:01:03.190",
+    "timestamp": "2026-07-30 15:09:17.058",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 14:01:03.749 D/BluetoothGatt(13432): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+    "raw_line": "07-30 15:09:17.429 D/BluetoothGatt(23159): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
   },
   {
-    "timestamp": "2026-07-30 14:01:03.294",
+    "timestamp": "2026-07-30 15:09:17.177",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 14:01:03.859 D/BluetoothGatt(13432): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+    "raw_line": "07-30 15:09:17.540 D/BluetoothGatt(23159): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
   },
   {
-    "timestamp": "2026-07-30 14:01:03.408",
+    "timestamp": "2026-07-30 15:09:17.283",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 14:01:03.971 D/BluetoothGatt(13432): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+    "raw_line": "07-30 15:09:17.655 D/BluetoothGatt(23159): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
   },
   {
-    "timestamp": "2026-07-30 14:01:03.702",
+    "timestamp": "2026-07-30 15:09:17.390",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 14:01:04.246 D/BluetoothGatt(13432): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+    "raw_line": "07-30 15:09:17.761 D/BluetoothGatt(23159): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
   },
   {
-    "timestamp": "2026-07-30 14:01:03.707",
+    "timestamp": "2026-07-30 15:09:17.496",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 14:01:04.247 D/BluetoothGatt(13432): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+    "raw_line": "07-30 15:09:17.869 D/BluetoothGatt(23159): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
   },
   {
-    "timestamp": "2026-07-30 14:01:03.785",
+    "timestamp": "2026-07-30 15:09:17.612",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 14:01:04.352 D/BluetoothGatt(13432): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+    "raw_line": "07-30 15:09:17.978 D/BluetoothGatt(23159): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
   },
   {
-    "timestamp": "2026-07-30 14:01:03.950",
+    "timestamp": "2026-07-30 15:09:17.675",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 14:01:04.518 D/BluetoothGatt(13432): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+    "raw_line": "07-30 15:09:18.035 D/BluetoothGatt(23159): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
   },
   {
-    "timestamp": "2026-07-30 14:01:04.018",
+    "timestamp": "2026-07-30 15:09:17.776",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 14:01:04.577 D/BluetoothGatt(13432): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+    "raw_line": "07-30 15:09:18.146 D/BluetoothGatt(23159): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
   },
   {
-    "timestamp": "2026-07-30 14:01:04.244",
+    "timestamp": "2026-07-30 15:09:17.890",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 14:01:04.794 D/BluetoothGatt(13432): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+    "raw_line": "07-30 15:09:18.257 D/BluetoothGatt(23159): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
   },
   {
-    "timestamp": "2026-07-30 14:01:04.249",
+    "timestamp": "2026-07-30 15:09:17.999",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 14:01:04.795 D/BluetoothGatt(13432): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+    "raw_line": "07-30 15:09:18.369 D/BluetoothGatt(23159): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
   },
   {
-    "timestamp": "2026-07-30 14:01:04.281",
+    "timestamp": "2026-07-30 15:09:18.105",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 14:01:04.848 D/BluetoothGatt(13432): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+    "raw_line": "07-30 15:09:18.475 D/BluetoothGatt(23159): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
   },
   {
-    "timestamp": "2026-07-30 14:01:04.398",
+    "timestamp": "2026-07-30 15:09:18.218",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 14:01:04.958 D/BluetoothGatt(13432): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+    "raw_line": "07-30 15:09:18.585 D/BluetoothGatt(23159): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
   },
   {
-    "timestamp": "2026-07-30 14:01:04.515",
+    "timestamp": "2026-07-30 15:09:18.265",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 14:01:05.070 D/BluetoothGatt(13432): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+    "raw_line": "07-30 15:09:18.638 D/BluetoothGatt(23159): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
   },
   {
-    "timestamp": "2026-07-30 14:01:04.613",
+    "timestamp": "2026-07-30 15:09:18.381",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 14:01:05.177 D/BluetoothGatt(13432): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+    "raw_line": "07-30 15:09:18.750 D/BluetoothGatt(23159): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
   },
   {
-    "timestamp": "2026-07-30 14:01:04.738",
+    "timestamp": "2026-07-30 15:09:18.490",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 14:01:05.292 D/BluetoothGatt(13432): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+    "raw_line": "07-30 15:09:18.860 D/BluetoothGatt(23159): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
   },
   {
-    "timestamp": "2026-07-30 14:01:04.843",
+    "timestamp": "2026-07-30 15:09:18.602",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 14:01:05.399 D/BluetoothGatt(13432): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+    "raw_line": "07-30 15:09:18.971 D/BluetoothGatt(23159): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
   },
   {
-    "timestamp": "2026-07-30 14:01:04.889",
+    "timestamp": "2026-07-30 15:09:18.710",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 14:01:05.452 D/BluetoothGatt(13432): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+    "raw_line": "07-30 15:09:19.081 D/BluetoothGatt(23159): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
   },
   {
-    "timestamp": "2026-07-30 14:01:05.000",
+    "timestamp": "2026-07-30 15:09:18.828",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 14:01:05.563 D/BluetoothGatt(13432): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+    "raw_line": "07-30 15:09:19.191 D/BluetoothGatt(23159): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
   },
   {
-    "timestamp": "2026-07-30 14:01:05.163",
+    "timestamp": "2026-07-30 15:09:18.876",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 14:01:05.730 D/BluetoothGatt(13432): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+    "raw_line": "07-30 15:09:19.244 D/BluetoothGatt(23159): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
   },
   {
-    "timestamp": "2026-07-30 14:01:05.226",
+    "timestamp": "2026-07-30 15:09:18.982",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 14:01:05.784 D/BluetoothGatt(13432): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+    "raw_line": "07-30 15:09:19.355 D/BluetoothGatt(23159): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
   },
   {
-    "timestamp": "2026-07-30 14:01:05.335",
+    "timestamp": "2026-07-30 15:09:19.091",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 14:01:05.895 D/BluetoothGatt(13432): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+    "raw_line": "07-30 15:09:19.464 D/BluetoothGatt(23159): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
   },
   {
-    "timestamp": "2026-07-30 14:01:05.438",
+    "timestamp": "2026-07-30 15:09:19.197",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 14:01:06.004 D/BluetoothGatt(13432): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+    "raw_line": "07-30 15:09:19.574 D/BluetoothGatt(23159): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
   },
   {
-    "timestamp": "2026-07-30 14:01:05.498",
+    "timestamp": "2026-07-30 15:09:19.437",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 14:01:06.058 D/BluetoothGatt(13432): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+    "raw_line": "07-30 15:09:19.795 D/BluetoothGatt(23159): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
   },
   {
-    "timestamp": "2026-07-30 14:01:05.613",
+    "timestamp": "2026-07-30 15:09:19.443",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 14:01:06.172 D/BluetoothGatt(13432): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+    "raw_line": "07-30 15:09:19.797 D/BluetoothGatt(23159): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
   },
   {
-    "timestamp": "2026-07-30 14:01:05.715",
+    "timestamp": "2026-07-30 15:09:19.485",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 14:01:06.280 D/BluetoothGatt(13432): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+    "raw_line": "07-30 15:09:19.851 D/BluetoothGatt(23159): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
   },
   {
-    "timestamp": "2026-07-30 14:01:05.824",
+    "timestamp": "2026-07-30 15:09:19.592",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 14:01:06.387 D/BluetoothGatt(13432): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+    "raw_line": "07-30 15:09:19.959 D/BluetoothGatt(23159): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
   },
   {
-    "timestamp": "2026-07-30 14:01:05.955",
+    "timestamp": "2026-07-30 15:09:19.703",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 14:01:06.499 D/BluetoothGatt(13432): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+    "raw_line": "07-30 15:09:20.070 D/BluetoothGatt(23159): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
   },
   {
-    "timestamp": "2026-07-30 14:01:06.055",
+    "timestamp": "2026-07-30 15:09:19.805",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 14:01:06.609 D/BluetoothGatt(13432): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+    "raw_line": "07-30 15:09:20.179 D/BluetoothGatt(23159): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
   },
   {
-    "timestamp": "2026-07-30 14:01:06.112",
+    "timestamp": "2026-07-30 15:09:19.915",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 14:01:06.664 D/BluetoothGatt(13432): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+    "raw_line": "07-30 15:09:20.289 D/BluetoothGatt(23159): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
   },
   {
-    "timestamp": "2026-07-30 14:01:06.211",
+    "timestamp": "2026-07-30 15:09:20.040",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 14:01:06.776 D/BluetoothGatt(13432): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+    "raw_line": "07-30 15:09:20.400 D/BluetoothGatt(23159): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
   },
   {
-    "timestamp": "2026-07-30 14:01:06.325",
+    "timestamp": "2026-07-30 15:09:20.142",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 14:01:06.885 D/BluetoothGatt(13432): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+    "raw_line": "07-30 15:09:20.514 D/BluetoothGatt(23159): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
   },
   {
-    "timestamp": "2026-07-30 14:01:23.255",
+    "timestamp": "2026-07-30 15:09:35.694",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 14:01:23.822 D/LTLogUnit(13432): ║ \tat com.tonwel.collection.feature.devicesession.DeviceSessionManager$getBleDeviceNotifyAction$1.onNotifyFailure(DeviceSessionManager.kt:237)"
+    "raw_line": "07-30 15:09:36.063 D/BluetoothGatt(23159): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
   },
   {
-    "timestamp": "2026-07-30 14:01:23.262",
+    "timestamp": "2026-07-30 15:09:35.700",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 14:01:23.822 D/LTLogUnit(13432): ║ \tonNotifyFailure: ---------------------- 打开通知失败"
+    "raw_line": "07-30 15:09:36.064 D/LTLogUnit(23159): ║ \tat com.tonwel.collection.feature.devicesession.DeviceSessionManager$getBleDeviceNotifyAction$1.onNotifySuccess(DeviceSessionManager.kt:233)"
   },
   {
-    "timestamp": "2026-07-30 14:01:23.431",
+    "timestamp": "2026-07-30 15:09:35.705",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 14:01:23.994 D/BluetoothGatt(13432): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+    "raw_line": "07-30 15:09:36.064 D/LTLogUnit(23159): ║ \tonNotifySuccess: ---------------------- 打开通知成功"
   },
   {
-    "timestamp": "2026-07-30 14:01:23.590",
+    "timestamp": "2026-07-30 15:09:35.786",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 14:01:24.143 D/BluetoothGatt(13432): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+    "raw_line": "07-30 15:09:36.160 D/BluetoothGatt(23159): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
   },
   {
-    "timestamp": "2026-07-30 14:01:23.632",
+    "timestamp": "2026-07-30 15:09:35.897",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 14:01:24.194 D/BluetoothGatt(13432): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+    "raw_line": "07-30 15:09:36.259 D/BluetoothGatt(23159): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
   },
   {
-    "timestamp": "2026-07-30 14:01:24.802",
+    "timestamp": "2026-07-30 15:09:37.306",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 14:01:25.361 D/BluetoothGatt(13432): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+    "raw_line": "07-30 15:09:37.670 D/BluetoothGatt(23159): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
   },
   {
-    "timestamp": "2026-07-30 14:01:24.849",
+    "timestamp": "2026-07-30 15:09:37.408",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 14:01:25.416 D/BluetoothGatt(13432): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+    "raw_line": "07-30 15:09:37.778 D/BluetoothGatt(23159): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
   },
   {
-    "timestamp": "2026-07-30 14:01:24.908",
+    "timestamp": "2026-07-30 15:09:37.512",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 14:01:25.471 D/BluetoothGatt(13432): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+    "raw_line": "07-30 15:09:37.888 D/BluetoothGatt(23159): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
   },
   {
-    "timestamp": "2026-07-30 14:01:25.015",
+    "timestamp": "2026-07-30 15:09:37.623",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 14:01:25.581 D/BluetoothGatt(13432): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+    "raw_line": "07-30 15:09:37.997 D/BluetoothGatt(23159): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
   },
   {
-    "timestamp": "2026-07-30 14:01:25.181",
+    "timestamp": "2026-07-30 15:09:37.732",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 14:01:25.747 D/BluetoothGatt(13432): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+    "raw_line": "07-30 15:09:38.108 D/BluetoothGatt(23159): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
   },
   {
-    "timestamp": "2026-07-30 14:01:25.235",
+    "timestamp": "2026-07-30 15:09:37.785",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 14:01:25.802 D/BluetoothGatt(13432): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+    "raw_line": "07-30 15:09:38.163 D/BluetoothGatt(23159): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
   },
   {
-    "timestamp": "2026-07-30 14:01:25.346",
+    "timestamp": "2026-07-30 15:09:37.913",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 14:01:25.911 D/BluetoothGatt(13432): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+    "raw_line": "07-30 15:09:38.274 D/BluetoothGatt(23159): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
   },
   {
-    "timestamp": "2026-07-30 14:01:25.524",
+    "timestamp": "2026-07-30 15:09:38.019",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 14:01:26.081 D/BluetoothGatt(13432): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+    "raw_line": "07-30 15:09:38.385 D/BluetoothGatt(23159): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
   },
   {
-    "timestamp": "2026-07-30 14:01:25.530",
+    "timestamp": "2026-07-30 15:09:38.128",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 14:01:26.082 D/BluetoothGatt(13432): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+    "raw_line": "07-30 15:09:38.497 D/BluetoothGatt(23159): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
   },
   {
-    "timestamp": "2026-07-30 14:01:25.630",
+    "timestamp": "2026-07-30 15:09:38.233",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 14:01:26.191 D/BluetoothGatt(13432): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+    "raw_line": "07-30 15:09:38.606 D/BluetoothGatt(23159): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
   },
   {
-    "timestamp": "2026-07-30 14:01:25.855",
+    "timestamp": "2026-07-30 15:09:38.347",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 14:01:26.410 D/BluetoothGatt(13432): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+    "raw_line": "07-30 15:09:38.715 D/BluetoothGatt(23159): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
   },
   {
-    "timestamp": "2026-07-30 14:01:25.861",
+    "timestamp": "2026-07-30 15:09:38.404",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 14:01:26.411 D/BluetoothGatt(13432): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+    "raw_line": "07-30 15:09:38.769 D/BluetoothGatt(23159): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
   },
   {
-    "timestamp": "2026-07-30 14:01:25.954",
+    "timestamp": "2026-07-30 15:09:38.512",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 14:01:26.518 D/BluetoothGatt(13432): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+    "raw_line": "07-30 15:09:38.880 D/BluetoothGatt(23159): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
   },
   {
-    "timestamp": "2026-07-30 14:01:26.060",
+    "timestamp": "2026-07-30 15:09:38.618",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 14:01:26.629 D/BluetoothGatt(13432): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+    "raw_line": "07-30 15:09:38.991 D/BluetoothGatt(23159): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
   },
   {
-    "timestamp": "2026-07-30 14:01:26.176",
+    "timestamp": "2026-07-30 15:09:38.732",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 14:01:26.739 D/BluetoothGatt(13432): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+    "raw_line": "07-30 15:09:39.100 D/BluetoothGatt(23159): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
   },
   {
-    "timestamp": "2026-07-30 14:01:26.344",
+    "timestamp": "2026-07-30 15:09:38.840",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 14:01:26.903 D/BluetoothGatt(13432): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+    "raw_line": "07-30 15:09:39.209 D/BluetoothGatt(23159): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
   },
   {
-    "timestamp": "2026-07-30 14:01:26.350",
+    "timestamp": "2026-07-30 15:09:38.953",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 14:01:26.905 D/BluetoothGatt(13432): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+    "raw_line": "07-30 15:09:39.322 D/BluetoothGatt(23159): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
   },
   {
-    "timestamp": "2026-07-30 14:01:26.453",
+    "timestamp": "2026-07-30 15:09:39.001",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 14:01:27.014 D/BluetoothGatt(13432): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+    "raw_line": "07-30 15:09:39.375 D/BluetoothGatt(23159): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
   },
   {
-    "timestamp": "2026-07-30 14:01:26.556",
+    "timestamp": "2026-07-30 15:09:39.114",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 14:01:27.124 D/BluetoothGatt(13432): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+    "raw_line": "07-30 15:09:39.483 D/BluetoothGatt(23159): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
   },
   {
-    "timestamp": "2026-07-30 14:01:26.672",
+    "timestamp": "2026-07-30 15:09:39.225",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 14:01:27.234 D/BluetoothGatt(13432): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+    "raw_line": "07-30 15:09:39.594 D/BluetoothGatt(23159): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
   },
   {
-    "timestamp": "2026-07-30 14:01:26.781",
+    "timestamp": "2026-07-30 15:09:39.342",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 14:01:27.343 D/BluetoothGatt(13432): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+    "raw_line": "07-30 15:09:39.706 D/BluetoothGatt(23159): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
   },
   {
-    "timestamp": "2026-07-30 14:01:26.838",
+    "timestamp": "2026-07-30 15:09:39.443",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 14:01:27.398 D/BluetoothGatt(13432): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+    "raw_line": "07-30 15:09:39.815 D/BluetoothGatt(23159): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
   },
   {
-    "timestamp": "2026-07-30 14:01:26.951",
+    "timestamp": "2026-07-30 15:09:39.547",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 14:01:27.509 D/BluetoothGatt(13432): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+    "raw_line": "07-30 15:09:39.924 D/BluetoothGatt(23159): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
   },
   {
-    "timestamp": "2026-07-30 14:01:27.059",
+    "timestamp": "2026-07-30 15:09:39.610",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 14:01:27.619 D/BluetoothGatt(13432): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+    "raw_line": "07-30 15:09:39.980 D/BluetoothGatt(23159): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
   },
   {
-    "timestamp": "2026-07-30 14:01:27.170",
+    "timestamp": "2026-07-30 15:09:39.715",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 14:01:27.732 D/BluetoothGatt(13432): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+    "raw_line": "07-30 15:09:40.090 D/BluetoothGatt(23159): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
   },
   {
-    "timestamp": "2026-07-30 14:01:27.274",
+    "timestamp": "2026-07-30 15:09:39.826",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 14:01:27.838 D/BluetoothGatt(13432): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+    "raw_line": "07-30 15:09:40.199 D/BluetoothGatt(23159): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
   },
   {
-    "timestamp": "2026-07-30 14:01:27.387",
+    "timestamp": "2026-07-30 15:09:39.942",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 14:01:27.949 D/BluetoothGatt(13432): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+    "raw_line": "07-30 15:09:40.310 D/BluetoothGatt(23159): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
   },
   {
-    "timestamp": "2026-07-30 14:01:27.442",
+    "timestamp": "2026-07-30 15:09:40.047",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 14:01:28.004 D/BluetoothGatt(13432): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+    "raw_line": "07-30 15:09:40.419 D/BluetoothGatt(23159): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
   },
   {
-    "timestamp": "2026-07-30 14:01:27.558",
+    "timestamp": "2026-07-30 15:09:40.160",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 14:01:28.113 D/BluetoothGatt(13432): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+    "raw_line": "07-30 15:09:40.529 D/BluetoothGatt(23159): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
   },
   {
-    "timestamp": "2026-07-30 14:01:27.716",
+    "timestamp": "2026-07-30 15:09:40.213",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 14:01:28.279 D/BluetoothGatt(13432): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+    "raw_line": "07-30 15:09:40.585 D/BluetoothGatt(23159): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
   },
   {
-    "timestamp": "2026-07-30 14:01:27.830",
+    "timestamp": "2026-07-30 15:09:40.323",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 14:01:28.388 D/BluetoothGatt(13432): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+    "raw_line": "07-30 15:09:40.694 D/BluetoothGatt(23159): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
   },
   {
-    "timestamp": "2026-07-30 14:01:27.885",
+    "timestamp": "2026-07-30 15:09:40.436",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 14:01:28.443 D/BluetoothGatt(13432): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+    "raw_line": "07-30 15:09:40.805 D/BluetoothGatt(23159): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
   },
   {
-    "timestamp": "2026-07-30 14:01:27.988",
+    "timestamp": "2026-07-30 15:09:40.551",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 14:01:28.552 D/BluetoothGatt(13432): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+    "raw_line": "07-30 15:09:40.915 D/BluetoothGatt(23159): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
   },
   {
-    "timestamp": "2026-07-30 14:01:28.046",
+    "timestamp": "2026-07-30 15:09:40.655",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 14:01:28.609 D/BluetoothGatt(13432): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+    "raw_line": "07-30 15:09:41.025 D/BluetoothGatt(23159): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
   },
   {
-    "timestamp": "2026-07-30 14:01:28.152",
+    "timestamp": "2026-07-30 15:09:40.769",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 14:01:28.718 D/BluetoothGatt(13432): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+    "raw_line": "07-30 15:09:41.135 D/BluetoothGatt(23159): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
   },
   {
-    "timestamp": "2026-07-30 14:01:28.263",
+    "timestamp": "2026-07-30 15:09:40.869",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 14:01:28.828 D/BluetoothGatt(13432): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+    "raw_line": "07-30 15:09:41.244 D/BluetoothGatt(23159): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
   },
   {
-    "timestamp": "2026-07-30 14:01:28.373",
+    "timestamp": "2026-07-30 15:09:40.932",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 14:01:28.938 D/BluetoothGatt(13432): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+    "raw_line": "07-30 15:09:41.303 D/BluetoothGatt(23159): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
   },
   {
-    "timestamp": "2026-07-30 14:01:28.486",
+    "timestamp": "2026-07-30 15:09:41.040",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 14:01:29.052 D/BluetoothGatt(13432): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+    "raw_line": "07-30 15:09:41.410 D/BluetoothGatt(23159): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
   },
   {
-    "timestamp": "2026-07-30 14:01:28.603",
+    "timestamp": "2026-07-30 15:09:41.168",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 14:01:29.164 D/BluetoothGatt(13432): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+    "raw_line": "07-30 15:09:41.524 D/BluetoothGatt(23159): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
   },
   {
-    "timestamp": "2026-07-30 14:01:28.647",
+    "timestamp": "2026-07-30 15:09:41.258",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 14:01:29.213 D/BluetoothGatt(13432): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+    "raw_line": "07-30 15:09:41.629 D/BluetoothGatt(23159): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
   },
   {
-    "timestamp": "2026-07-30 14:01:28.761",
+    "timestamp": "2026-07-30 15:09:41.370",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 14:01:29.324 D/BluetoothGatt(13432): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+    "raw_line": "07-30 15:09:41.740 D/BluetoothGatt(23159): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
   },
   {
-    "timestamp": "2026-07-30 14:01:28.870",
+    "timestamp": "2026-07-30 15:09:41.602",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 14:01:29.434 D/BluetoothGatt(13432): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+    "raw_line": "07-30 15:09:41.961 D/BluetoothGatt(23159): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
   },
   {
-    "timestamp": "2026-07-30 14:01:28.977",
+    "timestamp": "2026-07-30 15:09:41.608",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 14:01:29.543 D/BluetoothGatt(13432): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+    "raw_line": "07-30 15:09:41.963 D/BluetoothGatt(23159): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
   },
   {
-    "timestamp": "2026-07-30 14:01:29.089",
+    "timestamp": "2026-07-30 15:09:41.640",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 14:01:29.654 D/BluetoothGatt(13432): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+    "raw_line": "07-30 15:09:42.013 D/BluetoothGatt(23159): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
   },
   {
-    "timestamp": "2026-07-30 14:01:29.333",
+    "timestamp": "2026-07-30 15:09:41.757",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 14:01:29.874 D/BluetoothGatt(13432): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+    "raw_line": "07-30 15:09:42.125 D/BluetoothGatt(23159): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
   },
   {
-    "timestamp": "2026-07-30 14:01:29.340",
+    "timestamp": "2026-07-30 15:09:41.858",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 14:01:29.876 D/BluetoothGatt(13432): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+    "raw_line": "07-30 15:09:42.234 D/BluetoothGatt(23159): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
   },
   {
-    "timestamp": "2026-07-30 14:01:29.369",
+    "timestamp": "2026-07-30 15:09:41.978",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 14:01:29.933 D/BluetoothGatt(13432): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+    "raw_line": "07-30 15:09:42.345 D/BluetoothGatt(23159): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
   },
   {
-    "timestamp": "2026-07-30 14:01:29.539",
+    "timestamp": "2026-07-30 15:09:42.080",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 14:01:30.098 D/BluetoothGatt(13432): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+    "raw_line": "07-30 15:09:42.454 D/BluetoothGatt(23159): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
   },
   {
-    "timestamp": "2026-07-30 14:01:29.584",
+    "timestamp": "2026-07-30 15:09:42.135",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 14:01:30.148 D/BluetoothGatt(13432): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+    "raw_line": "07-30 15:09:42.509 D/BluetoothGatt(23159): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
   },
   {
-    "timestamp": "2026-07-30 14:01:29.698",
+    "timestamp": "2026-07-30 15:09:42.252",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 14:01:30.259 D/BluetoothGatt(13432): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+    "raw_line": "07-30 15:09:42.621 D/BluetoothGatt(23159): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
   },
   {
-    "timestamp": "2026-07-30 14:01:29.800",
+    "timestamp": "2026-07-30 15:09:42.368",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 14:01:30.370 D/BluetoothGatt(13432): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+    "raw_line": "07-30 15:09:42.730 D/BluetoothGatt(23159): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
   },
   {
-    "timestamp": "2026-07-30 14:01:29.915",
+    "timestamp": "2026-07-30 15:09:42.480",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 14:01:30.478 D/BluetoothGatt(13432): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+    "raw_line": "07-30 15:09:42.841 D/BluetoothGatt(23159): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
   },
   {
-    "timestamp": "2026-07-30 14:01:29.971",
+    "timestamp": "2026-07-30 15:09:42.582",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 14:01:30.533 D/BluetoothGatt(13432): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+    "raw_line": "07-30 15:09:42.956 D/BluetoothGatt(23159): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
   },
   {
-    "timestamp": "2026-07-30 14:01:30.085",
+    "timestamp": "2026-07-30 15:09:42.688",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 14:01:30.645 D/BluetoothGatt(13432): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+    "raw_line": "07-30 15:09:43.062 D/BluetoothGatt(23159): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
   },
   {
-    "timestamp": "2026-07-30 14:01:30.190",
+    "timestamp": "2026-07-30 15:09:42.746",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 14:01:30.754 D/BluetoothGatt(13432): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+    "raw_line": "07-30 15:09:43.114 D/BluetoothGatt(23159): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
   },
   {
-    "timestamp": "2026-07-30 14:01:30.304",
+    "timestamp": "2026-07-30 15:09:42.858",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 14:01:30.866 D/BluetoothGatt(13432): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+    "raw_line": "07-30 15:09:43.224 D/BluetoothGatt(23159): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
   },
   {
-    "timestamp": "2026-07-30 14:01:30.409",
+    "timestamp": "2026-07-30 15:09:42.964",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 14:01:30.973 D/BluetoothGatt(13432): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+    "raw_line": "07-30 15:09:43.335 D/BluetoothGatt(23159): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
   },
   {
-    "timestamp": "2026-07-30 14:01:30.518",
+    "timestamp": "2026-07-30 15:09:43.082",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 14:01:31.082 D/BluetoothGatt(13432): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+    "raw_line": "07-30 15:09:43.444 D/BluetoothGatt(23159): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
   },
   {
-    "timestamp": "2026-07-30 14:01:30.573",
+    "timestamp": "2026-07-30 15:09:43.188",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 14:01:31.138 D/BluetoothGatt(13432): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+    "raw_line": "07-30 15:09:43.555 D/BluetoothGatt(23159): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
   },
   {
-    "timestamp": "2026-07-30 14:01:30.688",
+    "timestamp": "2026-07-30 15:09:43.294",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 14:01:31.249 D/BluetoothGatt(13432): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+    "raw_line": "07-30 15:09:43.664 D/BluetoothGatt(23159): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
   },
   {
-    "timestamp": "2026-07-30 14:01:30.790",
+    "timestamp": "2026-07-30 15:09:43.351",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 14:01:31.360 D/BluetoothGatt(13432): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+    "raw_line": "07-30 15:09:43.721 D/BluetoothGatt(23159): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
   },
   {
-    "timestamp": "2026-07-30 14:01:30.905",
+    "timestamp": "2026-07-30 15:09:43.461",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 14:01:31.469 D/BluetoothGatt(13432): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+    "raw_line": "07-30 15:09:43.829 D/BluetoothGatt(23159): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
   },
   {
-    "timestamp": "2026-07-30 14:01:31.017",
+    "timestamp": "2026-07-30 15:09:43.570",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 14:01:31.577 D/BluetoothGatt(13432): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+    "raw_line": "07-30 15:09:43.939 D/BluetoothGatt(23159): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
   },
   {
-    "timestamp": "2026-07-30 14:01:31.130",
+    "timestamp": "2026-07-30 15:09:43.685",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 14:01:31.689 D/BluetoothGatt(13432): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+    "raw_line": "07-30 15:09:44.050 D/BluetoothGatt(23159): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
   },
   {
-    "timestamp": "2026-07-30 14:01:31.179",
+    "timestamp": "2026-07-30 15:09:43.787",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 14:01:31.743 D/BluetoothGatt(13432): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+    "raw_line": "07-30 15:09:44.160 D/BluetoothGatt(23159): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
   },
   {
-    "timestamp": "2026-07-30 14:01:31.292",
+    "timestamp": "2026-07-30 15:09:43.909",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 14:01:31.853 D/BluetoothGatt(13432): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+    "raw_line": "07-30 15:09:44.278 D/BluetoothGatt(23159): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
   },
   {
-    "timestamp": "2026-07-30 14:01:31.403",
+    "timestamp": "2026-07-30 15:09:44.009",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 14:01:31.964 D/BluetoothGatt(13432): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+    "raw_line": "07-30 15:09:44.380 D/BluetoothGatt(23159): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
   },
   {
-    "timestamp": "2026-07-30 14:01:31.507",
+    "timestamp": "2026-07-30 15:09:44.068",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 14:01:32.074 D/BluetoothGatt(13432): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+    "raw_line": "07-30 15:09:44.434 D/BluetoothGatt(23159): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
   },
   {
-    "timestamp": "2026-07-30 14:01:31.619",
+    "timestamp": "2026-07-30 15:09:44.177",
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
-    "raw_line": "07-30 14:01:32.183 D/BluetoothGatt(13432): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+    "raw_line": "07-30 15:09:44.544 D/BluetoothGatt(23159): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+  },
+  {
+    "timestamp": "2026-07-30 15:34:54.933",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 15:34:55.314 D/LTLogUnit(26307): ║ \tat com.tonwel.collection.feature.devicesession.DeviceSessionManager$getBleDeviceNotifyAction$1.onNotifySuccess(DeviceSessionManager.kt:233)"
+  },
+  {
+    "timestamp": "2026-07-30 15:34:54.947",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 15:34:55.314 D/LTLogUnit(26307): ║ \tonNotifySuccess: ---------------------- 打开通知成功"
+  },
+  {
+    "timestamp": "2026-07-30 15:34:54.995",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 15:34:55.365 D/BluetoothGatt(26307): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+  },
+  {
+    "timestamp": "2026-07-30 15:34:55.077",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 15:34:55.461 D/BluetoothGatt(26307): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+  },
+  {
+    "timestamp": "2026-07-30 15:34:55.177",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 15:34:55.559 D/BluetoothGatt(26307): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+  },
+  {
+    "timestamp": "2026-07-30 15:35:26.035",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 15:35:26.417 D/BluetoothGatt(26307): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+  },
+  {
+    "timestamp": "2026-07-30 15:35:26.204",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 15:35:26.584 D/BluetoothGatt(26307): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+  },
+  {
+    "timestamp": "2026-07-30 15:35:26.214",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 15:35:26.585 D/BluetoothGatt(26307): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+  },
+  {
+    "timestamp": "2026-07-30 15:35:26.308",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 15:35:26.692 D/BluetoothGatt(26307): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+  },
+  {
+    "timestamp": "2026-07-30 15:35:26.417",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 15:35:26.801 D/BluetoothGatt(26307): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+  },
+  {
+    "timestamp": "2026-07-30 15:35:26.538",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 15:35:26.912 D/BluetoothGatt(26307): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+  },
+  {
+    "timestamp": "2026-07-30 15:35:26.641",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 15:35:27.022 D/BluetoothGatt(26307): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+  },
+  {
+    "timestamp": "2026-07-30 15:35:26.752",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 15:35:27.133 D/BluetoothGatt(26307): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+  },
+  {
+    "timestamp": "2026-07-30 15:35:26.807",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 15:35:27.190 D/BluetoothGatt(26307): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+  },
+  {
+    "timestamp": "2026-07-30 15:35:26.921",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 15:35:27.302 D/BluetoothGatt(26307): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+  },
+  {
+    "timestamp": "2026-07-30 15:35:27.029",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 15:35:27.408 D/BluetoothGatt(26307): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+  },
+  {
+    "timestamp": "2026-07-30 15:35:27.139",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 15:35:27.520 D/BluetoothGatt(26307): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+  },
+  {
+    "timestamp": "2026-07-30 15:35:27.306",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 15:35:27.685 D/BluetoothGatt(26307): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+  },
+  {
+    "timestamp": "2026-07-30 15:35:27.422",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 15:35:27.795 D/BluetoothGatt(26307): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+  },
+  {
+    "timestamp": "2026-07-30 15:35:27.517",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 15:35:27.904 D/BluetoothGatt(26307): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+  },
+  {
+    "timestamp": "2026-07-30 15:35:27.584",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 15:35:27.962 D/BluetoothGatt(26307): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+  },
+  {
+    "timestamp": "2026-07-30 15:35:27.688",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 15:35:28.069 D/BluetoothGatt(26307): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+  },
+  {
+    "timestamp": "2026-07-30 15:35:27.806",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 15:35:28.181 D/BluetoothGatt(26307): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+  },
+  {
+    "timestamp": "2026-07-30 15:35:27.910",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 15:35:28.289 D/BluetoothGatt(26307): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+  },
+  {
+    "timestamp": "2026-07-30 15:35:28.013",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 15:35:28.399 D/BluetoothGatt(26307): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+  },
+  {
+    "timestamp": "2026-07-30 15:35:28.128",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 15:35:28.508 D/BluetoothGatt(26307): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+  },
+  {
+    "timestamp": "2026-07-30 15:35:28.180",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 15:35:28.564 D/BluetoothGatt(26307): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+  },
+  {
+    "timestamp": "2026-07-30 15:35:28.419",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 15:35:28.786 D/BluetoothGatt(26307): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+  },
+  {
+    "timestamp": "2026-07-30 15:35:28.426",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 15:35:28.786 D/BluetoothGatt(26307): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+  },
+  {
+    "timestamp": "2026-07-30 15:35:28.509",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 15:35:28.893 D/BluetoothGatt(26307): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+  },
+  {
+    "timestamp": "2026-07-30 15:35:28.625",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 15:35:29.004 D/BluetoothGatt(26307): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+  },
+  {
+    "timestamp": "2026-07-30 15:35:28.743",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 15:35:29.114 D/BluetoothGatt(26307): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+  },
+  {
+    "timestamp": "2026-07-30 15:35:28.787",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 15:35:29.170 D/BluetoothGatt(26307): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+  },
+  {
+    "timestamp": "2026-07-30 15:35:28.903",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 15:35:29.280 D/BluetoothGatt(26307): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+  },
+  {
+    "timestamp": "2026-07-30 15:35:29.015",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 15:35:29.390 D/BluetoothGatt(26307): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+  },
+  {
+    "timestamp": "2026-07-30 15:35:29.115",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 15:35:29.501 D/BluetoothGatt(26307): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+  },
+  {
+    "timestamp": "2026-07-30 15:35:29.226",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 15:35:29.609 D/BluetoothGatt(26307): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+  },
+  {
+    "timestamp": "2026-07-30 15:35:29.342",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 15:35:29.718 D/BluetoothGatt(26307): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+  },
+  {
+    "timestamp": "2026-07-30 15:35:29.391",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 15:35:29.774 D/BluetoothGatt(26307): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+  },
+  {
+    "timestamp": "2026-07-30 15:35:29.506",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 15:35:29.884 D/BluetoothGatt(26307): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+  },
+  {
+    "timestamp": "2026-07-30 15:35:29.621",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 15:35:29.995 D/BluetoothGatt(26307): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+  },
+  {
+    "timestamp": "2026-07-30 15:35:29.734",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 15:35:30.103 D/BluetoothGatt(26307): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+  },
+  {
+    "timestamp": "2026-07-30 15:35:29.832",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 15:35:30.214 D/BluetoothGatt(26307): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+  },
+  {
+    "timestamp": "2026-07-30 15:35:29.955",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 15:35:30.324 D/BluetoothGatt(26307): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+  },
+  {
+    "timestamp": "2026-07-30 15:35:30.024",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 15:35:30.387 D/BluetoothGatt(26307): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+  },
+  {
+    "timestamp": "2026-07-30 15:35:30.112",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 15:35:30.489 D/BluetoothGatt(26307): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+  },
+  {
+    "timestamp": "2026-07-30 15:35:30.228",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 15:35:30.604 D/BluetoothGatt(26307): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+  },
+  {
+    "timestamp": "2026-07-30 15:35:30.329",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 15:35:30.712 D/BluetoothGatt(26307): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+  },
+  {
+    "timestamp": "2026-07-30 15:35:30.441",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 15:35:30.819 D/BluetoothGatt(26307): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+  },
+  {
+    "timestamp": "2026-07-30 15:35:30.550",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 15:35:30.930 D/BluetoothGatt(26307): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+  },
+  {
+    "timestamp": "2026-07-30 15:35:30.665",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 15:35:31.040 D/BluetoothGatt(26307): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+  },
+  {
+    "timestamp": "2026-07-30 15:35:30.728",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 15:35:31.098 D/BluetoothGatt(26307): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+  },
+  {
+    "timestamp": "2026-07-30 15:35:30.821",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 15:35:31.203 D/BluetoothGatt(26307): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+  },
+  {
+    "timestamp": "2026-07-30 15:35:30.933",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 15:35:31.314 D/BluetoothGatt(26307): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+  },
+  {
+    "timestamp": "2026-07-30 15:35:31.043",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 15:35:31.425 D/BluetoothGatt(26307): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+  },
+  {
+    "timestamp": "2026-07-30 15:35:31.158",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 15:35:31.534 D/BluetoothGatt(26307): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+  },
+  {
+    "timestamp": "2026-07-30 15:35:31.270",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 15:35:31.645 D/BluetoothGatt(26307): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+  },
+  {
+    "timestamp": "2026-07-30 15:35:31.377",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 15:35:31.753 D/BluetoothGatt(26307): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+  },
+  {
+    "timestamp": "2026-07-30 15:35:31.421",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 15:35:31.808 D/BluetoothGatt(26307): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+  },
+  {
+    "timestamp": "2026-07-30 15:35:31.543",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 15:35:31.918 D/BluetoothGatt(26307): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+  },
+  {
+    "timestamp": "2026-07-30 15:35:31.655",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 15:35:32.029 D/BluetoothGatt(26307): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+  },
+  {
+    "timestamp": "2026-07-30 15:35:31.755",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 15:35:32.138 D/BluetoothGatt(26307): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+  },
+  {
+    "timestamp": "2026-07-30 15:35:31.868",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 15:35:32.248 D/BluetoothGatt(26307): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+  },
+  {
+    "timestamp": "2026-07-30 15:35:31.919",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 15:35:32.304 D/BluetoothGatt(26307): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+  },
+  {
+    "timestamp": "2026-07-30 15:35:32.040",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 15:35:32.418 D/BluetoothGatt(26307): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+  },
+  {
+    "timestamp": "2026-07-30 15:35:32.150",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 15:35:32.525 D/BluetoothGatt(26307): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+  },
+  {
+    "timestamp": "2026-07-30 15:35:32.258",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 15:35:32.634 D/BluetoothGatt(26307): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+  },
+  {
+    "timestamp": "2026-07-30 15:35:32.368",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 15:35:32.744 D/BluetoothGatt(26307): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+  },
+  {
+    "timestamp": "2026-07-30 15:35:32.468",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 15:35:32.854 D/BluetoothGatt(26307): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+  },
+  {
+    "timestamp": "2026-07-30 15:35:32.535",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 15:35:32.909 D/BluetoothGatt(26307): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+  },
+  {
+    "timestamp": "2026-07-30 15:35:32.689",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 15:35:33.019 D/BluetoothGatt(26307): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+  },
+  {
+    "timestamp": "2026-07-30 15:35:32.889",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 15:35:33.128 D/BluetoothGatt(26307): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+  },
+  {
+    "timestamp": "2026-07-30 15:35:32.948",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 15:35:33.239 D/BluetoothGatt(26307): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+  },
+  {
+    "timestamp": "2026-07-30 15:35:32.991",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 15:35:33.349 D/BluetoothGatt(26307): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+  },
+  {
+    "timestamp": "2026-07-30 15:35:48.653",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 15:35:49.034 D/LTLogUnit(26307): ║ \tat com.tonwel.collection.feature.devicesession.DeviceSessionManager$getBleDeviceNotifyAction$1.onNotifyFailure(DeviceSessionManager.kt:237)"
+  },
+  {
+    "timestamp": "2026-07-30 15:35:48.661",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 15:35:49.034 D/LTLogUnit(26307): ║ \tonNotifyFailure: ---------------------- 打开通知失败"
+  },
+  {
+    "timestamp": "2026-07-30 15:35:48.829",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 15:35:49.211 D/BluetoothGatt(26307): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+  },
+  {
+    "timestamp": "2026-07-30 15:35:48.927",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 15:35:49.311 D/BluetoothGatt(26307): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+  },
+  {
+    "timestamp": "2026-07-30 15:35:49.025",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 15:35:49.412 D/BluetoothGatt(26307): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+  },
+  {
+    "timestamp": "2026-07-30 15:35:50.240",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 15:35:50.614 D/BluetoothGatt(26307): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+  },
+  {
+    "timestamp": "2026-07-30 15:35:50.338",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 15:35:50.724 D/BluetoothGatt(26307): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+  },
+  {
+    "timestamp": "2026-07-30 15:35:50.455",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 15:35:50.835 D/BluetoothGatt(26307): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+  },
+  {
+    "timestamp": "2026-07-30 15:35:50.567",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 15:35:50.945 D/BluetoothGatt(26307): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+  },
+  {
+    "timestamp": "2026-07-30 15:35:50.730",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 15:35:51.111 D/BluetoothGatt(26307): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+  },
+  {
+    "timestamp": "2026-07-30 15:35:50.744",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 15:35:51.112 D/BluetoothGatt(26307): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+  },
+  {
+    "timestamp": "2026-07-30 15:35:50.845",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 15:35:51.220 D/BluetoothGatt(26307): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+  },
+  {
+    "timestamp": "2026-07-30 15:35:50.949",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 15:35:51.334 D/BluetoothGatt(26307): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+  },
+  {
+    "timestamp": "2026-07-30 15:35:51.062",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 15:35:51.442 D/BluetoothGatt(26307): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+  },
+  {
+    "timestamp": "2026-07-30 15:35:51.170",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 15:35:51.552 D/BluetoothGatt(26307): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+  },
+  {
+    "timestamp": "2026-07-30 15:35:51.288",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 15:35:51.664 D/BluetoothGatt(26307): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+  },
+  {
+    "timestamp": "2026-07-30 15:35:51.329",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 15:35:51.715 D/BluetoothGatt(26307): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+  },
+  {
+    "timestamp": "2026-07-30 15:35:51.445",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 15:35:51.827 D/BluetoothGatt(26307): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+  },
+  {
+    "timestamp": "2026-07-30 15:35:51.563",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 15:35:51.939 D/BluetoothGatt(26307): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+  },
+  {
+    "timestamp": "2026-07-30 15:35:51.771",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 15:35:52.157 D/BluetoothGatt(26307): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+  },
+  {
+    "timestamp": "2026-07-30 15:35:51.778",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 15:35:52.159 D/BluetoothGatt(26307): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+  },
+  {
+    "timestamp": "2026-07-30 15:35:51.884",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 15:35:52.265 D/BluetoothGatt(26307): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+  },
+  {
+    "timestamp": "2026-07-30 15:35:51.939",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 15:35:52.321 D/BluetoothGatt(26307): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+  },
+  {
+    "timestamp": "2026-07-30 15:35:52.048",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 15:35:52.435 D/BluetoothGatt(26307): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+  },
+  {
+    "timestamp": "2026-07-30 15:35:52.170",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 15:35:52.543 D/BluetoothGatt(26307): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+  },
+  {
+    "timestamp": "2026-07-30 15:35:52.268",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 15:35:52.653 D/BluetoothGatt(26307): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+  },
+  {
+    "timestamp": "2026-07-30 15:35:52.381",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 15:35:52.761 D/BluetoothGatt(26307): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+  },
+  {
+    "timestamp": "2026-07-30 15:35:52.501",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 15:35:52.873 D/BluetoothGatt(26307): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+  },
+  {
+    "timestamp": "2026-07-30 15:35:52.549",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 15:35:52.926 D/BluetoothGatt(26307): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+  },
+  {
+    "timestamp": "2026-07-30 15:35:52.663",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 15:35:53.038 D/BluetoothGatt(26307): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+  },
+  {
+    "timestamp": "2026-07-30 15:35:52.774",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 15:35:53.146 D/BluetoothGatt(26307): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+  },
+  {
+    "timestamp": "2026-07-30 15:35:52.926",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 15:35:53.311 D/BluetoothGatt(26307): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+  },
+  {
+    "timestamp": "2026-07-30 15:35:52.997",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 15:35:53.367 D/BluetoothGatt(26307): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+  },
+  {
+    "timestamp": "2026-07-30 15:35:53.099",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 15:35:53.477 D/BluetoothGatt(26307): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+  },
+  {
+    "timestamp": "2026-07-30 15:35:53.210",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 15:35:53.587 D/BluetoothGatt(26307): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+  },
+  {
+    "timestamp": "2026-07-30 15:35:53.263",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 15:35:53.642 D/BluetoothGatt(26307): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+  },
+  {
+    "timestamp": "2026-07-30 15:35:53.376",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 15:35:53.753 D/BluetoothGatt(26307): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+  },
+  {
+    "timestamp": "2026-07-30 15:35:53.489",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 15:35:53.863 D/BluetoothGatt(26307): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+  },
+  {
+    "timestamp": "2026-07-30 15:35:53.592",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 15:35:53.974 D/BluetoothGatt(26307): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+  },
+  {
+    "timestamp": "2026-07-30 15:35:53.710",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 15:35:54.082 D/BluetoothGatt(26307): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+  },
+  {
+    "timestamp": "2026-07-30 15:35:53.817",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 15:35:54.192 D/BluetoothGatt(26307): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+  },
+  {
+    "timestamp": "2026-07-30 15:35:53.866",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 15:35:54.248 D/BluetoothGatt(26307): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+  },
+  {
+    "timestamp": "2026-07-30 15:35:53.981",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 15:35:54.357 D/BluetoothGatt(26307): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+  },
+  {
+    "timestamp": "2026-07-30 15:35:54.081",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 15:35:54.468 D/BluetoothGatt(26307): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+  },
+  {
+    "timestamp": "2026-07-30 15:35:54.199",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 15:35:54.578 D/BluetoothGatt(26307): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+  },
+  {
+    "timestamp": "2026-07-30 15:35:54.312",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 15:35:54.687 D/BluetoothGatt(26307): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+  },
+  {
+    "timestamp": "2026-07-30 15:35:54.418",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 15:35:54.798 D/BluetoothGatt(26307): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+  },
+  {
+    "timestamp": "2026-07-30 15:35:54.468",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 15:35:54.851 D/BluetoothGatt(26307): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+  },
+  {
+    "timestamp": "2026-07-30 15:35:54.586",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 15:35:54.961 D/BluetoothGatt(26307): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+  },
+  {
+    "timestamp": "2026-07-30 15:35:54.696",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 15:35:55.075 D/BluetoothGatt(26307): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+  },
+  {
+    "timestamp": "2026-07-30 15:35:54.813",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 15:35:55.182 D/BluetoothGatt(26307): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+  },
+  {
+    "timestamp": "2026-07-30 15:35:54.909",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 15:35:55.294 D/BluetoothGatt(26307): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+  },
+  {
+    "timestamp": "2026-07-30 15:35:55.074",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 15:35:55.456 D/BluetoothGatt(26307): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+  },
+  {
+    "timestamp": "2026-07-30 15:35:55.082",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 15:35:55.457 D/BluetoothGatt(26307): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+  },
+  {
+    "timestamp": "2026-07-30 15:35:55.182",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 15:35:55.567 D/BluetoothGatt(26307): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+  },
+  {
+    "timestamp": "2026-07-30 15:35:55.297",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 15:35:55.677 D/BluetoothGatt(26307): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+  },
+  {
+    "timestamp": "2026-07-30 15:35:55.414",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 15:35:55.790 D/BluetoothGatt(26307): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+  },
+  {
+    "timestamp": "2026-07-30 15:35:55.520",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 15:35:55.898 D/BluetoothGatt(26307): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+  },
+  {
+    "timestamp": "2026-07-30 15:35:55.629",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 15:35:56.007 D/BluetoothGatt(26307): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+  },
+  {
+    "timestamp": "2026-07-30 15:35:55.675",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 15:35:56.060 D/BluetoothGatt(26307): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+  },
+  {
+    "timestamp": "2026-07-30 15:35:55.789",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 15:35:56.173 D/BluetoothGatt(26307): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+  },
+  {
+    "timestamp": "2026-07-30 15:35:55.900",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 15:35:56.283 D/BluetoothGatt(26307): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+  },
+  {
+    "timestamp": "2026-07-30 15:35:56.016",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 15:35:56.394 D/BluetoothGatt(26307): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+  },
+  {
+    "timestamp": "2026-07-30 15:35:56.130",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 15:35:56.503 D/BluetoothGatt(26307): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+  },
+  {
+    "timestamp": "2026-07-30 15:35:56.235",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 15:35:56.612 D/BluetoothGatt(26307): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+  },
+  {
+    "timestamp": "2026-07-30 15:35:56.344",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 15:35:56.722 D/BluetoothGatt(26307): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+  },
+  {
+    "timestamp": "2026-07-30 15:35:56.394",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 15:35:56.777 D/BluetoothGatt(26307): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+  },
+  {
+    "timestamp": "2026-07-30 15:35:56.616",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 15:35:56.998 D/BluetoothGatt(26307): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+  },
+  {
+    "timestamp": "2026-07-30 15:35:56.629",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 15:35:57.001 D/BluetoothGatt(26307): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+  },
+  {
+    "timestamp": "2026-07-30 15:35:56.731",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 15:35:57.107 D/BluetoothGatt(26307): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+  },
+  {
+    "timestamp": "2026-07-30 15:35:56.844",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 15:35:57.217 D/BluetoothGatt(26307): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+  },
+  {
+    "timestamp": "2026-07-30 15:35:56.945",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 15:35:57.327 D/BluetoothGatt(26307): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+  },
+  {
+    "timestamp": "2026-07-30 15:35:56.997",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 15:35:57.381 D/BluetoothGatt(26307): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+  },
+  {
+    "timestamp": "2026-07-30 15:35:57.110",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 15:35:57.493 D/BluetoothGatt(26307): onNotify() - Device=F9:BF:3A:**:**:** handle=44"
+  },
+  {
+    "timestamp": "2026-07-30 16:04:13.216",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 16:04:13.573 I/DE N PCRS( 1044): onNotify:245: onNotify id = 0x2f"
+  },
+  {
+    "timestamp": "2026-07-30 16:04:13.231",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 16:04:13.573 I/DE N PCRS( 1044): onNotify:247: DE_SCENE_ACTION_REAL_SCREEN_OFF"
+  },
+  {
+    "timestamp": "2026-07-30 16:04:13.239",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 16:04:13.587 I/DE N PCRS( 1044): onNotify:259: onNotify id = 0x2f  end"
+  },
+  {
+    "timestamp": "2026-07-30 16:04:13.597",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 16:04:13.978 I/DE N HW ( 1044): onNotify:168: Send DE_SCENE_ACTION_SCREEN_OFF to hal."
   }
 ]

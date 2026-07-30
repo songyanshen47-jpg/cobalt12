@@ -413,28 +413,26 @@ def monitor_logcat_for_connection(device_id: str, timeout: int = 30) -> bool:
     start_time = time.time()
     last_detected_count = 0
     
-    json_files = [
-        os.path.join(os.getcwd(), "bt_data", "notify_data.json"),
-        os.path.join(os.getcwd(), "bt_data", "read_data.json"),
-        os.path.join(os.getcwd(), "bt_data", "write_data.json")
+    csv_files = [
+        os.path.join(os.getcwd(), "bt_data", "notify_data.csv"),
+        os.path.join(os.getcwd(), "bt_data", "write_data.csv")
     ]
 
     try:
         while (time.time() - start_time) < timeout:
             current_detected_count = 0
             
-            for json_path in json_files:
-                if os.path.exists(json_path):
+            for csv_path in csv_files:
+                if os.path.exists(csv_path):
                     try:
-                        with open(json_path, 'r', encoding='utf-8') as f:
-                            data_list = json.load(f)
-                            for item in data_list:
-                                raw = str(item.get('raw_data', '')).upper()
-                                raw_line = str(item.get('raw_line', '')).upper()
-                                if is_connect_success_packet(raw) or is_connect_success_packet(raw_line):
+                        with open(csv_path, 'r', encoding='utf-8') as f:
+                            lines = f.readlines()
+                            for line in lines:
+                                raw = str(line).upper()
+                                if is_connect_success_packet(raw):
                                     current_detected_count += 1
                     except Exception:
-                        # 文件可能正在被 start_monitor 写入，忽略 JSON 解析错误，下个循环再试
+                        # 文件可能正在被 start_monitor 写入，忽略错误
                         pass
             
             # 如果抓到了新的包，打印提示

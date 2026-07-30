@@ -5,12 +5,14 @@ from appium.webdriver.common.appiumby import AppiumBy
 
 from pages.master_page import MasterPage
 from pages.ducking_page import DuckingPage
-from tests.test_00_scan import wait_for_element_safe
+from tests.normal_flow.test_00_scan import wait_for_element_safe
 
 
 @pytest.fixture(scope="module", autouse=True)
 def setup_module(driver):
-    """确保在测试 Ducking 页面之前，先进入 Ducking 页面"""
+    """确保在测试前，先点击底部导航栏进入 Ducking"""
+    from conftest import enter_edit_page
+    enter_edit_page(driver)
     try:
         # 如果能找到 Ducking 标题，说明已经在该页面，直接返回
         if driver.find_elements(AppiumBy.ID, "com.tonwel.cobalt:id/tv_ducking"):

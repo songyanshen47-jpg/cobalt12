@@ -35,9 +35,9 @@ def get_device_id():
             return line.split('\t')[0].strip()
     return None
 
-@pytest.fixture(scope="session")
+@pytest.fixture(scope="module")
 def driver():
-    """全局 Appium Driver Fixture"""
+    """模块级 Appium Driver Fixture"""
     device_id = get_device_id()
     if not device_id:
         pytest.fail("未检测到连接的 Android 设备，请插入 USB 或连接 Wi-Fi ADB。")
@@ -71,26 +71,72 @@ def ble():
     return BLEVerifier()
 
 # ================= PAGE OBJECT FIXTURES =================
-@pytest.fixture(scope="session")
+@pytest.fixture(scope="module")
 def setting_page(driver):
     return SettingPage(driver)
 
-@pytest.fixture(scope="session")
+@pytest.fixture(scope="module")
 def master_page(driver):
     return MasterPage(driver)
 
-@pytest.fixture(scope="session")
+@pytest.fixture(scope="module")
 def ch1_page(driver):
     return ChannelFirstPage(driver)
 
-@pytest.fixture(scope="session")
+@pytest.fixture(scope="module")
 def bt_page(driver):
     return ChannelBtPage(driver)
 
-@pytest.fixture(scope="session")
+@pytest.fixture(scope="module")
 def ducking_page(driver):
     return DuckingPage(driver)
 
-@pytest.fixture(scope="session")
+@pytest.fixture(scope="module")
 def scene_page(driver):
     return ScenePage(driver)
+
+def enter_edit_page(driver):
+    """
+    通用的快速进入 Edit 页面的辅助函数。
+    用于在每次模块重启 APP 后，自动跳过 Scan/Connect 页面，直达 Edit 参数主页。
+    """
+    import time
+    from appium.webdriver.common.appiumby import AppiumBy
+    
+    print("\n🚀 正在自动进入 Edit 参数主页...")
+    start_time = time.time()
+    while time.time() - start_time < 20:
+        try:
+            # 如果已经看到底部导航栏，说明已经在 Edit 页面内了
+            if driver.find_elements(AppiumBy.ID, "com.tonwel.cobalt:id/btn_navbar_channel"):
+                print("   ✅ 已在参数主页")
+                return True
+            # 尝试找 Scan 按钮并点击
+            scan_btns = driver.find_elements(AppiumBy.ID, "com.tonwel.cobalt:id/tv_available_device_scan")
+            if scan_btns:
+                print("   🖱️ 找到 Scan 按钮，点击扫描...")
+                scan_btns[0].click()
+                time.sleep(2)
+                continue
+            # 尝试找 Connect 按钮并点击
+            connect_btns = driver.find_elements(AppiumBy.ID, "com.tonwel.cobalt:id/tv_available_device_connect")
+            if connect_btns:
+                print("   🖱️ 找到 Connect 按钮，点击连接...")
+                connect_btns[0].click()
+                time.sleep(2)
+                continue
+                
+            # 尝试找 Edit 按钮并点击
+            edit_btns = driver.find_elements(AppiumBy.ID, "com.tonwel.cobalt:id/btn_edit")
+            if edit_btns:
+                print("   🖱️ 找到 Edit 按钮，点击进入...")
+                edit_btns[0].click()
+                time.sleep(5)
+                continue
+                
+        except Exception as e:
+            pass
+        time.sleep(1)
+        
+    print("   ❌ 自动进入 Edit 页面超时！")
+    return False

@@ -26,6 +26,8 @@ def remove_spaces(data):
 @pytest.fixture(scope="class", autouse=True)
 def setup_class(driver):
     """确保在测试开始时处理任何弹窗等，准备环境"""
+    from conftest import enter_edit_page
+    enter_edit_page(driver)
     pass
 
 class TestSceneVerification:

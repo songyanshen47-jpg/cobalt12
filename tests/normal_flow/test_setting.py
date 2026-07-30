@@ -1,10 +1,12 @@
 import pytest
 import time
 from appium.webdriver.common.appiumby import AppiumBy
+from conftest import enter_edit_page
 
 @pytest.fixture(scope="module", autouse=True)
 def setup_module(driver):
     """确保在测试 Setting 页面之前，先点击底部导航栏进入 Setting"""
+    enter_edit_page(driver)
     # 假设底部导航栏有一个统一的 Setting 按钮 ID
     try:
         driver.find_element(AppiumBy.ID, "com.tonwel.cobalt:id/btn_navbar_setting").click()

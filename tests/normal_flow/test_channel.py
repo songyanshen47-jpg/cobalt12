@@ -6,6 +6,8 @@ from appium.webdriver.common.appiumby import AppiumBy
 @pytest.fixture(scope="module", autouse=True)
 def setup_module(driver):
     """确保在测试 Channel 页面之前，先点击底部导航栏进入 Channel"""
+    from conftest import enter_edit_page
+    enter_edit_page(driver)
     try:
         driver.find_element(AppiumBy.ID, "com.tonwel.cobalt:id/btn_navbar_channel").click()
         time.sleep(1)

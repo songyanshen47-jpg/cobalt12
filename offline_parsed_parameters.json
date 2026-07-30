@@ -1,93 +1,93 @@
 {
     "CH1": {
-        "Volume": "27dB",
+        "Volume": "-29dB",
         "EQ Switch": "ON",
         "EQ Mode": "Custom",
         "Point_LC": {
-            "Switch": "OFF",
-            "Hz": "43 Hz"
+            "Switch": "ON",
+            "Hz": "96 Hz"
         },
         "Point_1": {
-            "Switch": "OFF",
-            "Hz": "61 Hz",
-            "Gain": "11dB"
+            "Switch": "ON",
+            "Hz": "1930 Hz",
+            "Gain": "-2dB"
         },
         "Point_2": {
-            "Switch": "OFF",
-            "Hz": "6261 Hz",
-            "Gain": "-10dB",
-            "Q": "10.9"
+            "Switch": "ON",
+            "Hz": "3846 Hz",
+            "Gain": "8dB",
+            "Q": "18.2"
         },
         "Point_3": {
-            "Switch": "OFF",
-            "Hz": "3596 Hz",
-            "Gain": "-11dB",
-            "Q": "16.8"
+            "Switch": "ON",
+            "Hz": "69 Hz",
+            "Gain": "4dB",
+            "Q": "3.4"
         },
         "Point_4": {
-            "Switch": "OFF",
-            "Hz": "18832 Hz",
-            "Gain": "4dB"
-        },
-        "Treble": "2dB",
-        "Bass": "2dB"
-    },
-    "CH2": {
-        "Volume": "-28dB",
-        "EQ Switch": "OFF",
-        "EQ Mode": "Custom",
-        "Point_LC": {
-            "Switch": "OFF",
-            "Hz": "70 Hz"
-        },
-        "Point_1": {
-            "Switch": "OFF",
-            "Hz": "5885 Hz",
-            "Gain": "1dB"
-        },
-        "Point_2": {
-            "Switch": "OFF",
-            "Hz": "104 Hz",
-            "Gain": "-8dB",
-            "Q": "8.0"
-        },
-        "Point_3": {
-            "Switch": "OFF",
-            "Hz": "208 Hz",
-            "Gain": "11dB",
-            "Q": "9.7"
-        },
-        "Point_4": {
-            "Switch": "OFF",
-            "Hz": "1190 Hz",
-            "Gain": "8dB"
+            "Switch": "ON",
+            "Hz": "3362 Hz",
+            "Gain": "12dB"
         },
         "Treble": "-11dB",
-        "Bass": "-6dB"
+        "Bass": "-12dB"
+    },
+    "CH2": {
+        "Volume": "-55dB",
+        "EQ Switch": "ON",
+        "EQ Mode": "Custom",
+        "Point_LC": {
+            "Switch": "ON",
+            "Hz": "134 Hz"
+        },
+        "Point_1": {
+            "Switch": "ON",
+            "Hz": "632 Hz",
+            "Gain": "-12dB"
+        },
+        "Point_2": {
+            "Switch": "ON",
+            "Hz": "642 Hz",
+            "Gain": "-2dB",
+            "Q": "5.2"
+        },
+        "Point_3": {
+            "Switch": "ON",
+            "Hz": "80 Hz",
+            "Gain": "-7dB",
+            "Q": "3.2"
+        },
+        "Point_4": {
+            "Switch": "ON",
+            "Hz": "421 Hz",
+            "Gain": "-6dB"
+        },
+        "Treble": "-1dB",
+        "Bass": "4dB"
     },
     "BT": {
-        "Volume": "-9dB",
-        "Treble": "8dB",
-        "Bass": "9dB"
+        "Volume": "-15dB",
+        "Treble": "2dB",
+        "Bass": "5dB"
     },
     "Master": {
-        "Volume": "-57dB",
+        "Volume": "-8dB",
         "Mute": "UNMUTE",
         "Mode": "Normal",
         "Location": "Bracket",
-        "Delay": "76.6m/225.3ms",
-        "HPF": "105 Hz"
+        "Delay": "46.1m/135.6ms",
+        "HPF": "65 Hz"
     },
     "Ducking": {
         "Switch": "OFF",
         "Source": "CH2",
-        "Threshold": "-28dB",
-        "Range": "-32dB",
-        "Release": "100 ms"
+        "Threshold": "-58dB",
+        "Range": "-47dB",
+        "Release": "570 ms"
     },
     "Setting": {
         "Auto Dim": "ON",
-        "Front LED": "Limit",
+        "Front LED": "Off",
         "Output Mode": "Mixout"
     }
 }
