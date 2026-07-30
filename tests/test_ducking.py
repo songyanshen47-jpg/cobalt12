@@ -5,6 +5,8 @@ from appium.webdriver.common.appiumby import AppiumBy
 
 from pages.master_page import MasterPage
 from pages.ducking_page import DuckingPage
+from tests.test_00_scan import wait_for_element_safe
+
 
 @pytest.fixture(scope="module", autouse=True)
 def setup_module(driver):
@@ -146,3 +148,13 @@ class TestDuckingPage:
         print(f"\n{'='*60}\n📱 测试 Ducking Release 极值\n{'='*60}")
         drag_and_verify(ducking_page, ducking_page.drag_release_random, ducking_page.get_release_value, 0, "10ms", "Release 下限")
         drag_and_verify(ducking_page, ducking_page.drag_release_random, ducking_page.get_release_value, 100, "1000ms", "Release 上限")
+        time.sleep(3)
+        # 退出参数调节页面，返回设备列表，为 Disconnect 测试做准备
+        print("🔙 点击左上角返回按钮，退出参数调节页面...")
+        back_btn = wait_for_element_safe(ducking_page.driver, AppiumBy.ID, "com.tonwel.cobalt:id/btn_cobalt_ducking_nav_back", timeout=5)
+        if back_btn:
+            back_btn.click()
+            print("✅ 成功返回主页面")
+        else:
+            print("⚠️ 未找到返回按钮 btn_cobalt_ducking_nav_back")
+        time.sleep(2)

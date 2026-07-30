@@ -69,8 +69,26 @@ class BLEVerifier:
                             if not data_hex or pkt_data == data_hex:
                                 return True, packet
             time.sleep(0.1)
-            
         return False, None
+
+    def get_latest_packet_data(self, func_code_hex, addr_code_hex):
+        """
+        从最新的数据包往回找，获取指定功能码和地址码的最新一条数据的 DATA 部分。
+        这用于不主动发包的情况下，读取设备当前状态。
+        """
+        func_code_hex = func_code_hex.upper().replace("0X", "")
+        addr_code_hex = addr_code_hex.upper().replace("0X", "")
+        
+        packets = self.get_all_packets()
+        for packet in reversed(packets):
+            if packet.startswith("44") and packet.endswith("59") and len(packet) >= 12:
+                pkt_fc = packet[2:4]
+                pkt_ac = packet[4:6]
+                if pkt_fc == func_code_hex and pkt_ac == addr_code_hex:
+                    pkt_len = int(packet[6:8], 16)
+                    pkt_data = packet[8:8 + (pkt_len * 2)]
+                    return pkt_data
+        return None
 
     @staticmethod
     def calculate_db_hex(db_value):

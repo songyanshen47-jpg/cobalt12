@@ -1,0 +1,93 @@
+{
+    "CH1": {
+        "Volume": "27dB",
+        "EQ Switch": "ON",
+        "EQ Mode": "Custom",
+        "Point_LC": {
+            "Switch": "OFF",
+            "Hz": "43 Hz"
+        },
+        "Point_1": {
+            "Switch": "OFF",
+            "Hz": "61 Hz",
+            "Gain": "11dB"
+        },
+        "Point_2": {
+            "Switch": "OFF",
+            "Hz": "6261 Hz",
+            "Gain": "-10dB",
+            "Q": "10.9"
+        },
+        "Point_3": {
+            "Switch": "OFF",
+            "Hz": "3596 Hz",
+            "Gain": "-11dB",
+            "Q": "16.8"
+        },
+        "Point_4": {
+            "Switch": "OFF",
+            "Hz": "18832 Hz",
+            "Gain": "4dB"
+        },
+        "Treble": "2dB",
+        "Bass": "2dB"
+    },
+    "CH2": {
+        "Volume": "-28dB",
+        "EQ Switch": "OFF",
+        "EQ Mode": "Custom",
+        "Point_LC": {
+            "Switch": "OFF",
+            "Hz": "70 Hz"
+        },
+        "Point_1": {
+            "Switch": "OFF",
+            "Hz": "5885 Hz",
+            "Gain": "1dB"
+        },
+        "Point_2": {
+            "Switch": "OFF",
+            "Hz": "104 Hz",
+            "Gain": "-8dB",
+            "Q": "8.0"
+        },
+        "Point_3": {
+            "Switch": "OFF",
+            "Hz": "208 Hz",
+            "Gain": "11dB",
+            "Q": "9.7"
+        },
+        "Point_4": {
+            "Switch": "OFF",
+            "Hz": "1190 Hz",
+            "Gain": "8dB"
+        },
+        "Treble": "-11dB",
+        "Bass": "-6dB"
+    },
+    "BT": {
+        "Volume": "-9dB",
+        "Treble": "8dB",
+        "Bass": "9dB"
+    },
+    "Master": {
+        "Volume": "-57dB",
+        "Mute": "UNMUTE",
+        "Mode": "Normal",
+        "Location": "Bracket",
+        "Delay": "76.6m/225.3ms",
+        "HPF": "105 Hz"
+    },
+    "Ducking": {
+        "Switch": "OFF",
+        "Source": "CH2",
+        "Threshold": "-28dB",
+        "Range": "-32dB",
+        "Release": "100 ms"
+    },
+    "Setting": {
+        "Auto Dim": "ON",
+        "Front LED": "Limit",
+        "Output Mode": "Mixout"
+    }
+}

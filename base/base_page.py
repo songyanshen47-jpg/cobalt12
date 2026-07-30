@@ -15,7 +15,7 @@ class BasePage:
         self.driver = driver
         self.wait = WebDriverWait(driver, 20)  # 显式等待20秒
 
-    def _raw_find_element(self, locator, timeout=20):
+    def _raw_find_element(self, locator, timeout=20, raise_error=True):
         """底层原生查找单个元素（不包含滑动）"""
         try:
             element = WebDriverWait(self.driver, timeout).until(
@@ -24,10 +24,12 @@ class BasePage:
             log.info(f"成功找到元素: {locator}")
             return element
         except Exception as e:
-            log.error(f"底层查找元素失败: {locator}, 错误: {e}")
-            raise
+            if raise_error:
+                log.error(f"底层查找元素失败: {locator}, 错误: {e}")
+                raise
+            return None
 
-    def find_element(self, locator, timeout=20, max_swipes=2):
+    def find_element(self, locator, timeout=20, max_swipes=1, raise_error=True):
         """智能查找单个元素：如果一开始没找到，会自动上下滑动去寻找"""
         # 1. 先进行一次短时间的尝试 (3秒)
         try:
@@ -40,7 +42,7 @@ class BasePage:
         except:
             pass
 
-        # 2. 如果没找到，尝试向上滑动寻找 (查看下方内容)
+        # 2. 如果没找到，尝试向上滑动寻找
         log.info(f"元素 {locator} 不可见，向上滑动屏幕查找...")
         for _ in range(max_swipes):
             self.swipe_up()
@@ -55,9 +57,9 @@ class BasePage:
             except:
                 pass
                 
-        # 3. 如果没找到，尝试向下滑动寻找 (查看上方内容)
+        # 3. 如果没找到，尝试向下滑动寻找
         log.info(f"仍未找到 {locator}，尝试反向向下滑动屏幕...")
-        for _ in range(max_swipes + 1):  # 反向多滑一次以覆盖原有位置
+        for _ in range(max_swipes):  # 只滑动 max_swipes 次
             self.swipe_down()
             time.sleep(1)
             try:
@@ -70,9 +72,9 @@ class BasePage:
             except:
                 pass
                 
-        # 4. 如果还是不行，用完整的超时时间进行最后一次查找并报错
+        # 4. 如果还是不行，用完整的超时时间进行最后一次查找
         log.info(f"滑动搜索结束，进行最后一次尝试查找: {locator}")
-        return self._raw_find_element(locator, timeout=5)
+        return self._raw_find_element(locator, timeout=3, raise_error=raise_error)
 
     def find_elements(self, locator, timeout=20):
         """查找多个元素"""
@@ -86,9 +88,9 @@ class BasePage:
             log.error(f"查找元素失败: {locator}, 错误: {e}")
             return []
 
-    def swipe_find_element(self, locator, max_swipes=3, timeout=3):
+    def swipe_find_element(self, locator, max_swipes=1, timeout=3, raise_error=True):
         """向下兼容旧的 swipe_find_element，直接调用智能 find_element"""
-        return self.find_element(locator, timeout=timeout, max_swipes=max_swipes)
+        return self.find_element(locator, timeout=timeout, max_swipes=max_swipes, raise_error=raise_error)
 
     def click(self, locator, timeout=20):
         """点击元素 (自带滑动寻找)"""

@@ -853,7 +853,7 @@ class TestCobaltScan:
         # 2. 点击 Disconnect
         self.eq_page.click_disconnect()
         print("⏳ 必须给 App 留出至少 4 秒的硬等待时间，防止页面动画期间底层 DOM 缓存卡死...")
-        time.sleep(4)
+
         
         # 3. 验证断开成功
         if card_count <= 1:
@@ -876,7 +876,7 @@ class TestCobaltScan:
                 connect_btn = wait_for_element_safe(self.driver, AppiumBy.ID, "com.tonwel.cobalt:id/tv_available_device_connect", timeout=5)
             assert connect_btn, "未能发现未连接状态的 COBALT 12 卡片"
             print("✅ 成功发现退回可用状态的 COBALT 12 设备卡片")
-            
+        time.sleep(4)
         # 4. 执行状态恢复 (Re-Scan, Re-Connect, Click Edit)
         print("\n" + "=" * 60)
         print("🔄 开始环境恢复：动态侦测 (Scan / Connect / Edit)")

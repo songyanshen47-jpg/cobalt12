@@ -140,20 +140,39 @@ class ChannelFirstPage(BasePage):
         log.info(f"将 Channel 音量条拖动到 {percentage}% 的物理位置")
         self._drag_slider("com.tonwel.cobalt:id/slider_channel_volume", percentage, duration)
         
+    def _check_and_wait_mode_transition(self, action_func, *args, **kwargs):
+        """检查如果当前在 Vocal 或 Line 模式下调节了 EQ 点参数，则在操作后静默等待 5 秒"""
+        is_transitioning = False
+        try:
+            vocal_btn = self.driver.find_element(AppiumBy.ID, "com.tonwel.cobalt:id/btn_input_eq_vocal")
+            line_btn = self.driver.find_element(AppiumBy.ID, "com.tonwel.cobalt:id/btn_input_eq_line")
+            if vocal_btn.get_attribute("selected") == "true" or line_btn.get_attribute("selected") == "true":
+                is_transitioning = True
+        except:
+            pass
+            
+        result = action_func(*args, **kwargs)
+        
+        if is_transitioning:
+            log.info("⚠️ 检测到在 Vocal/Line 模式下调节了 EQ 点，触发模式自动转换为 Custom，静默等待 5 秒...")
+            time.sleep(5)
+            
+        return result
+
     def drag_hz_slider(self, percentage, duration=500):
         """拖动 HZ (频率) 滑块"""
         log.info(f"拖动 HZ 滑块到 {percentage}%")
-        self._drag_slider("com.tonwel.cobalt:id/slider_hz", percentage, duration)
+        self._check_and_wait_mode_transition(self._drag_slider, "com.tonwel.cobalt:id/slider_hz", percentage, duration)
         
     def drag_gain_slider(self, percentage, duration=500):
         """拖动 GAIN (增益) 滑块"""
         log.info(f"拖动 GAIN 滑块到 {percentage}%")
-        self._drag_slider("com.tonwel.cobalt:id/slider_gain", percentage, duration)
+        self._check_and_wait_mode_transition(self._drag_slider, "com.tonwel.cobalt:id/slider_gain", percentage, duration)
         
     def drag_q_factor_slider(self, percentage, duration=500):
         """拖动 Q Factor 滑块"""
         log.info(f"拖动 Q Factor 滑块到 {percentage}%")
-        self._drag_slider("com.tonwel.cobalt:id/slider_q", percentage, duration)
+        self._check_and_wait_mode_transition(self._drag_slider, "com.tonwel.cobalt:id/slider_q", percentage, duration)
         
     def drag_treble_slider(self, percentage, duration=500):
         """拖动 Treble 滑块"""
@@ -190,27 +209,27 @@ class ChannelFirstPage(BasePage):
     def click_eq_point_lc_toggle(self):
         """点击开启/关闭 LC (Low Cut) EQ效果"""
         log.info("点击开启/关闭 LC (Low Cut) EQ效果")
-        return self.click((AppiumBy.ID, "com.tonwel.cobalt:id/btn_point_lc_sel"))
+        return self._check_and_wait_mode_transition(self.click, (AppiumBy.ID, "com.tonwel.cobalt:id/btn_point_lc_sel"))
 
     def click_eq_point_1_toggle(self):
         """点击开启/关闭 EQ 频段 1 效果"""
         log.info("点击开启/关闭 EQ 频段 1 效果")
-        return self.click((AppiumBy.ID, "com.tonwel.cobalt:id/btn_point_1_sel"))
+        return self._check_and_wait_mode_transition(self.click, (AppiumBy.ID, "com.tonwel.cobalt:id/btn_point_1_sel"))
 
     def click_eq_point_2_toggle(self):
         """点击开启/关闭 EQ 频段 2 效果"""
         log.info("点击开启/关闭 EQ 频段 2 效果")
-        return self.click((AppiumBy.ID, "com.tonwel.cobalt:id/btn_point_2_sel"))
+        return self._check_and_wait_mode_transition(self.click, (AppiumBy.ID, "com.tonwel.cobalt:id/btn_point_2_sel"))
 
     def click_eq_point_3_toggle(self):
         """点击开启/关闭 EQ 频段 3 效果"""
         log.info("点击开启/关闭 EQ 频段 3 效果")
-        return self.click((AppiumBy.ID, "com.tonwel.cobalt:id/btn_point_3_sel"))
+        return self._check_and_wait_mode_transition(self.click, (AppiumBy.ID, "com.tonwel.cobalt:id/btn_point_3_sel"))
 
     def click_eq_point_4_toggle(self):
         """点击开启/关闭 EQ 频段 4 效果"""
         log.info("点击开启/关闭 EQ 频段 4 效果")
-        return self.click((AppiumBy.ID, "com.tonwel.cobalt:id/btn_point_4_sel"))
+        return self._check_and_wait_mode_transition(self.click, (AppiumBy.ID, "com.tonwel.cobalt:id/btn_point_4_sel"))
 
     # === EQ 频段选择 (进入对应频段调节) ===
     def click_eq_point_lc_select(self):
@@ -266,8 +285,8 @@ class ChannelFirstPage(BasePage):
     def check_visible_with_scroll(self, locator):
         """带滑动的可见性检查"""
         try:
-            self.swipe_find_element(locator, timeout=3)
-            return True
+            el = self.swipe_find_element(locator, timeout=2, max_swipes=1, raise_error=False)
+            return el is not None
         except:
             return False
 
