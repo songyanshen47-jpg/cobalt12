@@ -1,6 +1,20 @@
 import os
 import json
 
+
+
+def decode_enable(val):
+    if not val or val == "Error": return "Unknown"
+    if val == "FF": return "ON"
+    if val == "00": return "OFF"
+    return "Unknown"
+
+def decode_mute(val):
+    if not val or val == "Error": return "Unknown"
+    if val == "FF": return "MUTE"
+    if val == "00": return "UNMUTE"
+    return "Unknown"
+
 def decode_db(hex_str):
     if not hex_str: return "Unknown"
     try:

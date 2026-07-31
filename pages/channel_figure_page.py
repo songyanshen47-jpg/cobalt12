@@ -27,6 +27,22 @@ class ChannelFirstPage(BasePage):
         log.info("读取 Channel 页面的标题文本 (tv_edit_nav_title)")
         return self.get_text(self.tv_title)
 
+    # === TWS 顶部选项 (Primary, Secondary, Both) ===
+    def click_tws_primary(self):
+        """点击 TWS: Primary (主机)"""
+        log.info("点击 TWS: Primary (主机)")
+        return self.click((AppiumBy.ID, "com.tonwel.cobalt:id/btn_primary"))
+
+    def click_tws_secondary(self):
+        """点击 TWS: Secondary (副机)"""
+        log.info("点击 TWS: Secondary (副机)")
+        return self.click((AppiumBy.ID, "com.tonwel.cobalt:id/btn_secondary"))
+
+    def click_tws_both(self):
+        """点击 TWS: Both (同时控制)"""
+        log.info("点击 TWS: Both (同时控制)")
+        return self.click((AppiumBy.ID, "com.tonwel.cobalt:id/btn_both"))
+
     # === 顶部 Tab (CH1, CH2, BT) 操作 ===
     def click_ch1(self):
         """点击 CH1 标签"""
@@ -84,7 +100,7 @@ class ChannelFirstPage(BasePage):
         # 首先确保该滑块在屏幕上可见
         self.swipe_find_element((AppiumBy.ID, slider_container_id))
         
-        image_views = self.driver.find_elements(AppiumBy.XPATH, f"//*[@resource-id='{slider_container_id}']/android.widget.ImageView")
+        image_views = self.driver.find_elements(AppiumBy.XPATH, f"//*[@resource-id='{slider_container_id}']//android.widget.ImageView")
         
         if not image_views:
             raise Exception(f"无法在 {slider_container_id} 中找到 ImageView")

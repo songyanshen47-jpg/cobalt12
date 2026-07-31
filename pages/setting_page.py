@@ -31,6 +31,17 @@ class SettingPage(BasePage):
         log.info("选择 Front LED: Limit")
         return self.click((AppiumBy.ID, "com.tonwel.cobalt:id/btn_cobalt_setting_frontLed_limit"))
 
+    # === TWS Mono Tabs ===
+    def click_tws_primary(self):
+        """点击 Setting TWS: Primary"""
+        log.info("点击 Setting TWS: Primary")
+        return self.click((AppiumBy.ID, "com.tonwel.cobalt:id/btn_cobalt_setting_primary"))
+
+    def click_tws_secondary(self):
+        """点击 Setting TWS: Secondary"""
+        log.info("点击 Setting TWS: Secondary")
+        return self.click((AppiumBy.ID, "com.tonwel.cobalt:id/btn_cobalt_setting_secondary"))
+
     # === Output Mode (输出模式) ===
     def click_output_mode_mixout(self):
         """选择 Output Mode: Mixout"""

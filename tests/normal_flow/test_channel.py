@@ -83,10 +83,14 @@ def verify_volume_buttons(page, get_val_func, click_sub_func, click_add_func, mi
     print(f"   ✅ {desc} 边界按钮控制测试通过！")
 
 
-@pytest.mark.parametrize("channel_name, fc", [
+@pytest.fixture(scope="class", params=[
     ("CH1", "20"),
     ("CH2", "21")
 ])
+def channel_params(request):
+    return request.param
+
+@pytest.mark.usefixtures("channel_params")
 class TestChannelPage:
 
     def _switch_tab(self, ch1_page, channel_name):
@@ -96,14 +100,17 @@ class TestChannelPage:
             ch1_page.click_ch2()
         time.sleep(1)
 
-    def test_01_volume_and_mute(self, ch1_page, ble, channel_name, fc):
+    def test_01_volume_and_mute(self, ch1_page, ble, channel_params):
+        channel_name, fc = channel_params
         """测试音量极值与静音随机点击"""
         print(f"\n{'='*60}\n📱 测试 {channel_name} 音量滑动条极值及静音键\n{'='*60}")
         self._switch_tab(ch1_page, channel_name)
+        max_vol = "10dB" if channel_name == "BT" else "40dB"
+
 
         # 1. 验证音量极值 (-80dB ~ 40dB)
         drag_and_verify(ch1_page, ch1_page.drag_channel_volume_random, ch1_page.get_channel_volume_value, 0, "-80dB", "音量下限")
-        drag_and_verify(ch1_page, ch1_page.drag_channel_volume_random, ch1_page.get_channel_volume_value, 100, "40dB", "音量上限")
+        drag_and_verify(ch1_page, ch1_page.drag_channel_volume_random, ch1_page.get_channel_volume_value, 100, "10dB", "音量上限")
 
         # 验证音量增加/减少按钮的极值保护
         verify_volume_buttons(
@@ -111,7 +118,7 @@ class TestChannelPage:
             ch1_page.get_channel_volume_value,
             ch1_page.click_channel_volume_sub,
             ch1_page.click_channel_volume_add,
-            "-80dB", "40dB", "主音量"
+            "-80dB", max_vol, "主音量"
         )
 
         # 2. 验证静音随机点击
@@ -128,7 +135,8 @@ class TestChannelPage:
             status = "静音" if data_val == "FF" else "解除静音"
             print(f"   ✅ 第 {i+1} 次点击: [{status}] (抓取到 {packet})")
 
-    def test_02_eq_on_off(self, ch1_page, ble, channel_name, fc):
+    def test_02_eq_on_off(self, ch1_page, ble, channel_params):
+        channel_name, fc = channel_params
         """测试 EQ ON/OFF 随机点击"""
         print(f"\n{'='*60}\n📱 测试 {channel_name} EQ ON/OFF 开关\n{'='*60}")
         self._switch_tab(ch1_page, channel_name)
@@ -146,7 +154,8 @@ class TestChannelPage:
             status = "ON" if data_val == "FF" else "OFF"
             print(f"   ✅ 第 {i+1} 次点击: [{status}] (抓取到 {packet})")
 
-    def test_03_eq_presets(self, ch1_page, ble, channel_name, fc):
+    def test_03_eq_presets(self, ch1_page, ble, channel_params):
+        channel_name, fc = channel_params
         """测试预设模式切换 (Custom, Vocal, Line)"""
         print(f"\n{'='*60}\n📱 测试 {channel_name} 预设模式切换\n{'='*60}")
         self._switch_tab(ch1_page, channel_name)
@@ -165,7 +174,8 @@ class TestChannelPage:
             assert found, f"切换 {mode_name} 模式，未抓取到预期数据包 {fc} 04 01 {expected_data}"
             print(f"   ✅ 成功抓取 {mode_name} 包: {packet}")
 
-    def test_04_point_lc(self, ch1_page, ble, channel_name, fc):
+    def test_04_point_lc(self, ch1_page, ble, channel_params):
+        channel_name, fc = channel_params
         """测试 LC 点的功能 (Sel开关、UI展示、极值测试)"""
         print(f"\n{'='*60}\n📱 测试 {channel_name} Point: LC\n{'='*60}")
         self._switch_tab(ch1_page, channel_name)
@@ -194,7 +204,8 @@ class TestChannelPage:
         drag_and_verify(ch1_page, ch1_page.drag_hz_slider, ch1_page.get_hz_value, 0, "20 Hz", "LC Freq 下限")
         drag_and_verify(ch1_page, ch1_page.drag_hz_slider, ch1_page.get_hz_value, 100, "400 Hz", "LC Freq 上限")
 
-    def test_05_point_1(self, ch1_page, ble, channel_name, fc):
+    def test_05_point_1(self, ch1_page, ble, channel_params):
+        channel_name, fc = channel_params
         """测试 Point 1 (Sel开关、UI展示、极值测试)"""
         print(f"\n{'='*60}\n📱 测试 {channel_name} Point: 1\n{'='*60}")
         self._switch_tab(ch1_page, channel_name)
@@ -224,7 +235,8 @@ class TestChannelPage:
         drag_and_verify(ch1_page, ch1_page.drag_gain_slider, ch1_page.get_gain_value, 0, "-12 dB", "Point 1 Gain 下限")
         drag_and_verify(ch1_page, ch1_page.drag_gain_slider, ch1_page.get_gain_value, 100, "12 dB", "Point 1 Gain 上限")
 
-    def test_06_point_2_and_3(self, ch1_page, ble, channel_name, fc):
+    def test_06_point_2_and_3(self, ch1_page, ble, channel_params):
+        channel_name, fc = channel_params
         """测试 Point 2 (含 Q Factor)"""
         print(f"\n{'='*60}\n📱 测试 {channel_name} Point: 2\n{'='*60}")
         self._switch_tab(ch1_page, channel_name)
@@ -257,7 +269,8 @@ class TestChannelPage:
         drag_and_verify(ch1_page, ch1_page.drag_q_factor_slider, ch1_page.get_q_factor_value, 0, "0.2", "Point 2 Q 下限")
         drag_and_verify(ch1_page, ch1_page.drag_q_factor_slider, ch1_page.get_q_factor_value, 100, "20.0", "Point 2 Q 上限")
 
-    def test_07_point_4(self, ch1_page, ble, channel_name, fc):
+    def test_07_point_4(self, ch1_page, ble, channel_params):
+        channel_name, fc = channel_params
         """测试 Point 4 (与 Point 1 类似，无 Q)"""
         print(f"\n{'='*60}\n📱 测试 {channel_name} Point: 4\n{'='*60}")
         self._switch_tab(ch1_page, channel_name)
@@ -285,7 +298,8 @@ class TestChannelPage:
         drag_and_verify(ch1_page, ch1_page.drag_gain_slider, ch1_page.get_gain_value, 100, "12 dB", "Point 4 Gain 上限")
 
 
-    def test_08_preset_auto_switch(self, ch1_page, ble, channel_name, fc):
+    def test_08_preset_auto_switch(self, ch1_page, ble, channel_params):
+        channel_name, fc = channel_params
         """测试在 Vocal/Line 模式下，修改非共享参数会自动切回 Custom，而修改共享参数不会"""
         print(f"\n{'='*60}\n📱 测试 {channel_name} 预设自动降级 (Vocal -> Custom)\n{'='*60}")
         self._switch_tab(ch1_page, channel_name)
@@ -337,7 +351,8 @@ class TestChannelPage:
 class TestBTChannelPage:
     """BT 通道专属测试"""
     
-    def test_01_bt_volume_and_eq(self, ch1_page):
+    def test_01_bt_volume_and_eq(self, ch1_page, channel_params):
+        channel_name, fc = channel_params
         """测试 BT 通道的 Volume, Treble, Bass 极值"""
         print(f"\n{'='*60}\n📱 测试 BT 通道极值\n{'='*60}")
         

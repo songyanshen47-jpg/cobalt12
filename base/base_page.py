@@ -31,13 +31,28 @@ class BasePage:
 
     def find_element(self, locator, timeout=20, max_swipes=1, raise_error=True):
         """智能查找单个元素：如果一开始没找到，会自动上下滑动去寻找"""
-        # 1. 先进行一次短时间的尝试 (3秒)
+        # 1. 先进行一次短时间的尝试(3秒)
         try:
             element = WebDriverWait(self.driver, 3).until(
                 EC.presence_of_element_located(locator)
             )
             if element.is_displayed():
                 log.info(f"成功找到元素: {locator}")
+                
+                # 安全检查：如果元素在屏幕边缘（被遮挡或者只露出一半），把它滑到中间
+                try:
+                    size = self.driver.get_window_size()
+                    y = element.location.get('y', 0)
+                    screen_h = size.get('height', 2400)
+                    if y > screen_h * 0.85:
+                        log.info(f"元素在屏幕底部边缘(y={y})，稍微向上滑动(页面往下滚)...")
+                        self.swipe_up(duration=500)
+                        time.sleep(1)
+                        # 重新获取元素，防止 stale
+                        element = WebDriverWait(self.driver, 3).until(EC.presence_of_element_located(locator))
+                except Exception as e:
+                    log.warning(f"边缘滑动调整失败，忽略: {e}")
+                    
                 return element
         except:
             pass
@@ -52,14 +67,23 @@ class BasePage:
                     EC.presence_of_element_located(locator)
                 )
                 if element.is_displayed():
-                    log.info(f"滑动查找成功: {locator}")
+                    log.info(f"滑动 {_+1} 次后成功找到元素: {locator}")
+                    # 同理，找到后微调一下保证完整可见
+                    try:
+                        size = self.driver.get_window_size()
+                        if element.location.get('y', 0) > size.get('height', 2400) * 0.85:
+                            self.swipe_up(duration=500)
+                            time.sleep(1)
+                            element = WebDriverWait(self.driver, 2).until(EC.presence_of_element_located(locator))
+                    except:
+                        pass
                     return element
             except:
                 pass
-                
-        # 3. 如果没找到，尝试向下滑动寻找
+
+        # 3. 仍未找到，尝试向下反向滑动
         log.info(f"仍未找到 {locator}，尝试反向向下滑动屏幕...")
-        for _ in range(max_swipes):  # 只滑动 max_swipes 次
+        for _ in range(max_swipes):
             self.swipe_down()
             time.sleep(1)
             try:
@@ -67,14 +91,29 @@ class BasePage:
                     EC.presence_of_element_located(locator)
                 )
                 if element.is_displayed():
-                    log.info(f"滑动查找成功: {locator}")
+                    log.info(f"反向滑动 {_+1} 次后成功找到元素: {locator}")
+                    try:
+                        size = self.driver.get_window_size()
+                        # 顶部通常是固定的 header，不需要向下滑动，因为滑动可能已经到顶了
+                        pass
+                    except:
+                        pass
                     return element
             except:
                 pass
-                
-        # 4. 如果还是不行，用完整的超时时间进行最后一次查找
+
         log.info(f"滑动搜索结束，进行最后一次尝试查找: {locator}")
-        return self._raw_find_element(locator, timeout=3, raise_error=raise_error)
+        # 4. 最后做一次最终断言查找
+        try:
+            element = WebDriverWait(self.driver, 3).until(
+                EC.presence_of_element_located(locator)
+            )
+            return element
+        except Exception as e:
+            log.error(f"底层查找元素失败: {locator}, 错误: {e}")
+            if raise_error:
+                raise
+            return None
 
     def find_elements(self, locator, timeout=20):
         """查找多个元素"""
@@ -197,8 +236,8 @@ class BasePage:
         size = self.driver.get_window_size()
         start_x = size['width'] * 0.5
         end_x = size['width'] * 0.5
-        start_y = size['height'] * 0.2
-        end_y = size['height'] * 0.8
+        start_y = size['height'] * 0.45
+        end_y = size['height'] * 0.85
         self.driver.swipe(start_x, start_y, end_x, end_y, duration)
         log.info("执行向下滑动操作")
 
@@ -207,8 +246,8 @@ class BasePage:
         size = self.driver.get_window_size()
         start_x = size['width'] * 0.5
         end_x = size['width'] * 0.5
-        start_y = size['height'] * 0.8
-        end_y = size['height'] * 0.2
+        start_y = size['height'] * 0.85
+        end_y = size['height'] * 0.45
         self.driver.swipe(start_x, start_y, end_x, end_y, duration)
         log.info("执行向上滑动操作")
 

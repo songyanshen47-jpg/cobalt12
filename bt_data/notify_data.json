@@ -1900,5 +1900,167 @@
     "raw_data": "NOTIFY_EVENT_ONLY",
     "parsed": null,
     "raw_line": "07-30 16:04:13.978 I/DE N HW ( 1044): onNotify:168: Send DE_SCENE_ACTION_SCREEN_OFF to hal."
+  },
+  {
+    "timestamp": "2026-07-30 16:06:19.316",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 16:06:19.521 I/DE N PCRS( 1044): onNotify:245: onNotify id = 0x2c"
+  },
+  {
+    "timestamp": "2026-07-30 16:06:19.323",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 16:06:19.521 I/DE N PCRS( 1044): onNotify:250: DE_SCENE_ACTION_SCREEN_ON"
+  },
+  {
+    "timestamp": "2026-07-30 16:06:19.331",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 16:06:19.521 I/DE N PCRS( 1044): onNotify:254: DE_SCENE_ACTION_SCREEN_ON  enable Partial Compose. 26482509"
+  },
+  {
+    "timestamp": "2026-07-30 16:06:19.338",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 16:06:19.521 I/DE N PCRS( 1044): onNotify:259: onNotify id = 0x2c  end"
+  },
+  {
+    "timestamp": "2026-07-30 16:06:19.347",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 16:06:19.521 I/DE N HW ( 1044): onNotify:164: Send DE_SCENE_ACTION_SCREEN_ON to hal."
+  },
+  {
+    "timestamp": "2026-07-30 16:14:07.014",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 16:14:07.232 I/HiBoard_14.1.28.302_HiBoardNotifyObserver(31567): onNotifyMsgChange"
+  },
+  {
+    "timestamp": "2026-07-30 16:14:07.203",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 16:14:07.427 I/HiBoard_14.1.28.302_ServiceCardsView(31567): onNotifyFaCardVisibleForResume, is background"
+  },
+  {
+    "timestamp": "2026-07-30 16:14:07.231",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 16:14:07.450 I/HiBoard_14.1.28.302_HiBoardNotifyObserver(31567): onNotifyMsgChange"
+  },
+  {
+    "timestamp": "2026-07-30 16:14:07.302",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 16:14:07.497 I/HiBoard_14.1.28.302_HiBoardNotifyObserver(31567): onNotifyMsgChange"
+  },
+  {
+    "timestamp": "2026-07-30 16:14:07.781",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 16:14:08.016 I/HiBoard_14.1.28.302_CommonOperationalManager(31567): getLoadFailedOperationNotifyMsgData, await: true"
+  },
+  {
+    "timestamp": "2026-07-30 16:14:07.789",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 16:14:08.016 I/HiBoard_14.1.28.302_HiBoardNotifyObserver(31567): handleMessage, loadFailedOperationNotifyMsgData size:0"
+  },
+  {
+    "timestamp": "2026-07-30 16:14:07.846",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 16:14:08.083 I/HiBoard_14.1.28.302_HiBoardNotifyObserver(31567): onNotifyMsgChange"
+  },
+  {
+    "timestamp": "2026-07-30 16:14:07.855",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 16:14:08.084 I/HiBoard_14.1.28.302_HiBoardNotifyObserver(31567): onNotifyMsgChange"
+  },
+  {
+    "timestamp": "2026-07-30 16:14:07.900",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 16:14:08.135 I/HiBoard_14.1.28.302_CommonOperationalManager(31567): getLoadFailedOperationNotifyMsgData, await: true"
+  },
+  {
+    "timestamp": "2026-07-30 16:14:07.912",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 16:14:08.135 I/HiBoard_14.1.28.302_HiBoardNotifyObserver(31567): handleMessage, loadFailedOperationNotifyMsgData size:0"
+  },
+  {
+    "timestamp": "2026-07-30 16:14:07.919",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 16:14:08.137 I/HiBoard_14.1.28.302_CommonOperationalManager(31567): getLoadFailedOperationNotifyMsgData, await: true"
+  },
+  {
+    "timestamp": "2026-07-30 16:14:07.927",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 16:14:08.137 I/HiBoard_14.1.28.302_HiBoardNotifyObserver(31567): handleMessage, loadFailedOperationNotifyMsgData size:0"
+  },
+  {
+    "timestamp": "2026-07-30 16:14:07.940",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 16:14:08.172 I/HiSuggestion_14.1.28.302_CommonNotifyContentView(31567): updateView: tipStr is 以获得停车、通勤等相关服务提醒功能"
+  },
+  {
+    "timestamp": "2026-07-30 16:14:07.948",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 16:14:08.172 I/HiSuggestion_14.1.28.302_CommonNotifyContentView(31567): setTipSplitStyle: enter"
+  },
+  {
+    "timestamp": "2026-07-30 16:14:07.955",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 16:14:08.172 I/HiSuggestion_14.1.28.302_CommonNotifyContentView(31567): setTipSplitStyle: position < 0"
+  },
+  {
+    "timestamp": "2026-07-30 16:14:07.963",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 16:14:08.175 I/HiSuggestion_14.1.28.302_CommonNotifyContentView(31567): updateView: tipStr is 以获得停车、通勤等相关服务提醒功能"
+  },
+  {
+    "timestamp": "2026-07-30 16:14:07.972",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 16:14:08.175 I/HiSuggestion_14.1.28.302_CommonNotifyContentView(31567): setTipSplitStyle: enter"
+  },
+  {
+    "timestamp": "2026-07-30 16:14:07.980",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 16:14:08.175 I/HiSuggestion_14.1.28.302_CommonNotifyContentView(31567): setTipSplitStyle: position < 0"
+  },
+  {
+    "timestamp": "2026-07-30 17:40:41.333",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 17:40:41.571 I/DE N PCRS( 1044): onNotify:245: onNotify id = 0x2f"
+  },
+  {
+    "timestamp": "2026-07-30 17:40:41.347",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 17:40:41.571 I/DE N PCRS( 1044): onNotify:247: DE_SCENE_ACTION_REAL_SCREEN_OFF"
+  },
+  {
+    "timestamp": "2026-07-30 17:40:41.517",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 17:40:41.759 I/DE N PCRS( 1044): onNotify:259: onNotify id = 0x2f  end"
+  },
+  {
+    "timestamp": "2026-07-30 17:40:41.648",
+    "raw_data": "NOTIFY_EVENT_ONLY",
+    "parsed": null,
+    "raw_line": "07-30 17:40:41.894 I/DE N HW ( 1044): onNotify:168: Send DE_SCENE_ACTION_SCREEN_OFF to hal."
   }
 ]

@@ -16,9 +16,8 @@ class EquipmentListPage(BasePage):
         self.device_name = device_name
 
     def _get_card_xpath(self):
-        """获取当前指定设备名称的卡片 XPath"""
-        # 先找到包含特定 tv_paired_device_name 的 layout_paired_device 卡片
-        return (f'//android.widget.RelativeLayout[@resource-id="com.tonwel.cobalt:id/layout_paired_device"]'
+        """获取当前指定设备名称的卡片 XPath (兼容单机 layout_paired_device 和 TWS layout_paired_tws_device)"""
+        return (f'//android.widget.RelativeLayout[contains(@resource-id, "layout_paired")]'
                 f'[.//android.widget.TextView[@resource-id="com.tonwel.cobalt:id/tv_paired_device_name" and @text="{self.device_name}"]]')
 
     def _get_button_locator(self, resource_id):
@@ -26,6 +25,14 @@ class EquipmentListPage(BasePage):
         # 在指定设备的卡片内部，继续查找对应的 resource-id 元素
         xpath = f'{self._get_card_xpath()}//*[@resource-id="{resource_id}"]'
         return (AppiumBy.XPATH, xpath)
+
+    def _get_element_with_index(self, resource_id, index=0):
+        """获取卡片内部对应 resource-id 的第 N 个元素"""
+        locator = self._get_button_locator(resource_id)
+        elements = self.driver.find_elements(*locator)
+        if len(elements) > index:
+            return elements[index]
+        raise Exception(f"无法在设备卡片中找到第 {index} 个元素: {resource_id}")
 
     def set_device(self, device_name):
         """切换当前操作的设备"""
@@ -41,32 +48,29 @@ class EquipmentListPage(BasePage):
         locator = self._get_button_locator("com.tonwel.cobalt:id/btn_location")
         return self.click(locator)
 
-    def click_mute(self):
+    def click_mute(self, is_secondary=False):
         """
         点击静音图标
-        对应有静音包数据下发
         """
-        log.info(f"点击 {self.device_name} 的静音图标 (btn_mute)")
-        locator = self._get_button_locator("com.tonwel.cobalt:id/btn_mute")
-        return self.click(locator)
+        resource_id = "com.tonwel.cobalt:id/btn_mute_second" if is_secondary else "com.tonwel.cobalt:id/btn_mute"
+        log.info(f"点击 {self.device_name} 的静音图标 ({resource_id})")
+        return self._get_element_with_index(resource_id, 0).click()
 
-    def click_volume_sub(self):
+    def click_volume_sub(self, is_secondary=False):
         """
         点击音量降低按钮
-        对应有音量降低包数据下发
         """
-        log.info(f"点击 {self.device_name} 的音量降低按钮 (btn_sub)")
-        locator = self._get_button_locator("com.tonwel.cobalt:id/btn_sub")
-        return self.click(locator)
+        resource_id = "com.tonwel.cobalt:id/btn_sub_second" if is_secondary else "com.tonwel.cobalt:id/btn_sub"
+        log.info(f"点击 {self.device_name} 的音量降低按钮 ({resource_id})")
+        return self._get_element_with_index(resource_id, 0).click()
 
-    def click_volume_add(self):
+    def click_volume_add(self, is_secondary=False):
         """
         点击音量增加按钮
-        对应有音量增加包数据下发
         """
-        log.info(f"点击 {self.device_name} 的音量增加按钮 (btn_add)")
-        locator = self._get_button_locator("com.tonwel.cobalt:id/btn_add")
-        return self.click(locator)
+        resource_id = "com.tonwel.cobalt:id/btn_add_second" if is_secondary else "com.tonwel.cobalt:id/btn_add"
+        log.info(f"点击 {self.device_name} 的音量增加按钮 ({resource_id})")
+        return self._get_element_with_index(resource_id, 0).click()
 
     def click_edit(self):
         """点击 Edit 按钮"""
@@ -80,17 +84,18 @@ class EquipmentListPage(BasePage):
         locator = self._get_button_locator("com.tonwel.cobalt:id/btn_disconnect")
         return self.click(locator)
 
-    def get_volume_value(self):
+    def get_volume_value(self, is_secondary=False):
         """
         获取当前显示的音量值文本 (如 '-58dB')
         """
-        log.info(f"读取 {self.device_name} 的音量值文本 (tv_paired_device_volume_value)")
-        locator = self._get_button_locator("com.tonwel.cobalt:id/tv_paired_device_volume_value")
-        return self.get_text(locator)
+        resource_id = "com.tonwel.cobalt:id/tv_paired_device_volume_value_second" if is_secondary else "com.tonwel.cobalt:id/tv_paired_device_volume_value"
+        log.info(f"读取 {self.device_name} 的音量值文本 ({resource_id})")
+        element = self._get_element_with_index(resource_id, 0)
+        return element.text
 
-    def _get_slider_and_thumb(self):
+    def _get_slider_and_thumb(self, is_secondary=False):
         """获取音量进度条全长和滑块小白点"""
-        slider_container_id = "com.tonwel.cobalt:id/slider_volume"
+        slider_container_id = "com.tonwel.cobalt:id/slider_volume_second" if is_secondary else "com.tonwel.cobalt:id/slider_volume"
         # 首先确保该滑块在屏幕上可见
         self.swipe_find_element((AppiumBy.ID, slider_container_id))
         
@@ -108,10 +113,10 @@ class EquipmentListPage(BasePage):
             raise Exception(f"无法解析滑块组件布局: {slider_container_id}")
         return slider, thumb
 
-    def drag_volume_to_max(self, duration=500):
+    def drag_volume_to_max(self, duration=500, is_secondary=False):
         """将音量条滑块拖动到最大位置 (最右侧)"""
-        log.info(f"将 {self.device_name} 的音量条拖动到最大位置")
-        slider, thumb = self._get_slider_and_thumb()
+        log.info(f"将 {self.device_name} 的音量条拖动到最大位置 (secondary={is_secondary})")
+        slider, thumb = self._get_slider_and_thumb(is_secondary)
         
         start_x = int(thumb.location['x'] + thumb.size['width'] / 2)
         start_y = int(thumb.location['y'] + thumb.size['height'] / 2)
@@ -121,10 +126,10 @@ class EquipmentListPage(BasePage):
         
         self.driver.swipe(start_x, start_y, end_x, end_y, duration)
 
-    def drag_volume_to_min(self, duration=500):
+    def drag_volume_to_min(self, duration=500, is_secondary=False):
         """将音量条滑块拖动到最小位置 (最左侧)"""
-        log.info(f"将 {self.device_name} 的音量条拖动到最小位置")
-        slider, thumb = self._get_slider_and_thumb()
+        log.info(f"将 {self.device_name} 的音量条拖动到最小位置 (secondary={is_secondary})")
+        slider, thumb = self._get_slider_and_thumb(is_secondary)
         
         start_x = int(thumb.location['x'] + thumb.size['width'] / 2)
         start_y = int(thumb.location['y'] + thumb.size['height'] / 2)
@@ -134,7 +139,7 @@ class EquipmentListPage(BasePage):
         
         self.driver.swipe(start_x, start_y, end_x, end_y, duration)
 
-    def drag_volume_random(self, percentage, duration=500):
+    def drag_volume_random(self, percentage, duration=500, is_secondary=False):
         """
         将音量条滑块拖动到指定的物理位置比例
         :param percentage: 0-100 的数值，代表拖动到整个音量条的百分之几的位置
@@ -142,8 +147,8 @@ class EquipmentListPage(BasePage):
         if percentage < 0: percentage = 0
         if percentage > 100: percentage = 100
         
-        log.info(f"将 {self.device_name} 的音量条拖动到 {percentage}% 的物理位置")
-        slider, thumb = self._get_slider_and_thumb()
+        log.info(f"将 {self.device_name} 的音量条拖动到 {percentage}% 的物理位置 (secondary={is_secondary})")
+        slider, thumb = self._get_slider_and_thumb(is_secondary)
         
         start_x = int(thumb.location['x'] + thumb.size['width'] / 2)
         start_y = int(thumb.location['y'] + thumb.size['height'] / 2)

@@ -18,6 +18,7 @@ from pages.channel_figure_page import ChannelFirstPage
 from pages.channel_bt_page import ChannelBtPage
 from pages.ducking_page import DuckingPage
 from pages.scene_page import ScenePage
+from pages.tws_page import TWSPage
 
 def pytest_configure(config):
     report_dir = os.path.abspath("reports/html")
@@ -94,6 +95,10 @@ def ducking_page(driver):
 @pytest.fixture(scope="module")
 def scene_page(driver):
     return ScenePage(driver)
+
+@pytest.fixture(scope="module")
+def tws_page(driver):
+    return TWSPage(driver)
 
 def enter_edit_page(driver):
     """

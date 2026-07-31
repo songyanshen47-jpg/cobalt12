@@ -25,6 +25,17 @@ class MasterPage(BasePage):
         log.info("选择放置模式: Bracket")
         return self.click((AppiumBy.ID, "com.tonwel.cobalt:id/btn_cobalt_master_location_bracket"))
 
+    # === TWS Mono Tabs ===
+    def click_tws_primary(self):
+        """点击 Master TWS: Primary"""
+        log.info("点击 Master TWS: Primary")
+        return self.click((AppiumBy.ID, "com.tonwel.cobalt:id/btn_cobalt_master_primary"))
+
+    def click_tws_secondary(self):
+        """点击 Master TWS: Secondary"""
+        log.info("点击 Master TWS: Secondary")
+        return self.click((AppiumBy.ID, "com.tonwel.cobalt:id/btn_cobalt_master_secondary"))
+
     # === 音乐风格模式 (Mode) 操作 ===
     def click_mode_normal(self):
         """选择音乐模式: Normal"""
